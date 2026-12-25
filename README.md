@@ -23,6 +23,8 @@ The repository holds only the app, never your cards. They stay on your devices u
 2. Tap **Share**, then **Add to Home Screen**. If you see **Open as Web App**, leave it on. Tap **Add**.
 3. Open Stardeck from the new icon and add your cards there. Cards made in the Safari tab stay in the tab.
 
+**The icon is only a letter S?** The phone didn't load the icon. Close the Safari tab, open the address again in Safari, wait for the page to finish, and add it again. Before you delete an icon you have used, save a backup or sign in, because deleting it deletes the cards stored with it.
+
 ## Put it on your Mac
 
 - **Safari** (macOS Sonoma 14 or later): open the address, choose **File**, then **Add to Dock**, then **Add**.
@@ -102,7 +104,7 @@ Upload the new files to the same repository, replacing the old ones. **Leave out
 - `account.js`: your sign-in settings, empty until you fill them in.
 - `remind.mjs`: the small script GitHub runs to send reminders.
 - `sw.js`: keeps an offline copy. The app updates itself the second time you open it after you change a file.
-- `manifest.webmanifest`, `font.woff2`, `icon-*.png`: name, font and icons.
+- `manifest.webmanifest`, `font.woff2`, `apple-touch-icon.png`, `icon-*.png`: name, font and icons.
 
 ## Explore
 

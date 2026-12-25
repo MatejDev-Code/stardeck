@@ -1,7 +1,7 @@
 // Keeps a full copy of the app on the phone, so it opens with no connection,
 // even if the website it came from is ever taken down.
-const CACHE = 'recall-v10';
-const FILES = ['./', 'index.html', 'account.js', 'font.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'recall-v11';
+const FILES = ['./', 'index.html', 'account.js', 'font.woff2', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
