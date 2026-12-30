@@ -22,7 +22,7 @@
 @font-face{font-family:"Atkinson Next";src:url(font.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:dark;--night:#0d0b1c;--bg:#121024;--ink:#e8e3f7;--dim:#aaa3cc;--line:#2d2850;--soft:#211d3f;--card:#251f47;--rule:#393267;--red:var(--tint);--key:#f0cb72;--onkey:#1b1433;--pick:#5a4ab3;--mark:rgba(240,203,114,.2);--edge:#6d64a3;--bad:#f58ea8;--off:#443c78;--on:#8672e6;--track:rgba(232,227,247,.15);--blue:#7ba6f2;--violet:#9b87f0;--field:#1c1640;--tint:#9b87f0}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0}html{background:var(--night)}
+html,body{height:100%;margin:0}html{background:var(--night);overflow:hidden}
 body{color:var(--ink);font:17px/1.45 "Atkinson Next",-apple-system,system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
 h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.02em}h2{font-size:21px;line-height:1.2;font-weight:700}
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:start;touch-action:manipulation}
@@ -33,7 +33,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 </head>
 <body>
 <style>
-#app{height:100%;display:flex;flex-direction:column}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
 main{flex:1;overflow-y:auto;overscroll-behavior:contain;background:var(--bg)}
 .w{width:100%;max-width:620px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
 .hero{position:relative;background:linear-gradient(var(--field),var(--bg));padding-block:calc(18px + env(safe-area-inset-top,0px)) 30px}
@@ -169,13 +169,16 @@ code{font:.86em ui-monospace,Menlo,monospace;background:var(--soft);border-radiu
 .fc{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;align-items:end;height:150px;margin-top:6px}.fc div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;line-height:18px}.fc i{display:block;background:var(--violet);border-radius:4px 4px 0 0}.fc u{text-decoration:none;color:var(--dim);border-top:1px solid var(--edge)}
 .hb{display:grid;grid-template-columns:84px 1fr 44px;gap:10px;align-items:center;padding:7px 0}.hb i{display:block;height:16px;background:var(--blue);border-radius:0 4px 4px 0}.hb b{text-align:end}.hb small{display:block;font-size:14px;color:var(--dim);line-height:1.2}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal i{aspect-ratio:1.9;border-radius:5px;background:var(--soft);font-style:normal;font-size:13px;display:grid;place-items:center;color:var(--dim)}.cal i.on{background:linear-gradient(#f3d384,#d9ac52);color:var(--onkey);font-weight:700}.cal i.off{visibility:hidden}
-/* reminders */
-.steps{list-style:none;counter-reset:s;padding:0;display:grid;gap:22px}.steps li{counter-increment:s;padding-inline-start:46px;position:relative}.steps li::before{content:counter(s);position:absolute;inset:0 auto auto 0;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--key);font-weight:750;display:grid;place-items:center}.steps h2{margin-bottom:4px}.steps p+.g2,.steps p+.btn{margin-top:10px}a.btn{display:grid;place-items:center;text-align:center;text-decoration:none}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.tm{flex:none;width:146px;padding-inline:12px;color-scheme:dark}
+/* any phone held sideways */
+@media(max-height:520px) and (orientation:landscape){
+.hero{padding-block:calc(10px + env(safe-area-inset-top,0px)) 16px}nav button{min-height:44px;grid-auto-flow:column;align-items:center;gap:8px;padding:6px 10px}.dot{top:7px}.rtop{height:58vh;min-height:190px}.sheet>div{padding-top:18px;gap:10px;max-height:96%}
+.home>.hero>.w{max-width:800px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.150fr);column-gap:26px;align-items:center}.home>.hero>.w>*{grid-column:2}.home>.hero>.w>.top{grid-column:1/-1}.home>.hero .scene{margin:0;width:100%;grid-column:1;grid-row:2/span 3}.home>.hero .pile{margin-top:10px}.pile .index{min-height:0}.pile b{font-size:56px;line-height:62px}.home>.hero .town{display:none}
+}
 /* home quiz, sign-in, merged explore */
 .or{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:15px;margin-block:4px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}#acf{padding-block:22px 32px;display:grid;gap:14px}#acf .fld{margin:0}#ac-err{color:#ffb3c4;min-height:1.450em}#ac-err:empty{display:none}
 .orbits{display:grid;gap:30px;margin-top:26px}.ohead{display:flex;align-items:center;gap:14px}.flip .ohead{flex-direction:row-reverse}.flip .ohead>div{text-align:end}.flip .olinks{justify-content:flex-end}.ohead>div{flex:1}.ohead h2{overflow-wrap:anywhere}.olinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:9px}.olinks .btn{width:auto;min-height:44px;font-size:16px;padding:6px 18px;background:#2c2558}.orbit .cons{padding-block:4px 0}.orbit .cons svg{background:none}.world{position:static;transform:none;width:auto;flex:none}.world:active{transform:scale(.97)}
 .brand,.moon,.nook,.side,.keys{display:none}
-@media(min-width:900px){
+@media(min-width:900px) and (min-height:521px){
 #app:has(nav){display:grid;grid-template:minmax(0,1fr) auto/216px minmax(0,1fr)}#app:has(nav)>main{grid-area:1/2}#app:has(nav)>#info{grid-area:2/2}
 nav{grid-area:1/1/3/2;border-top:0;border-inline-end:1px solid var(--line);background:linear-gradient(#0f0c22,#17133a);display:flex;flex-direction:column;padding:26px 14px 22px}nav .w{flex-direction:column;justify-content:flex-start;gap:6px;padding:0;margin:26px 0 0}nav button{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-radius:14px;font-size:17px}nav button:hover{background:rgba(155,135,240,.12)}nav [aria-current]{background:rgba(240,203,114,.13)}.dot{top:21px;left:auto;right:16px}
 .brand{display:flex;align-items:center;gap:10px;padding-inline:16px;font-size:24px;letter-spacing:-.02em}.brand .star{color:var(--key)}.moon{display:flex;align-items:center;gap:10px;margin-top:auto;padding-inline:6px;font-size:16px;line-height:1.3;font-weight:600}.moon small{display:block;font-size:14px;font-weight:400;color:var(--dim)}.moon svg{flex:none;width:68px;height:68px}
@@ -190,9 +193,9 @@ h1{font-size:40px}.hero{padding-top:30px}
 .wp{inset:auto 32px 32px auto;width:min(520px,46vw);max-height:calc(100% - 130px);border-radius:22px;padding:26px 6px}.wctl{max-width:560px;padding-bottom:30px}.wtop strong{font-size:22px}
 }
 @media(min-width:900px) and (hover:none){.keys{display:none}}
-@media(min-width:1240px){.side{display:block;position:absolute;bottom:46px;width:min(19vw,270px);height:auto;margin:0;opacity:.85;pointer-events:none;overflow:visible}.side.l{left:3vw}.side.r{right:3vw}.stage .index .art{display:none}}
+@media(min-width:1240px) and (min-height:521px){.side{display:block;position:absolute;bottom:46px;width:min(19vw,270px);height:auto;margin:0;opacity:.85;pointer-events:none;overflow:visible}.side.l{left:3vw}.side.r{right:3vw}.stage .index .art{display:none}}
 @media(min-width:1500px) and (min-height:760px){.nook{display:block;position:absolute;inset:auto 0 60px;width:100%;height:170px;pointer-events:none}}
-@media(min-width:900px) and (max-height:760px){.home>.hero .scene{width:72%;margin-inline:auto}.pile .index{min-height:164px}.pile b{line-height:72px;font-size:68px}.home>.hero .scene~div:last-child{padding-bottom:84px}.home>.hero .town{height:64px}}
+@media(min-width:900px) and (min-height:521px) and (max-height:760px){.home>.hero .scene{width:72%;margin-inline:auto}.pile .index{min-height:164px}.pile b{line-height:72px;font-size:68px}.home>.hero .scene~div:last-child{padding-bottom:84px}.home>.hero .town{height:64px}}
 </style>
 <div id="app"><div class="hero sky" style="flex:1"><div class="w"><h1>Stardeck</h1><p style="margin-top:12px">Loading your cards.</p></div></div></div>
 <div id="toast" role="status"></div>
@@ -389,7 +392,7 @@ function del(k,id){D[k].delete(id);queue(k+'_'+id,null)}
 // One write at a time per record; a newer value replaces one still waiting.
 function queue(key,val){
   if(mode==='idb'){const t=Date.now();if(val)val={...val,_t:t};ACC.touch(key,t)}
-  saveNote();const p=pend.get(key);if(p){p.next=val;p.more=true;return}
+  const p=pend.get(key);if(p){p.next=val;p.more=true;return}
   const e={more:false};pend.set(key,e);
   (async()=>{let v=val,tries=0;for(;;){e.more=false;
     try{if(backend)await backend.write(key,v);tries=0;if(!saveOK){saveOK=true;toast('Saving again')}}
@@ -476,7 +479,7 @@ async function push(){
 ACC.sync=function(first){
   if(!this.me)return Promise.resolve();if(this.job){this.again=true;return this.job}
   this.state='busy';accNote();
-  return this.job=(async()=>{let changed=0;try{changed=await pull(first);await push();this.state='ok';this.at=Date.now();if(changed)saveNote()}catch(e){if(this.state!=='again')this.state=e.code==='OFFLINE'||!navigator.onLine?'offline':'error';if(this.state==='error')console.warn('sync',e)}
+  return this.job=(async()=>{let changed=0;try{changed=await pull(first);await push();this.state='ok';this.at=Date.now()}catch(e){if(this.state!=='again')this.state=e.code==='OFFLINE'||!navigator.onLine?'offline':'error';if(this.state==='error')console.warn('sync',e)}
     this.job=null;accNote();if(changed&&['today','progress','explore','deck'].includes(V.name)&&!$('.sheet'))render();else if(changed&&V.name==='reality')realPanel();
     if(this.again&&this.state==='ok'){this.again=false;return this.sync()}this.again=false})()};
 const accSay=()=>({busy:'Saving to your account',ok:'Saved to your account',offline:'You are offline. Changes will be saved to your account when you are back.',error:'Could not reach your account. It will try again.',again:'Please sign in again to keep saving to your account.'}[ACC.state]||'');
@@ -514,7 +517,7 @@ const accActs={
   signOut(){const n=Object.keys(ACC.dirty).length,s=sheet(`<h2>Sign out?</h2><p>${n?`${pl(n,'change')} on this device haven't reached your account yet.`:'Everything is saved to your account.'}</p><button class="btn">Sign out, keep cards here</button><button class="btn soft">Sign out and clear this device</button><button class="btn soft">Cancel</button>`),[a,b,c]=$$('button',s),out=clear=>{s.close();ACC.me=null;ACC.state='';if(clear){clearDevice();ACC.uid='';ACC.email=''}else ACC.last='';ACC.save();go('today');toast('Signed out')};
     a.onclick=()=>out(false);b.onclick=()=>n?(s.close(),ask('Clear without saving?',`${pl(n,'change')} would be lost for good.`,'Clear anyway',()=>out(true),true)):out(true);c.onclick=s.close}
 };
-const accRow=()=>hosted?`<div class="row"><span><strong>Signed in with Claude</strong><p>This copy saves to your Claude account by itself, on any device where you open it.</p></span></div>`:!canSign?`<div class="row"><span><strong>Sign-in is not set up yet</strong><p>It takes about 10 minutes and is free. The steps are in the README file under "Turn on sign-in".</p></span></div>`:ACC.me?`<div class="row"><span><strong>${esc(ACC.me.email)}</strong><p id="acc-note" role="status">${accSay()}</p></span><button class="link" data-act="signOut">Sign out</button></div>`:`<div class="row"><span><strong>Save your progress to an account</strong><p>${ACC.state==='again'?accSay():'Use it on your phone and computer, and never lose it.'}</p></span><button class="link" data-act="account">Sign in</button></div>`;
+const accRow=()=>hosted?`<div class="row"><span><strong>Signed in with Claude</strong><p>This copy saves to your Claude account by itself, on any device where you open it.</p></span></div>`:!canSign?`<div class="row"><span><strong>Sign-in is not set up on this copy</strong><p>Your cards are saved on this device.</p></span></div>`:ACC.me?`<div class="row"><span><strong>${esc(ACC.me.email)}</strong><p id="acc-note" role="status">${accSay()}</p></span><button class="link" data-act="signOut">Sign out</button></div>`:`<div class="row"><span><strong>Save your progress to an account</strong><p>${ACC.state==='again'?accSay():'Use it on your phone and computer, and never lose it.'}</p></span><button class="link" data-act="account">Sign in</button></div>`;
 const signTip=()=>canSign&&!ACC.me&&(!D.set.hideSign||ACC.state==='again')?`<div class="tip" style="margin-top:20px"><strong>${ACC.state==='again'?'Please sign in again':'Keep your progress safe'}</strong>Sign in and your cards follow you to every device.<div class="g2" style="margin-top:12px"><button class="btn" data-act="account">Sign in</button><button class="btn alt" data-act="account" data-up="1">Create account</button></div>${ACC.state==='again'?'':'<button class="link" data-act="hideSign">Not now</button>'}</div>`:'';
 
 /* ---------- cards and queue ---------- */
@@ -584,8 +587,8 @@ function firstGame(was){
 const earn=(g,x)=>{g.dust+=x;g.total+=x;g.run+=x};
 const G=()=>D.game?.v===2?D.game:firstGame(D.game);
 // Only a day with cards due can break a streak, and a saved rest night covers a missed one.
-function streakNow(g=G(),t=today()){
-  if(!g.last)return{n:0,rest:g.rest,used:0};if(g.last>=t)return{n:g.streak,rest:g.rest,used:0,on:true};
+function streakNow(g=G()){
+  const t=today();if(!g.last)return{n:0,rest:g.rest,used:0};if(g.last>=t)return{n:g.streak,rest:g.rest,used:0,on:true};
   const due=Math.min(...units().filter(u=>u.m.st).map(u=>dayNum(u.m.due))),miss=Math.max(0,t-Math.max(g.last+1,due));
   return miss>g.rest?{n:0,rest:g.rest,used:0}:{n:g.streak,rest:g.rest-miss,used:miss}
 }
@@ -630,7 +633,16 @@ function fly(b,pts,lucky){
   if(lucky){const s=document.createElement('div');s.className='shoot';document.body.append(s);setTimeout(()=>s.remove(),1150)}
 }
 /* ---------- views ---------- */
-const WIDE=matchMedia('(min-width:900px)');
+const WIDE=matchMedia('(min-width:900px) and (min-height:521px)');
+// After a phone is turned, iPhones can leave the page nudged up with a gap below. Put it back, and ask for a fresh measurement.
+const settle0=()=>{for(const e of[document.scrollingElement,document.body,$('#app')])if(e){e.scrollTop=0;e.scrollLeft=0}scrollTo(0,0)};
+const VP=document.querySelector('meta[name=viewport]'),VP0=VP.content;let turnN=0,wasTall=innerHeight>innerWidth;
+function turned(){const n=++turnN,typing=()=>/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'');
+  settle0();if(isIOS&&!typing()){VP.content=VP0.replace('viewport-fit=cover','viewport-fit=auto');setTimeout(()=>{VP.content=VP0;settle0()},60)}
+  for(const t of[200,500,1000])setTimeout(()=>{if(n===turnN&&!typing())settle0()},t)}
+addEventListener('resize',()=>{const tall=innerHeight>innerWidth;if(tall!==wasTall&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'')){wasTall=tall;turned()}});
+screen.orientation?.addEventListener?.('change',turned);
+addEventListener('focusout',()=>setTimeout(()=>{if(!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||''))settle0()},80)); // the keyboard can nudge it too
 let V={name:'today'},S=null,timer=0;
 const go=(name,x={})=>{V={name,...x};render();const m=$('main');if(m)m.scrollTop=0};
 // A deck's color is a hex code from the wheel, or a number from the first version's six presets.
@@ -788,7 +800,7 @@ today(){
   const install=!hosted&&isIOS&&!standalone&&!D.set.hideInstall?`<div class="tip" style="margin-top:20px"><strong>Put this on your Home Screen first</strong>In Safari, tap Share, then Add to Home Screen. Open it from there and add your cards in that copy, because cards made in this browser tab stay in this tab. <button class="link" data-act="hideInstall">Hide this</button></div>`:'';
   const nosave=mode==='none'?`<div class="tip" style="margin-top:20px"><strong>Changes here are not being saved</strong>${hosted?'Sign in to Claude and reload to keep your cards.':'This browser is blocking storage. Turn off Private Browsing and reload.'}</div>`:'';
   return shell(`<div class="home"><div class="hero sky"><div class="w"><div class="top"><h1>Home</h1>${play?`${dustPill(g)}`:''}${D.card.size?ic('search','all','Search cards'):''}${ic('gear','settings','Settings')}</div>${SCENE}<div class="pile">${edges}<div class="index"><div class="lab"><span>${lab}</span>${play&&run.n?`<span class="st">${NIGHT}${pl(run.n,'day')} in a row</span>`:''}</div>${big}${sub}</div></div><div style="padding-top:${8+7*(dueDecks.length||2)}px">${btn}</div></div>${NOOK}${TOWN}</div>
-  <div class="w" style="padding-bottom:28px">${nosave}${install||instTip()}${signTip()||rmTip()}${morningTip()}${D.card.size?`<div class="sec"><h2>Add cards</h2><div class="g2"><button class="btn soft" data-act="tab" data-v="add">${svg('plus').replace('<svg','<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"')}New card</button><button class="btn soft" data-act="import">Paste a list</button></div></div>${quizCard()}`:''}${play&&q.list.length?`<div class="sec"><h2 style="margin-bottom:2px">Today's goals</h2>${q.list.map(x=>{const n=x.k==='clear'&&!x.paid?Math.max(0,x.goal-p.total):x.n;return`<div class="goal ${x.paid?'ok':''}"><span class="ck">${x.paid?'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 13l5 5 9-11"/></svg>':''}</span><span>${GOALS[x.k](x.goal)}${!x.paid&&x.goal>1?`<span class="bar" style="display:block"><i style="width:${n/x.goal*100}%"></i></span>`:''}</span><b>${x.paid?'':`${RE.fmt(pay,1)}${STAR}`}</b></div>`}).join('')}<p class="muted sm" style="padding-top:10px">${q.all?'All done, bonus included.':q.list.length>1?`Finish them all for ${RE.fmt(2*pay)} more.`:''}${run.used?' A rest day kept your streak safe.':''}</p></div>`:''}<div class="sec"><div class="head"><h2>Decks</h2><button class="link" data-act="newDeck">New deck</button></div>${decks.map(d=>{const set=reach(d.id),k=[...p.ready,...p.rev,...p.neu].filter(u=>inside(u.card,set)).length,r=shaky(units(d.id)),cn=cardsOf(d.id).length;return`<button class="deck" data-act="deck" data-id="${esc(d.id)}">${chip(d.color)}<span><strong>${esc(d.name)}</strong><span class="muted sm">${pl(cn,'card')}${r!=null?`. You'd recall about ${Math.round(r*100)}% now`:''}</span></span><span class="n">${k||''}${k?'<span class="muted sm" style="display:block;font-weight:400;line-height:1">ready</span>':''}</span></button>`}).join('')||'<p class="muted">A deck holds one subject, such as a class or a language.</p>'}</div></div></div>`,'today')},
+  <div class="w" style="padding-bottom:28px">${nosave}${install||instTip()}${signTip()}${morningTip()}${D.card.size?`<div class="sec"><h2>Add cards</h2><div class="g2"><button class="btn soft" data-act="tab" data-v="add">${svg('plus').replace('<svg','<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"')}New card</button><button class="btn soft" data-act="import">Paste a list</button></div></div>${quizCard()}`:''}${play&&q.list.length?`<div class="sec"><h2 style="margin-bottom:2px">Today's goals</h2>${q.list.map(x=>{const n=x.k==='clear'&&!x.paid?Math.max(0,x.goal-p.total):x.n;return`<div class="goal ${x.paid?'ok':''}"><span class="ck">${x.paid?'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 13l5 5 9-11"/></svg>':''}</span><span>${GOALS[x.k](x.goal)}${!x.paid&&x.goal>1?`<span class="bar" style="display:block"><i style="width:${n/x.goal*100}%"></i></span>`:''}</span><b>${x.paid?'':`${RE.fmt(pay,1)}${STAR}`}</b></div>`}).join('')}<p class="muted sm" style="padding-top:10px">${q.all?'All done, bonus included.':q.list.length>1?`Finish them all for ${RE.fmt(2*pay)} more.`:''}${run.used?' A rest day kept your streak safe.':''}</p></div>`:''}<div class="sec"><div class="head"><h2>Decks</h2><button class="link" data-act="newDeck">New deck</button></div>${decks.map(d=>{const set=reach(d.id),k=[...p.ready,...p.rev,...p.neu].filter(u=>inside(u.card,set)).length,r=shaky(units(d.id)),cn=cardsOf(d.id).length;return`<button class="deck" data-act="deck" data-id="${esc(d.id)}">${chip(d.color)}<span><strong>${esc(d.name)}</strong><span class="muted sm">${pl(cn,'card')}${r!=null?`. You'd recall about ${Math.round(r*100)}% now`:''}</span></span><span class="n">${k||''}${k?'<span class="muted sm" style="display:block;font-weight:400;line-height:1">ready</span>':''}</span></button>`}).join('')||'<p class="muted">A deck holds one subject, such as a class or a language.</p>'}</div></div></div>`,'today')},
 deck(){
   const d=V.id&&D.deck.get(V.id);if(V.id&&!d){V={name:'today'};return views.today()}field(d?d.color:null);
   const q=d&&plan(d.id),k=q?q.ready.length+q.rev.length+q.neu.length:0,has=cardsOf(V.id).length,inc=d?(d.inc||[]).map(i=>D.deck.get(i)).filter(Boolean):[];
@@ -849,7 +861,6 @@ settings(){
   field(null);const s=D.set,k=[[.85,'Lighter','85%'],[.9,'Balanced','90%'],[.95,'Stronger','95%']];
   return`<main><div class="hero" style="padding-bottom:14px"><div class="w"><div class="top" style="margin-left:-12px">${ic('back','home','Back')}<h1 style="font-size:29px">Settings</h1></div></div></div><div class="w" style="padding-block:6px 32px">
   ${accRow()}
-  ${rmRow()}
   <div class="row"><span><strong>New cards a day</strong><p>Each one adds reviews on later days. 10 is a steady pace. Study all goes past this limit.</p></span><span class="step"><button data-act="per" data-n="-5" aria-label="Fewer">&minus;</button><b>${s.perDay}</b><button data-act="per" data-n="5" aria-label="More">+</button></span></div>
   <div class="row" style="display:block"><strong>How much to remember</strong><p>The share of reviews you should get right. Higher means many more reviews. Applies from each card's next answer.</p><div class="seg">${k.map(([v,a,b])=>`<button data-act="keep" data-v="${v}" aria-pressed="${s.keep===v}">${a}<small>${b}</small></button>`).join('')}</div></div>
   <label class="row"><span><strong>Type my answers</strong><p>Slower, but good for spelling and code.</p></span><input type="checkbox" class="sw" id="s-typed" ${s.typed?'checked':''}></label>
@@ -1062,7 +1073,7 @@ async function photo(f,k){
 const SAMPLE=[['What strengthens a memory more: rereading it, or recalling it?','Recalling it','Known as the testing effect. It is why this app makes you answer before you look.'],['Spreading reviews over days beats one long session. This is called the {{spacing effect}}.','',''],['Who published the first forgetting curve, in 1885?','Hermann Ebbinghaus','He tested himself on lists of made-up syllables.'],['What is interleaving?','Mixing different topics in one study session','It feels harder than one topic at a time, but it trains you to tell ideas apart.'],['What makes a flashcard easy to remember?','It asks for one fact','If an answer has four parts, make four cards.'],['You remembered a card, but it took ten seconds of effort. Which button?','Medium','Hard is for answers you missed or barely got. Recall that takes some effort still counts.'],['What did Robert Bjork call effort that slows practice but improves long-term memory?','A desirable difficulty',''],['After studying, {{sleep}} helps your brain settle new memories.','','']];
 
 /* ---------- quiz: a graded test. It never moves a card's review date by itself; missed cards can be studied afterwards ---------- */
-const GRADES=[[1,'A+',2],[.9,'A',1.500],[.8,'B',1.250],[.7,'C',1],[.6,'D',.75],[0,'F',.25]],gradeOf=x=>GRADES.find(g=>x>=g[0]-1e-9);
+const GRADES=[[1,'A+',1],[.9,'A',.7],[.8,'B',.5],[.7,'C',.35],[.6,'D',.2],[0,'F',.1]],gradeOf=x=>GRADES.find(g=>x>=g[0]-1e-9);
 const LEVELS=[['hard','Hard'],['med','Medium'],['easy','Easy'],['new','New']];
 // A card's difficulty is the last button pressed for it.
 const levelFor=c=>{if(!c.f.st&&!c.r.st)return'new';const g=c.h.length?c.h.at(-1)%10:c.f.D>6.500?1:c.f.D>4?3:4;return g===1?'hard':g===4?'easy':'med'};
@@ -1294,84 +1305,17 @@ const exploreActs={
   wleave(){K.open?panel(''):act.whome()},wleave2(){night(false);K=null;go('explore')},
   wsound(b){const on=!D.set.night;put('set',{...D.set,night:on});b.setAttribute('aria-pressed',on);night(on)}
 };
-/* ---------- reminders ----------
-   The app leaves a small forecast for its service worker (sw.js): cards waiting and streak for each coming day. When a knock arrives,
-   from your own GitHub schedule or from this page's clock, sw.js reads that forecast and words the notification. No card text is in it. */
-const RKEY='recall-remind',RM={on:false,eve:'19:20',late:'21:40',lateOn:true,jwk:null,sent:'',file:'',hide:false,shown:'',ep:'',lost:false,last:0,...(()=>{try{return JSON.parse(local.get(RKEY))||{}}catch{return{}}})()};
-const rmSave=()=>{const{ep,lost,last,...o}=RM;local.set(RKEY,JSON.stringify(o))};
-const canRemind=()=>!hosted&&'serviceWorker'in navigator&&'Notification'in window&&'caches'in window&&/^https?:$/.test(location.protocol);
-const rmOK=()=>RM.on&&canRemind()&&Notification.permission==='granted';
-const mins=t=>+t.slice(0,2)*60+ +t.slice(3),hhmm=t=>new Date(2020,0,1,+t.slice(0,2),+t.slice(3)).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-function forecast(){
-  const t=today(),p=plan(),g=G(),first=cardsOf().map(c=>Math.min(...dirs(c).filter(d=>c[d].st).map(d=>dayNum(c[d].due)))).filter(isFinite).sort((a,b)=>a-b),fresh=Math.min(D.set.perDay,p.waiting),all=[...D.day.values()],n=all.reduce((x,d)=>x+d.n,0),ms=all.reduce((x,d)=>x+d.ms,0),days=[];
-  for(let k=0;k<60;k++){const s=streakNow(g,t+k),z=streakNow(g,t+k+1);days.push({n:k?first.filter(x=>x<=t+k).length+fresh:p.total,s:D.set.game?s.n:0,risk:s.n>0&&!z.n,rest:z.n>0&&z.used>s.used})}
-  return{day:t,cards:cardsOf().length,done:dayRec().n>0,ago:g.last?t-g.last:0,sec:n>9?ms/n/1000:0,morn:morning().length,late:RM.lateOn?RM.late:'',days}}
-let noteT=0;
-const saveNote=()=>{if(!RM.on||hosted||mode!=='idb')return;clearTimeout(noteT);noteT=setTimeout(noteNow,700)};
-async function noteNow(){clearTimeout(noteT);if(!RM.on||hosted||mode!=='idb')return;try{const f=forecast();await(await caches.open('stardeck-note')).put('note',new Response(JSON.stringify(f)));if(rmOK()&&navigator.setAppBadge)await(f.days[0].n?navigator.setAppBadge(f.days[0].n):navigator.clearAppBadge())}catch(e){console.warn('note',e)}}
-const knock=async m=>{await noteNow();const r=await navigator.serviceWorker.ready;r.active.postMessage(m)};
-const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unb=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-async function rmKey(){if(!RM.jwk){const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),{x,y,d}=await crypto.subtle.exportKey('jwk',k.privateKey);RM.jwk={x,y,d};rmSave()}return new Uint8Array([4,...unb(RM.jwk.x),...unb(RM.jwk.y)])}
-async function rmSub(make){
-  if(!('PushManager'in window))return null;const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();const key=await rmKey();
-  if(s&&make&&s.options?.applicationServerKey&&b64u(s.options.applicationServerKey)!==b64u(key)){await s.unsubscribe();s=null}
-  return s||(make?r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key}):null)}
-// Is the subscription this device had still alive, and is it the one GitHub knows?
-async function rmCheck(){if(!RM.on||!canRemind())return;try{const s=await rmSub(rmOK());RM.ep=s?.endpoint||''}catch{RM.ep=''}RM.lost=Notification.permission!=='granted'||!!(RM.sent&&RM.ep!==RM.sent);
-  try{const r=await(await caches.open('stardeck-note')).match('last');RM.last=r?+(await r.text()):0}catch{}if(V.name==='remind'||(RM.lost&&V.name==='today'&&!$('.sheet')))keepScroll()}
-const rmCode=()=>'SD1.'+btoa(JSON.stringify({e:RM.ep,k:RM.jwk,u:appUrl()}));
-// The schedule file for GitHub. It avoids the top of the hour, when GitHub's queue is longest.
-const cronOf=t=>{let m=mins(t);if(m%60===0)m=(m+1435)%1440;return`${m%60} ${m/60|0} * * *`};
-const rmFile=()=>{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';return`name: Stardeck reminders
-on:
-  schedule:
-${[RM.eve,...(RM.lateOn?[RM.late]:[])].map(t=>`    - cron: '${cronOf(t)}'\n      timezone: '${z}'`).join('\n')}
-  workflow_dispatch:
-permissions:
-  contents: read
-jobs:
-  remind:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - run: node remind.mjs
-        env:
-          STARDECK_PHONE: \${{ secrets.STARDECK_PHONE }}
-          STARDECK_COMPUTER: \${{ secrets.STARDECK_COMPUTER }}
-`};
-const repoUrl=()=>{const m=location.hostname.match(/^([\w-]+)\.github\.io$/);return m?`https://github.com/${m[1]}/${location.pathname.split('/')[1]||location.hostname}`:''};
-const secretName=isIOS||/Android/.test(navigator.userAgent)?'STARDECK_PHONE':'STARDECK_COMPUTER',WF='.github/workflows/reminders.yml';
-async function copyText(t,said){try{await navigator.clipboard.writeText(t);toast(said,2600)}catch{const s=sheet(`<h2>Copy this</h2><textarea class="in" rows="8" readonly>${esc(t)}</textarea><button class="btn">Done</button>`);$('textarea',s).select();$('button',s).onclick=s.close}}
-const rmRow=()=>`<div class="row"><span><strong>Reminders</strong><p>${hosted?'These work in the app you install from your own web address, not in this copy.':RM.on?RM.lost?'Reminders stopped. Open this to fix them.':`On, at ${hhmm(RM.eve)}${RM.lateOn?` and ${hhmm(RM.late)}`:''}.`:'A nudge when cards are ready or your streak needs you.'}</p></span>${hosted?'':`<button class="link" data-act="remind">${RM.on?'Open':'Set up'}</button>`}</div>`;
-const rmTip=()=>RM.on&&RM.lost?`<div class="tip" style="margin-top:20px"><strong>Your reminders stopped</strong>This device needs a new reminder code.<button class="btn" data-act="remind" style="margin-top:12px">Fix reminders</button></div>`:!RM.on&&!RM.hide&&canRemind()&&(!isIOS||standalone)&&G().streak>0?`<div class="tip" style="margin-top:20px"><strong>Want a nudge each night?</strong>Stardeck can tell you when cards are ready and when your streak needs you.<button class="btn" data-act="remind" style="margin-top:12px">Set up reminders</button><button class="link" data-act="rmHide">Not now</button></div>`:'';
+/* ---------- install tip on computers and Android ---------- */
 let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(V.name==='today'&&!$('.sheet'))keepScroll()});addEventListener('appinstalled',()=>{INST=null;if(V.name==='today')keepScroll()});
 const instTip=()=>INST&&!D.set.hideInstall?`<div class="tip" style="margin-top:20px"><strong>Stardeck can be its own app</strong>It gets its own window and icon on this computer. Your cards come along.<button class="btn" data-act="instNow" style="margin-top:12px">Install Stardeck</button><button class="link" data-act="hideInstall">Not now</button></div>`:'';
-const rmViews={remind(){
-  field(null);const top=`<main><div class="hero" style="padding-bottom:14px"><div class="w"><div class="top" style="margin-left:-12px">${ic('back','settings','Back')}<h1 style="font-size:29px">Reminders</h1></div></div></div><div class="w stackv" style="padding-block:14px 36px;gap:14px">`,end='</div></main>';
-  if(!canRemind()||(isIOS&&!standalone))return top+(isIOS&&!standalone?`<p style="font-size:18px"><strong>Open Stardeck from your Home Screen first.</strong> iPhones only allow reminders from there.</p><p>In Safari, tap Share, then Add to Home Screen. Open Stardeck from the new icon, then come back to this page.</p>`:`<p style="font-size:18px">This browser can't show reminders.</p><p>On an iPhone you need iOS 16.4 or later. On a computer, use Chrome, Edge or Safari.</p>`)+end;
-  const no=Notification.permission==='denied',times=`<div><label class="row"><span><strong>Evening reminder</strong><p>What's ready tonight, and about how long it takes.</p></span><input type="time" class="in tm" id="rm-eve" value="${RM.eve}"></label><label class="row"><span><strong>Bedtime check</strong><p>Speaks up if your streak needs you. If you're done, it quietly says so.</p></span><input type="checkbox" class="sw" id="rm-on2" ${RM.lateOn?'checked':''}></label>${RM.lateOn?`<label class="row"><span><strong>Bedtime check at</strong></span><input type="time" class="in tm" id="rm-late" value="${RM.late}"></label>`:''}</div>`;
-  if(!RM.on||Notification.permission!=='granted')return top+`<p style="font-size:18px">One calm nudge in the evening, and one before bed if you want it.</p>${times}${no?`<p><strong>Notifications are blocked for Stardeck.</strong> ${isIOS?'Open the Settings app, then Notifications, then Stardeck, and turn on Allow Notifications.':'Allow notifications for this site in your browser or system settings.'} Then come back here.</p>`:'<button class="btn" data-act="rmOn">Turn on reminders</button>'}`+end;
-  const R=repoUrl(),old=RM.file&&RM.file!==rmFile(),code=RM.sent&&RM.sent===RM.ep,li=(n,t,ok,b)=>`<li><h2>${ok?'Done: ':''}${t}</h2>${b}</li>`;
-  return top+`${times}<div class="g2"><button class="btn soft" data-act="rmTest">Show me one</button><button class="btn soft" data-act="rmOff">Turn off</button></div>
-  <p>These work now while Stardeck is open. To get them when it's closed, let your GitHub knock each night. You do this once.</p>${RM.ep?`<ol class="steps">
-  ${li(1,old?'Update the schedule':'Add the schedule',RM.last>0&&!old,`<p>${old?'You changed the times or moved time zones. Replace the text in the file with the new version, then choose Commit changes.':`Create the file <strong class="mono">${WF}</strong> in your Stardeck repository. ${R?'The button opens it filled in. Choose <strong>Commit changes</strong> twice. Already did this from another device? Skip to step 2.':'Paste the copied text into it.'}`}</p><div class="g2">${R?`<a class="btn soft" data-act="rmFile" target="_blank" rel="noopener" href="${esc(old?`${R}/edit/main/${WF}`:`${R}/new/main?filename=${encodeURIComponent(WF)}&value=${encodeURIComponent(rmFile())}`)}">Open on GitHub</a>`:''}<button class="btn soft" data-act="rmCopyFile">Copy the text</button></div>`)}
-  ${li(2,RM.sent&&!code?'Replace the code':'Add this device\'s code',RM.last>0&&code,`<p>On the GitHub page, type <strong class="mono">${secretName}</strong> as the name and paste the code as the secret. The code lets GitHub knock on this device and nothing else. Keep it out of public files.</p><div class="g2"><button class="btn soft" data-act="rmCode">Copy the code</button>${R?`<a class="btn soft" target="_blank" rel="noopener" href="${esc(RM.sent&&!code?`${R}/settings/secrets/actions/${secretName}`:`${R}/settings/secrets/actions/new`)}">Open on GitHub</a>`:''}</div>`)}
-  ${li(3,'Test it',RM.last>0,`<p>Choose <strong>Run workflow</strong>, then close Stardeck. A reminder should arrive in a minute or two.</p>${R?`<a class="btn soft" target="_blank" rel="noopener" href="${R}/actions/workflows/reminders.yml">Open on GitHub</a>`:''}<p class="muted sm" style="margin-top:8px">${RM.last?`Last knock from GitHub: ${new Date(RM.last).toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})}.`:'No knock from GitHub has arrived yet.'}</p>`)}</ol><p class="muted sm">GitHub can run late when it is busy, so treat the times as approximate. If you use Stardeck on two devices, each one only knows about studying it has synced.</p>`:`<div class="tip"><strong>This device couldn't get a reminder address</strong>Check your connection, then try again.<button class="btn" data-act="rmOn" style="margin-top:12px">Try again</button></div>`}`+end}};
-const rmActs={
-  remind(){go('remind');rmKey().catch(()=>{});rmCheck()},rmHide(){RM.hide=true;rmSave();render()},
-  async rmOn(b){b.disabled=true;const p=await Notification.requestPermission();if(p==='granted'){const was=RM.on;RM.on=true;RM.lost=false;try{RM.ep=(await rmSub(true))?.endpoint||''}catch(e){RM.ep='';console.warn('push',e)}rmSave();await noteNow();if(!was)knock({show:'hello'})}render()},
-  rmTest(){knock({show:'test'})},async rmOff(){try{await(await rmSub(false))?.unsubscribe()}catch{}RM.on=false;RM.ep=RM.sent='';RM.lost=false;rmSave();try{await caches.delete('stardeck-note');await navigator.clearAppBadge?.()}catch{}render();toast('Reminders are off')},
-  rmFile(){RM.file=rmFile();rmSave();setTimeout(keepScroll,400);return true},rmCopyFile(){RM.file=rmFile();rmSave();copyText(rmFile(),'Schedule copied').then(keepScroll)},rmCode(){RM.sent=RM.ep;RM.lost=false;rmSave();copyText(rmCode(),'Code copied').then(keepScroll)},
-  async instNow(){const e=INST;INST=null;await e?.prompt();render()}
-};
-function rmTime(e){const v=e.value;if(e.id==='rm-on2')RM.lateOn=e.checked;else if(/^\d\d:\d\d$/.test(v))RM[e.id==='rm-eve'?'eve':'late']=v;else return;rmSave();saveNote();keepScroll()}
-// While the app is open in the background, usually on a computer, its own clock can knock. Phones pause this when you leave the app.
-let hidAt=0,backed=false;
-setInterval(()=>{if(!rmOK()||!document.hidden||mode!=='idb')return;const d=new Date,m=d.getHours()*60+d.getMinutes();
-  for(const[k,t]of[['eve',RM.eve],...(RM.lateOn?[['late',RM.late]]:[])]){const id=d.toDateString()+k,o=(()=>{try{return JSON.parse(local.get(RKEY)).shown}catch{return''}})();if(m>=mins(t)&&m<mins(t)+60&&o!==id&&hidAt){RM.shown=id;rmSave();knock({show:'clock'})}}
-  if(!backed&&hidAt&&Date.now()-hidAt<36e5&&dayRec().n){const n=plan().ready.length;if(n&&!plan().learn.some(u=>u.m.due>Date.now())){backed=true;knock({show:'back',n})}}},2e4);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();backed=plan().ready.length>0;noteNow()}else{hidAt=0;rmCheck();saveNote()}});
-Object.assign(views,exploreViews,accViews,rmViews);after.walk=wake;
+const instActs={async instNow(){const e=INST;INST=null;await e?.prompt();render()}};
+// An earlier version had reminders. If this device turned them on, undo that once.
+async function dropReminders(){
+  let o;try{o=JSON.parse(local.get('recall-remind'))}catch{}if(!o)return;
+  try{await(await(await navigator.serviceWorker.ready).pushManager?.getSubscription())?.unsubscribe();await caches.delete('stardeck-note');await navigator.clearAppBadge?.();
+    if(o.put&&/^d\w+$/.test(o.id||'')&&canSign&&ACC.me)await post(`${FS}${ROOT()}:commit`,{writes:[{update:{name:`${ROOT()}/users/${ACC.me.uid}/docs/push_main`,fields:{}},updateMask:{fieldPaths:[`dev.${o.id}`]}}]},await freshToken());
+    local.set('recall-remind',null)}catch(e){console.warn('reminders',e)}}
+Object.assign(views,exploreViews,accViews);after.walk=wake;
 
 /* ---------- actions ---------- */
 const act={
@@ -1384,7 +1328,7 @@ const act={
   realStudy(){if(!cardsOf().length)return openAdd();const n=readyN();ready(n||cardsOf().length,()=>{start(null,!n);S.from='reality'},n?undefined:'Study all')},
   star(b,e){const q=b.getBoundingClientRect(),k=350/q.width,x=(e.clientX-q.left)*k,y=(e.clientY-q.top)*k,p=(SKY.get(b.dataset.id)||[]).map(p=>[(p.x-x)**2+(p.y-y)**2,p]).sort((a,c)=>a[0]-c[0])[0];$$('.pickring').forEach(r=>r.setAttribute('visibility','hidden'));const i=$('#info');if(!p||p[0]>900){i.innerHTML='';return}
     const c=D.card.get(p[1].id),m=c.f,ring=$('.pickring',b);ring.setAttribute('cx',p[1].x);ring.setAttribute('cy',p[1].y);ring.setAttribute('visibility','visible');info(`<strong>${esc(plain(c.front).slice(0,140))||'(photo)'}</strong><p class="muted sm">${!m.st?'Not lit yet. Study it once to light it.':`You would recall this about ${Math.round(recall(today()-dayNum(m.last),m.S)*100)}% of the time. ${dayNum(m.due)<=today()?'Due today':`Due in ${daysText(dayNum(m.due)-today())}`}.`} ${c.like==null?'Not rated yet.':`You like it ${c.like}%.`}${c.ms>=1000?` Studied for ${tfmt(c.ms)}.`:''}</p><button class="link" data-act="card" data-id="${esc(c.id)}">Open card</button>`)},tricky(){go('deck',{f:'tricky'})},
-  ...quizActs,...exploreActs,...accActs,...rmActs,
+  ...quizActs,...exploreActs,...accActs,...instActs,
   study(){const p=plan();ready(readyN()||p.learn.length,()=>start(null))},studyDeck(){const d=V.id;ready(readyN(d),()=>start(d))},studyAll(){const d=V.name==='deck'?V.id:null;ready(cardsOf(d).length,()=>start(d,true),'Study all')},
   beyond(){go('beyond')},
   doors(){const g=G(),e=RE.echoes(g.run);if(!e)return;const l=RE.doors(hash(D.day.size?[...D.day.keys()].sort()[0]:'sky'),g.past.length+1),s=sheet(`<h2>Where do you begin again?</h2><p>Each universe has its own law. You carry ${pl(e,'new echo').replace('echos','echoes')} with you.</p>${l.map((u,i)=>`<button class="door" data-i="${i}" style="--u:${u.color}">${orbOf(u,54)}<span><strong>${u.name}</strong><span>${RE.LAWS[u.law.k](u.law)}</span></span></button>`).join('')}<button class="btn soft">Stay here for now</button>`);
@@ -1416,7 +1360,7 @@ const keepScroll=()=>{const y=$('main').scrollTop,f=document.activeElement?.data
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(b.type!=='submit'&&b.tagName==='BUTTON')e.preventDefault();act[b.dataset.act](b,e)}});
 $('#app').addEventListener('submit',e=>{e.preventDefault();if(V.name==='edit')saveCard();else if(V.name==='account')submitAccount()});
 $('#app').addEventListener('input',e=>{if(e.target.id==='like-r'){e.target.closest('.like').style.setProperty('--lk',likeCol(+e.target.value));return}if(e.target.id==='q-n'){if(+e.target.value>0){saveSet({n:Math.floor(+e.target.value)});quizFoot()}}else if(e.target.id==='find'){V.q=e.target.value;V.max=0;list()}else if(V.name==='edit'&&e.target.id!=='e-deck'){readForm();advice();if(V.isNew)local.set('recall-draft',JSON.stringify({front:V.card.front,back:V.card.back,note:V.card.note,hint:V.card.hint,rev:V.card.rev}))}});
-$('#app').addEventListener('change',e=>{if(e.target.id==='like-r'){const c=D.card.get(e.target.dataset.id);if(c)put('card',{...c,like:+e.target.value});return}if(e.target.id.startsWith('rm-')){rmTime(e.target);return}if(e.target.id==='q-deck'){saveSet({deck:e.target.value});keepScroll()}if(e.target.id==='q-n')e.target.value=quizFoot();if(e.target.id==='s-typed')put('set',D.set={...D.set,typed:e.target.checked});if(e.target.id==='s-game'){put('set',{...D.set,game:e.target.checked});keepScroll()}if(e.target.id==='s-sound'){put('set',{...D.set,sound:e.target.checked});chime([392,523,659])}if(e.target.id==='e-deck'){if(e.target.value==='+'){readForm();deckSheet(null,d=>{if(d)V.card.deck=d.id;render()})}else{readForm();field(D.deck.get(V.card.deck).color)}}});
+$('#app').addEventListener('change',e=>{if(e.target.id==='like-r'){const c=D.card.get(e.target.dataset.id);if(c)put('card',{...c,like:+e.target.value});return}if(e.target.id==='q-deck'){saveSet({deck:e.target.value});keepScroll()}if(e.target.id==='q-n')e.target.value=quizFoot();if(e.target.id==='s-typed')put('set',D.set={...D.set,typed:e.target.checked});if(e.target.id==='s-game'){put('set',{...D.set,game:e.target.checked});keepScroll()}if(e.target.id==='s-sound'){put('set',{...D.set,sound:e.target.checked});chime([392,523,659])}if(e.target.id==='e-deck'){if(e.target.value==='+'){readForm();deckSheet(null,d=>{if(d)V.card.deck=d.id;render()})}else{readForm();field(D.deck.get(V.card.deck).color)}}});
 addEventListener('keydown',e=>{if(V.name==='walk'&&K&&!$('.sheet')){const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&!K.open&&e.target.tagName!=='INPUT'){e.preventDefault();K.to=null;K.dir=d}else if(e.key==='Enter'&&!K.open&&e.target.tagName!=='BUTTON')act.wact();else if(e.key==='Escape')K.open?panel(''):act.whome();return}
   if(V.name==='quizrun'&&!$('.sheet')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(e.target.id==='qtype'){if(e.key==='Enter'){e.preventDefault();act.qcheck()}}else if('1234'.includes(e.key))$$('.op:not(:disabled)')[+e.key-1]?.click();return}
   if(V.name!=='study'||$('.sheet')||!S?.cur||e.metaKey||e.ctrlKey||e.altKey)return;if(e.target.id==='typed'){if(e.key==='Enter'){e.preventDefault();act.show()}return}if(!S.show&&(e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();act.show()}else if(S.show&&'123'.includes(e.key)&&!S.busy){const b=$$('[data-act=grade]')[+e.key-1];if(b)b.click()}else if(e.key==='u')act.undo()});
@@ -1432,7 +1376,7 @@ document.addEventListener('visibilitychange',()=>{if(canSign&&mode==='idb'){if(d
   clearTimeout(slow);if(!hosted)ACC.load();render();
   if(canSign&&mode==='idb'){await backFromGoogle();ACC.sync();addEventListener('online',()=>ACC.sync());setInterval(()=>document.hidden||ACC.sync(),9e4)}
   if(!hosted&&'serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-  saveNote();rmCheck();
+  dropReminders();
 })();
 }
 </script>
