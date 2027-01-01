@@ -174,6 +174,12 @@ code{font:.86em ui-monospace,Menlo,monospace;background:var(--soft);border-radiu
 .hero{padding-block:calc(10px + env(safe-area-inset-top,0px)) 16px}nav button{min-height:44px;grid-auto-flow:column;align-items:center;gap:8px;padding:6px 10px}.dot{top:7px}.rtop{height:58vh;min-height:190px}.sheet>div{padding-top:18px;gap:10px;max-height:96%}
 .home>.hero>.w{max-width:800px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.150fr);column-gap:26px;align-items:center}.home>.hero>.w>*{grid-column:2}.home>.hero>.w>.top{grid-column:1/-1}.home>.hero .scene{margin:0;width:100%;grid-column:1;grid-row:2/span 3}.home>.hero .pile{margin-top:10px}.pile .index{min-height:0}.pile b{font-size:56px;line-height:62px}.home>.hero .town{display:none}
 }
+/* goals you set, big skies, pasted pictures */
+.btn.two small{display:block;font-size:14px;font-weight:500;line-height:1.3;opacity:.82}.btn.two{line-height:1.25}button.goal{width:100%;text-align:start}.goal .sm{line-height:1.35}.goal.my>b{font-weight:600;color:var(--dim);font-size:15px;white-space:nowrap}.dustn{color:var(--key);white-space:nowrap}.dustn .star{width:14px;height:14px;vertical-align:-1px;margin-inline-start:3px}
+.frame{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(rgba(14,11,34,.55),rgba(26,22,68,.55));box-shadow:0 0 0 1px rgba(200,190,245,.24);margin-top:12px}.cons.vast .frame>svg:first-child{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.cons.look .frame{box-shadow:0 0 0 2px var(--key)}.cons.vast.look .frame>svg:first-child{touch-action:none}.cons.vast.drag .frame>svg:first-child{cursor:grabbing}
+.pan{position:absolute;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(44,37,88,.78);color:var(--ink);transition:opacity .2s}.pan svg{width:22px!important;height:22px!important;fill:none!important;background:none!important;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}.pan:disabled{opacity:0;pointer-events:none}.pan.up{top:8px;left:calc(50% - 22px)}.pan.down{bottom:8px;left:calc(50% - 22px)}.pan.left{left:8px;top:calc(50% - 22px)}.pan.right{right:8px;top:calc(50% - 22px)}
+.cons .mini{position:absolute;right:10px;bottom:10px;width:46px;height:auto;pointer-events:none;background:none}.mini rect{fill:rgba(200,190,245,.16);stroke:rgba(200,190,245,.55);stroke-width:14}.mini .at{fill:rgba(240,203,114,.5);stroke:var(--key)}.skybar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px}.skybar .btn{width:auto;min-height:44px;font-size:16px;padding:6px 16px;white-space:nowrap;background:#2c2558}.skybar [aria-pressed=true]{background:var(--key);color:var(--onkey)}
+.ai{background:var(--soft);border-radius:14px;padding:14px 16px;display:grid;gap:8px}.ai .btn{background:#3a3170;min-height:48px;font-size:17px}.ai summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:#c9b8ff;text-decoration:underline;font-size:16px}.ai pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:10px;padding:12px;margin:4px 0 0;max-height:260px;overflow-y:auto;user-select:text;-webkit-user-select:text}.nopic{padding:14px 0}
 /* home quiz, sign-in, merged explore */
 .or{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:15px;margin-block:4px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}#acf{padding-block:22px 32px;display:grid;gap:14px}#acf .fld{margin:0}#ac-err{color:#ffb3c4;min-height:1.450em}#ac-err:empty{display:none}
 .orbits{display:grid;gap:30px;margin-top:26px}.ohead{display:flex;align-items:center;gap:14px}.flip .ohead{flex-direction:row-reverse}.flip .ohead>div{text-align:end}.flip .olinks{justify-content:flex-end}.ohead>div{flex:1}.ohead h2{overflow-wrap:anywhere}.olinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:9px}.olinks .btn{width:auto;min-height:44px;font-size:16px;padding:6px 18px;background:#2c2558}.orbit .cons{padding-block:4px 0}.orbit .cons svg{background:none}.world{position:static;transform:none;width:auto;flex:none}.world:active{transform:scale(.97)}
@@ -323,7 +329,7 @@ Lucid dreaming|Rewritten rules|Total recall|You, remembering`.split('\n').map(l=
   const stat={focus:'answers',mem:'longest',solid:'solid',days:'best',ach:'ach'};
   const open=(g,s,u)=>u.kind==='b'?g.b[u.b]>=u.need:(u.kind==='ach'?g.ach.length:s[stat[u.kind]])>=u.need;
   const says=u=>u.kind==='b'?`${B[u.b].many} give twice as much stardust.`:{focus:'20% more stardust from every card.',mem:'Cards pay 1% more for each day you waited to review them.',solid:'0.3% more stardust for each card you will remember for a month.',days:'1% more stardust for each day of your streak, up to 30.',ach:'0.25% more stardust for each achievement.'}[u.kind];
-  /* 100 achievements: [group, stat, value, name] */
+  /* Achievements: [group, stat, value, name] */
   const A=[],ach=(g,t,l)=>l.forEach(([v,name])=>A.push({id:t+v,g,t,v,name}));
   ach('Studying','answers',[[10,'Opening the book'],[50,'Warmed up'],[100,'Triple digits'],[250,'Night owl'],[500,'Page turner'],[1000,'A thousand answers'],[2500,'Well read'],[5000,'Scholar of the stars']]);
   ach('Studying','solid',[[1,'It stuck'],[10,'Ten bright stars'],[25,'Long-term thinking'],[50,'Constellation maker'],[100,'Steady sky'],[250,'Unforgettable']]);
@@ -337,8 +343,13 @@ Lucid dreaming|Rewritten rules|Total recall|You, remembering`.split('\n').map(l=
   B.forEach((b,i)=>BN[i].forEach((name,k)=>A.push({id:'b'+i+'.'+[1,25][k],g:'Creating',t:'b',b:i,v:[1,25][k],name})));
   ach('Collecting','ups',[[1,'Small improvement'],[10,'Tinkerer'],[25,'Fine tuning'],[50,'Master builder'],[100,'Nothing left to improve']]);
   ach('Collecting','things',[[10,'Handful of matter'],[50,'Crowded sky'],[100,'Busy universe'],[250,'Standing room only'],[500,'Overflowing']]);
-  const val=(g,s,a)=>a.t==='b'?g.b[a.b]:a.t==='ups'?g.up.length:a.t==='things'?g.b.reduce((n,x)=>n+x,0):a.t==='total'?g.total:a.t==='per'?perCard(g,s):a.t==='lucky'||a.t==='goals'||a.t==='longest'?g[a.t]:s[a.t];
-  const how={answers:'cards studied',solid:'cards you will remember for a month',best:'days in a row',longest:'days remembering one card between reviews',goals:'daily goals finished',lucky:'shooting star caught while studying',total:'stardust earned in total',per:'stardust from one card',ups:'upgrades bought',things:'things in your reality'};
+  ach('Your goals','mine',[[1,'Promise kept'],[5,'Good on your word'],[15,'Self starter'],[40,'At your own pace'],[100,'Your own north star'],[250,'No one had to ask']]);
+  ach('Your goals','mineW',[[1,'A week well planned'],[4,'Moon by moon'],[12,'Season of weeks'],[26,'Half a year of weeks']]);
+  // What an achievement pays. Studying ones are worth a number of cards, so they stay worth earning as your cards pay more.
+  const BY=Object.fromEntries(A.map(a=>[a.id,a])),WORTH={answers:2.5,solid:8,best:5,longest:4,goals:5,lucky:10,ups:5,things:3};
+  const worth=(g,s,a)=>a.t==='mine'||a.t==='mineW'?0:a.t==='total'?a.v*.05:a.t==='per'?a.v*10:a.t==='b'?Math.max(1,Math.round(a.v===1?B[a.b].cost*.1:price(a.b,a.v-1)*.2)):Math.round(WORTH[a.t]*Math.sqrt(a.v))*perCard(g,s);
+  const val=(g,s,a)=>a.t==='mine'||a.t==='mineW'?g[a.t]||0:a.t==='b'?g.b[a.b]:a.t==='ups'?g.up.length:a.t==='things'?g.b.reduce((n,x)=>n+x,0):a.t==='total'?g.total:a.t==='per'?perCard(g,s):a.t==='lucky'||a.t==='goals'||a.t==='longest'?g[a.t]:s[a.t];
+  const how={answers:'cards studied',solid:'cards you will remember for a month',best:'days in a row',longest:'days remembering one card between reviews',goals:'daily goals finished',lucky:'shooting star caught while studying',total:'stardust earned in total',per:'stardust from one card',ups:'upgrades bought',things:'things in your reality',mine:'goals of your own met',mineW:'weekly goals of your own met'};
   const earned=(g,s)=>A.filter(a=>!g.ach.includes(a.id)&&val(g,s,a)>=a.v).map(a=>a.id);
   const high=g=>{let h=-1;g.b.forEach((n,i)=>{if(n)h=i});return h};
   const stage=g=>{const h=high(g);return h<0?0:h<2?1:h<5?2:h<8?3:h<12?4:h<16?5:h<18?6:7};
@@ -346,7 +357,7 @@ Lucid dreaming|Rewritten rules|Total recall|You, remembering`.split('\n').map(l=
   // 1,234 then 1.23 million. Always rounds down, so a price never looks affordable too early.
   const BIG=['million','billion','trillion','quadrillion','quintillion','sextillion','septillion','octillion','nonillion','decillion'],SHORT=['M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
   const fmt=(n,short)=>{if(n<100){const x=Math.floor(n*10+1e-6)/10;return String(x)}if(n<1e6)return Math.floor(n+1e-6).toLocaleString();let k=Math.floor(Math.log10(n)/3+1e-12)-2;if(k>9)return n.toExponential(2);const x=Math.floor(n/10**(k*3+6)*100+1e-6)/100;return x+(short?'':' ')+(short?SHORT:BIG)[k]};
-  return{B,U,UI,A,TIER,perCard,boost,own,wait,waitRate,price,most,open,says,val,how,earned,high,stage,STAGES,fmt,ECHO,BANG,echoes,bangFor,horizon,HZ,LAWS,law,off,upCost,doors};
+  return{B,U,UI,A,BY,worth,TIER,perCard,boost,own,wait,waitRate,price,most,open,says,val,how,earned,high,stage,STAGES,fmt,ECHO,BANG,echoes,bangFor,horizon,HZ,LAWS,law,off,upCost,doors};
 })();
 </script>
 
@@ -372,16 +383,16 @@ function clean(k,o){ // accept only what the app understands, from backups and t
   if(!o||typeof o!=='object'||!/^[\w-]{1,60}$/.test(o.id??''))return null;
   const num=(v,d=0)=>Number.isFinite(+v)?+v:d,str=(v,n=2e4)=>String(v??'').slice(0,n);
   const ids=v=>Array.isArray(v)?[...new Set(v.filter(x=>typeof x==='string'&&/^[\w-]{1,60}$/.test(x)))].slice(0,200):[];
-  const pic=v=>typeof v==='string'&&(/^data:image\/(jpeg|png|webp|gif);base64,[\w+/=]+$/.test(v)||/^[\w-]{16,64}$/.test(v))?v:'';
+  const pic=v=>typeof v==='string'&&(/^https:\/\/[^\s"'<>]{4,1500}$/i.test(v)||/^data:image\/(jpeg|png|webp|gif);base64,[\w+/=]+$/.test(v)||/^[\w-]{16,64}$/.test(v))?v:'';
   const mem=m=>m&&typeof m==='object'?{st:[0,1,2,3].includes(m.st)?m.st:0,S:num(m.S),D:num(m.D),due:num(m.due),last:num(m.last),step:num(m.step),reps:num(m.reps),lapses:num(m.lapses)}:fresh();
   if(k==='deck')return{id:o.id,name:str(o.name,120)||'Untitled',color:/^#[0-9a-f]{6}$/i.test(o.color)?o.color.toLowerCase():Math.abs(num(o.color))%6|0,inc:ids(o.inc),at:num(o.at)};
   if(k==='card')return{id:o.id,deck:str(o.deck,60),front:str(o.front),back:str(o.back),hint:str(o.hint),note:str(o.note),rev:!!o.rev,also:ids(o.also),img:pic(o.img),img2:pic(o.img2),like:o.like==null||!Number.isFinite(+o.like)?null:Math.min(100,Math.max(0,+o.like)),ms:num(o.ms),lit:num(o.lit),at:num(o.at),f:mem(o.f),r:mem(o.r),h:Array.isArray(o.h)?o.h.slice(-100).map(num):[]};
   if(k==='day')return{id:o.id,n:num(o.n),ok:num(o.ok),rn:num(o.rn),rok:num(o.rok),nw:num(o.nw),ms:num(o.ms),extra:num(o.extra)};
-  if(k==='set')return{id:'main',perDay:Math.min(100,Math.max(0,num(o.perDay,NEWCAP)|0)),keep:[.85,.9,.95].includes(o.keep)?o.keep:.9,typed:!!o.typed,backup:num(o.backup),hideInstall:!!o.hideInstall,game:o.game!==false,sound:!!o.sound,ordered:!!o.ordered,flip:!!o.flip,night:!!o.night,hideSign:!!o.hideSign};
+  if(k==='set')return{id:'main',perDay:Math.min(100,Math.max(0,num(o.perDay,NEWCAP)|0)),keep:[.85,.9,.95].includes(o.keep)?o.keep:.9,typed:!!o.typed,backup:num(o.backup),hideInstall:!!o.hideInstall,game:o.game!==false,sound:!!o.sound,ordered:!!o.ordered,flip:!!o.flip,night:!!o.night,hideSign:!!o.hideSign,starter:!!o.starter};
   const uniOf=u=>u&&typeof u==='object'?{name:str(u.name,40)||'Unnamed',color:/^#[0-9a-f]{6}$/i.test(u.color)?u.color:'#a98ef2',law:u.law&&RE.LAWS[u.law.k]?{k:u.law.k,...(u.law.k==='thing'?{i:Math.min(19,Math.max(0,num(u.law.i)|0))}:{})}:null,at:num(u.at),end:num(u.end),from:num(u.from),cards:num(u.cards),made:num(u.made)}:null;
   const trekOf=t=>{t=t&&typeof t==='object'?t:{};return{day:num(t.day),ids:ids(t.ids).slice(-40),old:ids(t.old).slice(-40),found:(Array.isArray(t.found)?t.found:[]).filter(Number.isInteger).slice(0,60),log:(Array.isArray(t.log)?t.log:[]).slice(-12).map(x=>({at:num(x?.at),d:str(x?.d,60),l:num(x?.l),t:str(x?.t,2000)}))}};
   if(k==='game'){const q=o.q&&typeof o.q==='object'?o.q:{},has=(v,l)=>[...new Set(Array.isArray(v)?v:[])].filter(i=>l.some(x=>x.id===i));
-    return{id:'main',v:o.v===2?2:1,dust:num(o.dust),total:num(o.total),b:RE.B.map((_,i)=>Math.max(0,num(o.b?.[i])|0)),up:has(o.up,RE.U),ach:has(o.ach,RE.A),lucky:num(o.lucky),seen:has(o.seen??o.ach,RE.A),echo:Math.max(0,num(o.echo)|0),hz:Math.max(0,num(o.hz)|0),run:num(o.run??o.total),uni:uniOf(o.uni),past:(Array.isArray(o.past)?o.past:[]).slice(-60).map(uniOf).filter(Boolean),tr:trekOf(o.tr),streak:num(o.streak),best:num(o.best),last:num(o.last),rest:num(o.rest),longest:num(o.longest),goals:num(o.goals),qz:(Array.isArray(o.qz)?o.qz:[]).filter(x=>x&&num(x.n)>0).slice(-20).map(x=>({at:num(x.at),d:str(x.d,60),n:num(x.n),ok:num(x.ok)})),q:{day:num(q.day),all:!!q.all,decks:ids(q.decks),list:(Array.isArray(q.list)?q.list:[]).filter(x=>x&&GOALS[x.k]).slice(0,3).map(x=>({k:x.k,goal:num(x.goal,1),n:num(x.n),paid:!!x.paid}))}}}
+    return{id:'main',v:o.v===2?2:1,dust:num(o.dust),total:num(o.total),b:RE.B.map((_,i)=>Math.max(0,num(o.b?.[i])|0)),up:has(o.up,RE.U),ach:has(o.ach,RE.A),lucky:num(o.lucky),seen:has(o.seen??o.ach,RE.A),echo:Math.max(0,num(o.echo)|0),hz:Math.max(0,num(o.hz)|0),run:num(o.run??o.total),uni:uniOf(o.uni),past:(Array.isArray(o.past)?o.past:[]).slice(-60).map(uniOf).filter(Boolean),tr:trekOf(o.tr),streak:num(o.streak),best:num(o.best),last:num(o.last),rest:num(o.rest),longest:num(o.longest),goals:num(o.goals),mine:num(o.mine),mineW:num(o.mineW),av:!!o.av,my:(Array.isArray(o.my)?o.my:[]).filter(x=>x&&typeof x.id==='string'&&/^[\w-]{1,60}$/.test(x.id)&&MINE[x.k]?.t&&num(x.n)>0).slice(0,8).map(x=>({id:x.id,k:x.k,per:x.per==='week'?'week':'day',n:num(x.n),met:num(x.met,-1),hits:num(x.hits),at:num(x.at)})),tal:(Array.isArray(o.tal)?o.tal:[]).filter(x=>x&&num(x.d)>0).slice(-9).map(x=>({d:num(x.d),dust:num(x.dust),ach:num(x.ach),qz:num(x.qz)})),qd:{day:num(o.qd?.day),ids:ids(o.qd?.ids)},qz:(Array.isArray(o.qz)?o.qz:[]).filter(x=>x&&num(x.n)>0).slice(-20).map(x=>({at:num(x.at),d:str(x.d,60),n:num(x.n),ok:num(x.ok)})),q:{day:num(q.day),all:!!q.all,decks:ids(q.decks),list:(Array.isArray(q.list)?q.list:[]).filter(x=>x&&GOALS[x.k]).slice(0,3).map(x=>({k:x.k,goal:num(x.goal,1),n:num(x.n),paid:!!x.paid}))}}}
   return null;
 }
 function take(k,o){const c=clean(k,o);if(!c)return;
@@ -390,8 +401,8 @@ function take(k,o){const c=clean(k,o);if(!c)return;
 function put(k,o){if(k==='set'||k==='game')D[k]=o;else D[k].set(o.id,o);queue(k+'_'+o.id,{k,...o})}
 function del(k,id){D[k].delete(id);queue(k+'_'+id,null)}
 // One write at a time per record; a newer value replaces one still waiting.
-function queue(key,val){
-  if(mode==='idb'){const t=Date.now();if(val)val={...val,_t:t};ACC.touch(key,t)}
+function queue(key,val,t0){
+  if(mode==='idb'){const t=t0||Date.now();if(val)val={...val,_t:t};ACC.touch(key,t)}
   const p=pend.get(key);if(p){p.next=val;p.more=true;return}
   const e={more:false};pend.set(key,e);
   (async()=>{let v=val,tries=0;for(;;){e.more=false;
@@ -486,11 +497,11 @@ const accSay=()=>({busy:'Saving to your account',ok:'Saved to your account',offl
 const accNote=()=>{const e=$('#acc-note');if(e)e.textContent=accSay()};
 async function signedIn(r){
   const s=session(r),other=ACC.uid&&ACC.uid!==s.uid&&(D.card.size||D.deck.size);
-  const link=async()=>{const first=ACC.uid!==s.uid||!ACC.last;ACC.me=s;ACC.uid=s.uid;ACC.email=s.email;if(first){ACC.last='';ACC.dirty={};for(const k of['deck','card','day'])for(const id of D[k].keys())ACC.dirty[k+'_'+id]=T.get(k+'_'+id)||0;if(D.game)ACC.dirty.game_main=T.get('game_main')||0;ACC.dirty.set_main=T.get('set_main')||0}ACC.save();go('today');toast('Signed in. Getting your cards',2600);await ACC.sync(first);toast(ACC.state==='ok'?'Your progress is saved to your account':accSay(),2600)};
+  const link=async()=>{const first=ACC.uid!==s.uid||!ACC.last;ACC.me=s;ACC.uid=s.uid;ACC.email=s.email;if(first){ACC.last='';ACC.dirty={};for(const k of['deck','card','day'])for(const id of D[k].keys())ACC.dirty[k+'_'+id]=T.get(k+'_'+id)||0;if(D.game)ACC.dirty.game_main=T.get('game_main')||0;ACC.dirty.set_main=T.get('set_main')||0}ACC.save();go('today');toast('Signed in. Getting your cards',2600);await ACC.sync(first);if(ACC.state==='ok'&&starter())render();toast(ACC.state==='ok'?'Your progress is saved to your account':accSay(),2600)};
   if(!other)return link();
   const x=sheet(`<h2>Whose cards are these?</h2><p>The cards on this device belong to ${esc(ACC.email||'another account')}. You are signing in as ${esc(s.email)}.</p><button class="btn">Show only ${esc(s.email)}'s cards</button><button class="btn soft">Add these cards to ${esc(s.email)} too</button><button class="btn soft">Cancel</button>`),[a,b,c]=$$('button',x);
   a.onclick=async()=>{x.close();clearDevice();await link()};b.onclick=()=>{x.close();link()};c.onclick=x.close}
-function clearDevice(){for(const k of['card','deck','day'])for(const id of[...D[k].keys()]){D[k].delete(id);idb.write(k+'_'+id,null)}if(D.game){D.game=null;idb.write('game_main',null)}T.clear();ACC.last='';ACC.dirty={}}
+function clearDevice(){for(const k of['card','deck','day'])for(const id of[...D[k].keys()]){D[k].delete(id);idb.write(k+'_'+id,null)}if(D.game){D.game=null;idb.write('game_main',null)}T.clear();ACC.last='';ACC.dirty={};D.set={...D.set,starter:false};idb.write('set_main',{k:'set',...D.set})}
 const ERR={EMAIL_EXISTS:'You already have an account with this email. Choose Sign in instead.',INVALID_LOGIN_CREDENTIALS:'That email and password don\'t match.',EMAIL_NOT_FOUND:'No account uses that email yet. Choose Create account.',INVALID_PASSWORD:'That email and password don\'t match.',WEAK_PASSWORD:'Use a password with at least 6 characters.',INVALID_EMAIL:'That doesn\'t look like an email address.',MISSING_PASSWORD:'Type your password.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many tries. Wait a few minutes, then try again.',OPERATION_NOT_ALLOWED:'This way of signing in isn\'t switched on in Firebase yet.',USER_DISABLED:'This account has been turned off.',OFFLINE:'You are offline. Connect to the internet to sign in.'};
 const errText=e=>ERR[e?.code]||'Sign-in didn\'t work. Try again in a moment.';
 /* Google: a full-page trip to Google and back, because pop-ups are unreliable in Home Screen apps. */
@@ -531,7 +542,7 @@ const cardsOf=deck=>{const set=deck&&reach(deck);return[...D.card.values()].filt
 const names=l=>{l=l.map(d=>d.name);return l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1)};
 const byName=()=>[...D.deck.values()].sort((a,b)=>a.name.localeCompare(b.name));
 // A photo is kept as image data on the phone, or as a stored file's id in the claude.ai version.
-const srcOf=v=>v.startsWith('data:')?v:'/_blob/'+v,picHtml=v=>v?`<img class="pic" src="${srcOf(v)}" alt="Card photo">`:'';
+const srcOf=v=>/^(data|https):/.test(v)?v:'/_blob/'+v,picHtml=v=>v?`<img class="pic" src="${esc(srcOf(v))}" alt="Card picture" referrerpolicy="no-referrer">`:'';
 const canFlip=c=>!isCloze(c)&&!!(c.back||c.img2);
 // How much you like a card, from red (0) to yellow (100). Cards you haven't rated sit in the middle.
 const spark=(x,y,q,c)=>`<path d="M${x} ${y-q}l${q*.3} ${q*.7} ${q*.7} ${q*.3} ${-q*.7} ${q*.3} ${-q*.3} ${q*.7} ${-q*.3} ${-q*.7} ${-q*.7} ${-q*.3} ${q*.7} ${-q*.3}z" fill="${c}"/>`;
@@ -552,8 +563,8 @@ function plan(deck){
   let room=Math.max(0,D.set.perDay+rec.extra-rec.nw);
   const by={};for(const u of us)if(u.m.st===0&&(u.d==='f'||u.card.f.st===2)&&!seen(u))(by[u.deck]??=[]).push(u);
   const lists=Object.values(by).map(l=>l.sort((a,b)=>a.card.at-b.card.at)),waiting=lists.reduce((n,l)=>n+l.length,0);
-  for(let i=0;room>0&&lists.some(l=>l[i]);i++)for(const l of lists)if(l[i]&&room>0){neu.push(l[i]);room--}
-  return{learn,rev,neu,waiting,ready:learn.filter(u=>u.m.due<=now),total:learn.length+rev.length+neu.length};
+  for(const g of[lists.filter(l=>l[0].deck!==SID),lists.filter(l=>l[0].deck===SID)])for(let i=0;room>0&&g.some(l=>l[i]);i++)for(const l of g)if(l[i]&&room>0){neu.push(l[i]);room--}
+  return{learn,rev,neu,waiting,fresh:lists.flat(),ready:learn.filter(u=>u.m.due<=now),total:learn.length+rev.length+neu.length};
 }
 // Interleave: spread every deck, and the new cards, evenly through the session.
 function weave(groups){const out=[];for(const g of groups){const l=[...g];for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}l.forEach((u,i)=>out.push([(i+Math.random())/l.length,u]))}return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
@@ -584,7 +595,12 @@ function firstGame(was){
   const g={streak:run,best,last,rest:0,longest:0,goals:0,q:{day:0,all:false,decks:[],list:[]},...was,id:'main',v:2,dust:n,total:n,b:RE.B.map(()=>0),up:[],ach:[],seen:[],lucky:0,echo:0,hz:0,run:n,uni:null,past:[],tr:{day:0,ids:[],old:[],found:[],log:[]}};
   g.ach=RE.earned(g,facts(g));g.seen=[...g.ach];firstMemo={was,n,c:D.card.size,g};return g
 }
-const earn=(g,x)=>{g.dust+=x;g.total+=x;g.run+=x};
+const earn=(g,x)=>{g.dust+=x;g.total+=x;g.run+=x;if(x>0)tick(g,'dust',x)};
+// Only a new card, or one whose timer has run out, earns stardust. One card can earn four times a day at most.
+const owes=m=>!m.st||(m.st===2?dayNum(m.due)<=today():m.due<=Date.now()),owesAny=c=>owes(c.f)||(dirs(c).length>1&&c.f.st===2&&owes(c.r));
+const paidOut=c=>{const t=today();return(c.h||[]).filter(x=>dayNum(Math.floor(x/10)*1000)===t).length>=4};
+// In a quiz, such a card earns once a day.
+const quizPays=c=>{const q=G().qd;return owesAny(c)&&!(q?.day===today()&&q.ids.includes(c.id))};
 const G=()=>D.game?.v===2?D.game:firstGame(D.game);
 // Only a day with cards due can break a streak, and a saved rest night covers a missed one.
 function streakNow(g=G()){
@@ -592,6 +608,35 @@ function streakNow(g=G()){
   const due=Math.min(...units().filter(u=>u.m.st).map(u=>dayNum(u.m.due))),miss=Math.max(0,t-Math.max(g.last+1,due));
   return miss>g.rest?{n:0,rest:g.rest,used:0}:{n:g.streak,rest:g.rest-miss,used:miss}
 }
+/* ---------- goals you set yourself: each day or each week. They lead to achievements, never to stardust ---------- */
+const sinceDay=(from,f)=>[...D.day.values()].reduce((n,d)=>+d.id>=from?n+f(d):n,0),tally=(g,from,k)=>(g.tal||[]).reduce((n,x)=>x.d>=from?n+(x[k]||0):n,0);
+const MINE={
+  cards:{name:'Cards answered',t:n=>`Answer ${pl(n,'card')}`,def:[20,120],got:(g,f)=>sinceDay(f,d=>d.n)},
+  fresh:{name:'New cards learned',t:n=>`Learn ${pl(n,'new card')}`,def:[5,30],got:(g,f)=>sinceDay(f,d=>d.nw)},
+  min:{name:'Minutes studied',t:n=>`Study for ${pl(n,'minute')}`,def:[10,60],got:(g,f)=>Math.floor(sinceDay(f,d=>d.ms)/6e4)},
+  made:{name:'Cards added',t:n=>`Add ${pl(n,'card')}`,def:[5,20],got:(g,f)=>{const a=dayStart(f);return[...D.card.values()].filter(c=>c.at>=a&&c.deck!==SID).length}},
+  quiz:{name:'Quizzes finished',t:n=>`Finish ${n===1?'a quiz':`${n} quizzes`}`,def:[1,3],got:(g,f)=>tally(g,f,'qz')},
+  dust:{name:'Stardust earned',game:true,t:n=>`Earn ${RE.fmt(n)} stardust`,def:[20,120],got:(g,f)=>tally(g,f,'dust')},
+  ach:{name:'Achievements earned',game:true,t:n=>`Earn ${pl(n,'achievement')}`,def:[1,3],got:(g,f)=>tally(g,f,'ach')}};
+// What happened on each of the last days, for goals that need it.
+const tick=(g,k,n=1)=>{const t=today(),l=(g.tal||[]).filter(x=>x.d>t-8),i=l.findIndex(x=>x.d===t),o={d:t,dust:0,ach:0,qz:0,...l[i]};o[k]+=n;if(i<0)l.push(o);else l[i]=o;g.tal=l};
+const spanOf=per=>{const t=today();return per==='week'?t-(t+3)%7:t}; // weeks start on Monday
+function meet(g){const out=[];g.my=(g.my||[]).map(x=>{const from=spanOf(x.per);if(x.met>=from||MINE[x.k].got(g,from)<x.n)return x;out.push(x);g.mine=(g.mine||0)+1;if(x.per==='week')g.mineW=(g.mineW||0)+1;return{...x,met:today(),hits:x.hits+1}});return out}
+const DONE='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 13l5 5 9-11"/></svg>';
+function myGoals(){
+  const g=G(),l=(g.my||[]).filter(x=>D.set.game||!MINE[x.k].game),f=n=>RE.fmt(n,1);
+  return`<div class="sec"><div class="head"><h2>Goals you set</h2>${(g.my||[]).length<8?'<button class="link" data-act="myGoal">New goal</button>':''}</div>${l.map(x=>{const from=spanOf(x.per),n=Math.min(x.n,MINE[x.k].got(g,from)),ok=x.met>=from;return`<button class="goal my ${ok?'ok':''}" data-act="myGoal" data-id="${x.id}"><span class="ck">${ok?DONE:''}</span><span>${MINE[x.k].t(x.n)}<span class="muted sm" style="display:block">${x.per==='week'?'This week':'Today'}${x.hits?`. Met ${pl(x.hits,'time')} so far`:''}</span>${ok?'':`<span class="bar" style="display:block"><i style="width:${n/x.n*100}%"></i></span>`}</span><b>${ok?'':`${f(n)} of ${f(x.n)}`}</b></button>`}).join('')||`<p class="muted">Choose your own target for cards, minutes, quizzes${D.set.game?', stardust':''} and more, each day or each week. Meeting them earns achievements.</p>`}</div>`}
+// Reads "2,500", "3 million" or "1.5B".
+function readNum(s){const m=String(s).replace(/,/g,'').trim().match(/^(\d*\.?\d+)\s*([a-z]*)/i);if(!m)return 0;const u=m[2].toLowerCase(),L=[['k','thousand'],['m','million'],['b','billion'],['t','trillion'],['qa','quadrillion'],['qi','quintillion'],['sx','sextillion'],['sp','septillion']],i=u?L.findIndex(([a,b])=>u===a||b===u||b+'s'===u):-1;return u&&i<0?0:+m[1]*(i<0?1:1000**(i+1))}
+function goalSheet(id){
+  const g=G(),old=(g.my||[]).find(x=>x.id===id),ks=Object.keys(MINE).filter(k=>D.set.game||!MINE[k].game);let k=old?.k||'cards',per=old?.per||'day',mine=!!old;
+  const def=()=>{const n=MINE[k].def[per==='week'?1:0];return k==='dust'?+(n*RE.perCard(g,facts(g))).toPrecision(2):n},txt=n=>n<1e6?String(n):RE.fmt(n);
+  const s=sheet(`<h2>${old?'Change this goal':'New goal'}</h2><label class="fld" style="margin:0"><span>What to count</span><select class="in" id="mg-k">${ks.map(x=>`<option value="${x}" ${x===k?'selected':''}>${MINE[x].name}</option>`).join('')}</select></label><div role="group" aria-label="How often"><strong>How often</strong><div class="seg two"><button data-p="day">Each day<small>starts over at 4 am</small></button><button data-p="week">Each week<small>starts on Monday</small></button></div></div><label class="fld" style="margin:0"><span>How many</span><input class="in" id="mg-n" autocomplete="off" value="${txt(old?old.n:def())}"></label><p id="mg-t" class="muted" role="status"></p><button class="btn" id="mg-ok">${old?'Save changes':'Add goal'}</button>${old?'<button class="btn soft" id="mg-del">Delete this goal</button>':''}<button class="btn soft" id="mg-no">Cancel</button>`);
+  const box=$('#mg-n',s),val=()=>{const n=readNum(box.value);return k==='dust'?n:Math.floor(n)},draw=()=>{box.inputMode=k==='dust'?'text':'numeric';$$('[data-p]',s).forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===per));const n=val();$('#mg-ok',s).disabled=!(n>0&&n<1e30);$('#mg-t',s).textContent=n>0?`${MINE[k].t(n)}, each ${per}.${D.set.game?' It counts toward achievements and pays no stardust.':''}`:'Type a number above zero.'},fresh=()=>{if(!mine)box.value=txt(def());draw()};
+  $('#mg-k',s).onchange=e=>{k=e.target.value;mine=false;fresh()};$$('[data-p]',s).forEach(b=>b.onclick=()=>{per=b.dataset.p;fresh()});box.oninput=()=>{mine=true;draw()};draw();
+  const keep=f=>{const h=begin();h.my=f(h.my||[]);put('game',h);s.close();keepScroll()};
+  $('#mg-ok',s).onclick=()=>{const n=val(),from=spanOf(per);keep(l=>{const same=old&&old.k===k&&old.per===per,o={id:old?.id||uid(),k,per,n,hits:same?old.hits:0,at:old?.at||Date.now(),met:same&&old.met>=from||MINE[k].got(G(),from)>=n?today():-1};return old?l.map(x=>x.id===old.id?o:x):[...l,o]});toast(old?'Goal changed':'Goal added')};
+  if(old)$('#mg-del',s).onclick=()=>{keep(l=>l.filter(x=>x.id!==old.id));toast('Goal deleted')};$('#mg-no',s).onclick=s.close}
 function newGoals(){
   const t=today(),p=plan(),list=[],add=(k,goal)=>list.push({k,goal,n:0,paid:false});if(p.total)add('clear',p.total);
   const far=p.rev.filter(u=>t-dayNum(u.m.last)>=7).length,study=[],rest=units().filter(u=>!u.m.st).length<10?[['make',3]]:[],by=(a,b)=>hash(t+a[0])-hash(t+b[0]);
@@ -606,8 +651,14 @@ function settle(g){ // pays finished goals, awards achievements, saves, and says
   const won=[],s=facts(g),per=RE.perCard(g,s);let extra=0;for(const x of g.q.list)if(!x.paid&&x.n>=x.goal){x.paid=true;g.goals++;extra+=GOALPAY*per*(RE.law(g,'goal')?3:1);won.push(x.k)}
   const all=!g.q.all&&g.q.list.length>1&&g.q.list.every(x=>x.paid);if(all){g.q.all=true;extra+=2*GOALPAY*per}
   earn(g,extra);let hz=0;while(RE.horizon(g.hz+1)<=s.answers){g.hz++;g.echo+=RE.HZ;hz++}
-  const a=RE.earned(g,s);g.ach=[...g.ach,...a];put('game',g);
-  if(D.set.game){if(hz)say(`Horizon ${g.hz} reached: ${hz*RE.HZ} echoes`);if(won.length)say(`${all?'All goals done':'Goal done'}: ${RE.fmt(extra)} stardust`);if(a.length)say(a.length===1?`Achievement: ${RE.A.find(x=>x.id===a[0]).name}`:`${a.length} achievements earned`);if(won.length||a.length)chime([523,659,784])}
+  let a=[],paid=0,back=0;const met=[];
+  if(!g.av){g.av=true;back=g.ach.reduce((n,id)=>n+RE.worth(g,s,RE.BY[id]),0);earn(g,back)} // achievements from before they paid
+  for(let i=0;i<5;i++){const n=RE.earned(g,s),pay=n.reduce((x,id)=>x+RE.worth(g,s,RE.BY[id]),0);if(n.length){g.ach=[...g.ach,...n];earn(g,pay);tick(g,'ach',n.length);a=a.concat(n);paid+=pay}const m=meet(g);met.push(...m);if(!n.length&&!m.length)break}
+  put('game',g);
+  if(D.set.game){if(hz)say(`Horizon ${g.hz} reached: ${hz*RE.HZ} echoes`);if(won.length)say(`${all?'All goals done':'Goal done'}: ${RE.fmt(extra)} stardust`);if(back)say(`Your ${pl(g.ach.length-a.length,'achievement')} just paid ${RE.fmt(back)} stardust`);if(a.length)say(`${a.length===1?`Achievement: ${RE.BY[a[0]].name}`:`${a.length} achievements earned`}${paid?`, ${RE.fmt(paid)} stardust`:''}`)}
+  for(const x of met)say(`You met your goal: ${MINE[x.k].t(x.n).replace(/^./,c=>c.toLowerCase())}`);
+  if((D.set.game&&(won.length||a.length))||met.length)chime([523,659,784]);
+  extra+=paid;
   return extra
 }
 const GOALPAY=3; // a goal pays as much as three cards
@@ -621,7 +672,7 @@ function reward(u,was,g,rating){ // call before the card is saved
   if(due){if(rating>1)g.longest=Math.max(g.longest,gap);if(gap>=7)bump(g,'long')}
   if(was.lapses>=TRICKY)bump(g,'tricky');if(!g.q.decks.includes(u.deck))g.q.decks.push(u.deck);bump(g,'mix',0,g.q.decks.length);
   // Flicking past a card in under a second is not studying it, so it pays nothing.
-  const real=S.redo||Date.now()-S.t0>=1000,lucky=real&&(!was.st||due)&&hash(t+u.c+u.d)%(RE.law(g,'lucky')?13:40)===0;S.redo=false;if(lucky)g.lucky++;
+  const real=(S.redo||Date.now()-S.t0>=1000)&&owes(was)&&!paidOut(u.card),lucky=real&&(!was.st||due)&&hash(t+u.c+u.d)%(RE.law(g,'lucky')?13:40)===0;S.redo=false;if(lucky)g.lucky++;
   const pts=real?RE.perCard(g,facts(g))*(due?RE.wait(g,gap):1)*(lucky?10:1):0;
   earn(g,pts);return{pts,lucky}
 }
@@ -734,7 +785,7 @@ const COS={sparks:[],redraw(){},
     const loop=now=>{if(!cv.isConnected)return;if(!document.hidden&&cv.getBoundingClientRect().bottom>0)draw(now);requestAnimationFrame(loop)};requestAnimationFrame(loop);
   }
 };
-const shell=(html,tab)=>`<main>${html}</main><div id="info"></div><nav aria-label="Main"><div class="brand">${STAR}<strong>Stardeck</strong></div><div class="w">${[['today','Home','home'],['explore','Explore','explore'],...(D.set.game?[['reality','Your Reality','reality']]:[]),['progress','Progress','chart']].map(([n,l,i])=>`<button data-act="tab" data-v="${n}" ${tab===n?'aria-current="page"':''}>${svg(i)}${l}${n==='reality'&&unseen().length?'<i class="dot" role="img" aria-label="New achievement"></i>':''}</button>`).join('')}</div>${moonNote()}</nav>`;
+const shell=(html,tab)=>`<main>${html}</main><div id="info"></div><nav aria-label="Main"><div class="brand">${STAR}<strong>Stardeck</strong></div><div class="w">${[['today','Home','home'],['explore','Sky','sky'],...(D.set.game?[['reality','Your Reality','reality']]:[]),['progress','Progress','chart']].map(([n,l,i])=>`<button data-act="tab" data-v="${n}" ${tab===n?'aria-current="page"':''}>${svg(i)}${l}${n==='reality'&&unseen().length?'<i class="dot" role="img" aria-label="New achievement"></i>':''}</button>`).join('')}</div>${moonNote()}</nav>`;
 const unseen=()=>{const g=G();return g.ach.filter(i=>!g.seen.includes(i))};
 /* ---------- Your Reality: screens ---------- */
 const TABS=[['b','Create'],['u','Upgrades'],['a','Achievements']];
@@ -759,11 +810,12 @@ function realPanel(){
     const need={focus:u=>`Study ${u.need.toLocaleString()} cards in total`,mem:u=>`Remember a card ${u.need} days after its last review`,solid:u=>`Have ${pl(u.need,'card')} you will remember for a month`,days:u=>`Study ${u.need} days in a row`,ach:u=>`Earn ${u.need} achievements`};
     el.innerHTML=`<h2 class="rh">${got.length} of 100 upgrades</h2>${ups.map(row).join('')||'<p class="muted" style="padding-block:6px 10px">Nothing to upgrade yet. Make more things, or keep studying, to unlock some.</p>'}${soon.length?`<h2 class="rh">Unlock by studying</h2>${soon.map(u=>`<div class="rb lock">${upIcon(u)}<span class="rt"><strong>${u.name}</strong><span class="rg">${need[u.kind](u)}</span></span></div>`).join('')}`:''}${got.length?`<h2 class="rh">Yours</h2><div class="ugrid">${got.map(u=>`<button data-act="uinfo" data-id="${u.id}" aria-label="${esc(u.name)}">${upIcon(u)}</button>`).join('')}</div>`:''}`}
   else{
-    const by=['Studying','Stardust','Creating','Collecting'],un=unseen();
+    const by=['Studying','Your goals','Stardust','Creating','Collecting'],un=unseen();
     if(un.length){V.fresh=[...new Set([...un,...(V.fresh||[])])];put('game',{...g,seen:[...g.ach]});$('nav .dot')?.remove();$('#rtabs [data-v=a] i')?.remove()}
     const fresh=(V.fresh||[]).map(i=>RE.A.find(a=>a.id===i));
-    el.innerHTML=`<h2 class="rh">${g.ach.length} of 100 achievements</h2><div class="bar"><i style="width:${g.ach.length}%"></i></div><p class="muted sm" style="padding-top:8px">Tap a medal to see what it takes.</p>${fresh.length?`<h2 class="rh">New since you last looked</h2>${fresh.slice(0,8).map(a=>`<div class="newach">${a.t==='b'?icon(a.b):sign(a.t)}<span><strong>${esc(a.name)}</strong><span class="muted sm">${achText(a)}</span></span></div>`).join('')}${fresh.length>8?`<p class="muted sm">And ${fresh.length-8} more, marked below.</p>`:''}`:''}${by.map(k=>{const l=RE.A.filter(a=>a.g===k);return`<h2 class="rh">${k}<span class="muted sm">${l.filter(a=>g.ach.includes(a.id)).length} of ${l.length}</span></h2><div class="medals">${l.map(a=>{const on=g.ach.includes(a.id);return`<button class="medal ${on?'on':''} ${V.fresh?.includes(a.id)?'fresh':''}" data-act="ainfo" data-id="${a.id}" aria-label="${esc(a.name)}, ${on?'earned':'not earned yet'}">${medal(a)}</button>`}).join('')}</div>`}).join('')}`}
+    el.innerHTML=`<h2 class="rh">${g.ach.length} of ${RE.A.length} achievements</h2><div class="bar"><i style="width:${g.ach.length/RE.A.length*100}%"></i></div><p class="muted sm" style="padding-top:8px">Tap a medal to see what it takes and what it pays.</p>${fresh.length?`<h2 class="rh">New since you last looked</h2>${fresh.slice(0,8).map(a=>`<div class="newach">${a.t==='b'?icon(a.b):sign(a.t)}<span><strong>${esc(a.name)}</strong><span class="muted sm">${achText(a)}. ${achPay(a,g,'Paid about')}</span></span></div>`).join('')}${fresh.length>8?`<p class="muted sm">And ${fresh.length-8} more, marked below.</p>`:''}`:''}${by.map(k=>{const l=RE.A.filter(a=>a.g===k);return`<h2 class="rh">${k}<span class="muted sm">${l.filter(a=>g.ach.includes(a.id)).length} of ${l.length}</span></h2><div class="medals">${l.map(a=>{const on=g.ach.includes(a.id);return`<button class="medal ${on?'on':''} ${V.fresh?.includes(a.id)?'fresh':''}" data-act="ainfo" data-id="${a.id}" aria-label="${esc(a.name)}, ${on?'earned':'not earned yet'}">${medal(a)}</button>`}).join('')}</div>`}).join('')}`}
 }
+const achPay=(a,g,w='Worth')=>{const n=RE.worth(g,facts(g),a);return n?`${w} <b class="dustn">${RE.fmt(n,1)}${STAR}</b>`:'A badge only, since you set these goals yourself.'};
 const achText=a=>a.t==='b'?`Have ${a.v===1?`your first ${RE.B[a.b].one.toLowerCase()}`:`${a.v} ${RE.B[a.b].many.toLowerCase()}`}`:`${RE.fmt(a.v)} ${a.v===1?RE.how[a.t].replace('goals','goal').replace('cards','card').replace('upgrades','upgrade'):RE.how[a.t]}`;
 // The way onward: always a next horizon, and in time a new universe.
 const hzBar=(g,s)=>{const a=RE.horizon(g.hz),b=RE.horizon(g.hz+1);return`<div class="bar"><i style="width:${Math.min(1,(s.answers-a)/(b-a))*100}%"></i></div>`};
@@ -776,7 +828,7 @@ function beyondView(){
   <div class="sec lv"><h2 style="margin-bottom:4px">Horizon ${g.hz+1}</h2>${hzBar(g,s)}<p class="muted sm" style="padding-top:6px">${pl(left,'more card')} to study. Reaching it leaves 2 echoes, and then there is another.</p></div>
   <div class="sec"><h2>${cur?`You are in ${esc(cur.name)}`:'You are in your first universe'}</h2><p>${cur?.law?`Its law: ${RE.LAWS[cur.law.k](cur.law)}.`:'It has no special law. The next ones will.'} It has made ${RE.fmt(g.run)} stardust so far.</p>${e?`<button class="btn" data-act="doors" style="margin-top:14px">Begin a new universe, +${e.toLocaleString()} echoes</button><p class="muted sm" style="padding-top:8px">Your things, upgrades and stardust start over. Achievements, echoes, cards and streak stay. One more echo at ${RE.fmt(more)} stardust.</p>`:`<div class="bar" style="margin-top:12px"><i style="width:${Math.max(1,Math.min(1,Math.log10(1+g.run)/12)*100)}%"></i></div><p class="muted sm" style="padding-top:6px">When it has made 1 trillion stardust, you can begin a new universe and carry echoes into it.</p>`}</div>
   ${n?`<div class="sec"><h2>Universes you made</h2>${[...g.past].reverse().map(u=>`<div class="urow">${orbOf(u)}<span><strong>${esc(u.name)}</strong><span class="muted sm">Built from ${pl(u.cards,'card')} you studied. ${RE.fmt(u.made)} stardust.</span></span></div>`).join('')}</div>`:''}</div></main>`}
-const SIGN={answers:'M6 4h9l4 4v12H6zM15 4v4h4M9 12h7M9 16h5',solid:'M12 3l2.200 6 6 2.200-6 2.200L12 19.500l-2.200-6.100-6-2.200 6-2.200z',best:'M20 14.500A8.500 8.500 0 119.500 4a7 7 0 0010.500 10.500z',longest:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.500l3 2',goals:'M5 13l4.500 4.500L19 7',lucky:'M21 3l-9 9M15 3l-5 5M21 9l-5 5M9 11l1.500 3 3 1.500-3 1.500L9 20l-1.500-3-3-1.500 3-1.500z',total:'M12 3v18M3 12h18M6 6l12 12M18 6L6 18',per:'M12 5v14M5 12h14',ups:'M12 20V5M6 11l6-6 6 6',things:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',focus:'M12 3a6 6 0 00-3.500 10.900V17h7v-3.100A6 6 0 0012 3zM9.500 20.500h5',mem:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.500l3 2',days:'M20 14.500A8.500 8.500 0 119.500 4a7 7 0 0010.500 10.500z',ach:'M7 4h10v5a5 5 0 01-10 0zM12 14v4M8.500 20.500h7M7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4'};
+const SIGN={mine:'M6 21V4M6 5h11l-2.500 4L17 13H6',mineW:'M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4M9 15.500l2 2 4-4',answers:'M6 4h9l4 4v12H6zM15 4v4h4M9 12h7M9 16h5',solid:'M12 3l2.200 6 6 2.200-6 2.200L12 19.500l-2.200-6.100-6-2.200 6-2.200z',best:'M20 14.500A8.500 8.500 0 119.500 4a7 7 0 0010.500 10.500z',longest:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.500l3 2',goals:'M5 13l4.500 4.500L19 7',lucky:'M21 3l-9 9M15 3l-5 5M21 9l-5 5M9 11l1.500 3 3 1.500-3 1.500L9 20l-1.500-3-3-1.500 3-1.500z',total:'M12 3v18M3 12h18M6 6l12 12M18 6L6 18',per:'M12 5v14M5 12h14',ups:'M12 20V5M6 11l6-6 6 6',things:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',focus:'M12 3a6 6 0 00-3.500 10.900V17h7v-3.100A6 6 0 0012 3zM9.500 20.500h5',mem:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.500l3 2',days:'M20 14.500A8.500 8.500 0 119.500 4a7 7 0 0010.500 10.500z',ach:'M7 4h10v5a5 5 0 01-10 0zM12 14v4M8.500 20.500h7M7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4'};
 const sign=k=>`<svg viewBox="0 0 24 24" class="sg" aria-hidden="true"><path d="${SIGN[k]}"/></svg>`;
 const upIcon=u=>`<span class="ui t${u.kind==='b'?u.k:Math.min(3,u.k)}">${u.kind==='b'?icon(u.b):sign(u.kind)}</span>`;
 const medal=a=>(a.t==='b'?icon(a.b):sign(a.t))+`<small>${a.v>=1e3&&a.v<1e6?a.v/1e3+'K':RE.fmt(a.v,1)}</small>`;
@@ -788,23 +840,23 @@ function buy(cost,change){const g=begin();if(cost>g.dust){toast(`${RE.fmt(cost-g
 function render(){clearTimeout(timer);$('#app').innerHTML=views[V.name]();$('.study')?.insertAdjacentHTML('beforeend',SIDES());after[V.name]?.()}
 const views={
 today(){
-  field(null);const p=plan(),n=p.ready.length+p.rev.length+p.neu.length,decks=byName(),rec=dayRec(),play=D.set.game&&D.card.size,g=G(),run=streakNow(),q=goalsNow(),pay=GOALPAY*RE.perCard(g,facts(g))*(RE.law(g,'goal')?3:1),every=cardsOf().length,allBtn=`<button class="btn alt" data-act="studyAll">Study all ${pl(every,'card')}</button>`;
+  field(null);const p=plan(),n=p.ready.length+p.rev.length+p.neu.length,decks=byName(),rec=dayRec(),play=D.set.game&&D.card.size,g=G(),run=streakNow(),q=goalsNow(),pay=GOALPAY*RE.perCard(g,facts(g))*(RE.law(g,'goal')?3:1),every=cardsOf().length,m=p.ready.length+p.rev.length+p.fresh.length,timed=every>m,opt=(a,t,d,k='alt')=>`<button class="btn ${k} two" data-act="${a}"><span>${t}<small>${d}</small></span></button>`,allBtn=opt('studyAll',`Study all ${pl(every,'card')}`,timed?`even cards still on a timer${D.set.game?', which earn no stardust':''}`:'every card you have'),freshBtn=m>n&&timed?opt('studyFresh',`Study all ${m} new and ready`,'skips cards still on a timer'):'';
   const tot=[...D.day.values()].reduce((a,d)=>[a[0]+d.ms,a[1]+d.n],[0,0]),per=tot[1]>20?tot[0]/tot[1]:9000,mins=Math.max(1,Math.round((n+p.neu.length)*per/6e4));
   const dueDecks=[...new Set([...p.learn,...p.rev,...p.neu].map(u=>D.deck.get(u.deck)?.color))].slice(0,4);
   const edges=(dueDecks.length?dueDecks:[2,5]).map((c,i,a)=>{const k=a.length-i;return`<i style="background:${mix('#1a1535',hexOf(c),.62)};transform:translate(${k%2?k*2:-k*2}px,${k*7}px) rotate(${k%2?.5*k:-.5*k}deg)"></i>`}).join('');
   let lab,big,sub,btn='';
   if(!D.card.size){lab='Your first card';big='<b class="t">Nothing to study yet</b>';sub='<p>Add a card, paste a list,</p><p>or try the sample deck.</p>';btn=`<div class="stackv"><button class="btn" data-act="tab" data-v="add">Add a card</button><div class="g2"><button class="btn alt" data-act="import">Paste a list</button><button class="btn alt" data-act="sample">Sample deck</button></div></div>`}
-  else if(n){lab='Ready to study';big=`<b>${n}</b>`;const bits=[p.ready.length+p.rev.length&&pl(p.ready.length+p.rev.length,'review'),p.neu.length&&`${p.neu.length} new`].filter(Boolean).join(' and ');sub=`<p>${bits}, about ${mins} min</p>`;btn=`<div class="stackv"><button class="btn" data-act="study">Start</button>${every>n?allBtn:''}</div>`}
-  else if(p.learn.length){const at=Math.min(...p.learn.map(u=>u.m.due));lab='Settling';big=`<b>${p.learn.length}</b>`;sub=`<p>coming back at ${clock(at)}</p>`;btn=`<div class="stackv"><button class="btn" data-act="study">Look now</button>${allBtn}</div>`}
-  else{const nx=nextDay();lab=rec.n?`${pl(rec.n,'answer')} today`:'All caught up';big='<b class="t">Done for today</b>';sub=nx?`<p>${pl(nx.n,'card')} due ${nx.when}</p>`:`<p>No reviews scheduled</p>`;btn=`<div class="stackv">${every?allBtn:''}${p.waiting?'<button class="btn alt" data-act="more">Learn 5 more new cards</button>':''}</div>`}
+  else if(n){lab='Ready to study';big=`<b>${n}</b>`;const bits=[p.ready.length+p.rev.length&&pl(p.ready.length+p.rev.length,'review'),p.neu.length&&`${p.neu.length} new`].filter(Boolean).join(' and ');sub=`<p>${bits}, about ${mins} min</p>`;btn=`<div class="stackv">${opt('study',`Study today's ${pl(n,'card')}`,'new and ready cards, the best pace for memory','')}${freshBtn}${every>n?allBtn:''}</div>`}
+  else if(p.learn.length){const at=Math.min(...p.learn.map(u=>u.m.due));lab='Settling';big=`<b>${p.learn.length}</b>`;sub=`<p>coming back at ${clock(at)}</p>`;btn=`<div class="stackv"><button class="btn" data-act="study">Look now</button>${freshBtn}${allBtn}</div>`}
+  else{const nx=nextDay();lab=rec.n?`${pl(rec.n,'answer')} today`:'All caught up';big='<b class="t">Done for today</b>';sub=nx?`<p>${pl(nx.n,'card')} due ${nx.when}</p>`:`<p>No reviews scheduled</p>`;btn=`<div class="stackv">${freshBtn}${every?allBtn:''}${p.waiting?'<button class="btn alt" data-act="more">Learn 5 more new cards</button>':''}</div>`}
   const install=!hosted&&isIOS&&!standalone&&!D.set.hideInstall?`<div class="tip" style="margin-top:20px"><strong>Put this on your Home Screen first</strong>In Safari, tap Share, then Add to Home Screen. Open it from there and add your cards in that copy, because cards made in this browser tab stay in this tab. <button class="link" data-act="hideInstall">Hide this</button></div>`:'';
   const nosave=mode==='none'?`<div class="tip" style="margin-top:20px"><strong>Changes here are not being saved</strong>${hosted?'Sign in to Claude and reload to keep your cards.':'This browser is blocking storage. Turn off Private Browsing and reload.'}</div>`:'';
   return shell(`<div class="home"><div class="hero sky"><div class="w"><div class="top"><h1>Home</h1>${play?`${dustPill(g)}`:''}${D.card.size?ic('search','all','Search cards'):''}${ic('gear','settings','Settings')}</div>${SCENE}<div class="pile">${edges}<div class="index"><div class="lab"><span>${lab}</span>${play&&run.n?`<span class="st">${NIGHT}${pl(run.n,'day')} in a row</span>`:''}</div>${big}${sub}</div></div><div style="padding-top:${8+7*(dueDecks.length||2)}px">${btn}</div></div>${NOOK}${TOWN}</div>
-  <div class="w" style="padding-bottom:28px">${nosave}${install||instTip()}${signTip()}${morningTip()}${D.card.size?`<div class="sec"><h2>Add cards</h2><div class="g2"><button class="btn soft" data-act="tab" data-v="add">${svg('plus').replace('<svg','<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"')}New card</button><button class="btn soft" data-act="import">Paste a list</button></div></div>${quizCard()}`:''}${play&&q.list.length?`<div class="sec"><h2 style="margin-bottom:2px">Today's goals</h2>${q.list.map(x=>{const n=x.k==='clear'&&!x.paid?Math.max(0,x.goal-p.total):x.n;return`<div class="goal ${x.paid?'ok':''}"><span class="ck">${x.paid?'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 13l5 5 9-11"/></svg>':''}</span><span>${GOALS[x.k](x.goal)}${!x.paid&&x.goal>1?`<span class="bar" style="display:block"><i style="width:${n/x.goal*100}%"></i></span>`:''}</span><b>${x.paid?'':`${RE.fmt(pay,1)}${STAR}`}</b></div>`}).join('')}<p class="muted sm" style="padding-top:10px">${q.all?'All done, bonus included.':q.list.length>1?`Finish them all for ${RE.fmt(2*pay)} more.`:''}${run.used?' A rest day kept your streak safe.':''}</p></div>`:''}<div class="sec"><div class="head"><h2>Decks</h2><button class="link" data-act="newDeck">New deck</button></div>${decks.map(d=>{const set=reach(d.id),k=[...p.ready,...p.rev,...p.neu].filter(u=>inside(u.card,set)).length,r=shaky(units(d.id)),cn=cardsOf(d.id).length;return`<button class="deck" data-act="deck" data-id="${esc(d.id)}">${chip(d.color)}<span><strong>${esc(d.name)}</strong><span class="muted sm">${pl(cn,'card')}${r!=null?`. You'd recall about ${Math.round(r*100)}% now`:''}</span></span><span class="n">${k||''}${k?'<span class="muted sm" style="display:block;font-weight:400;line-height:1">ready</span>':''}</span></button>`}).join('')||'<p class="muted">A deck holds one subject, such as a class or a language.</p>'}</div></div></div>`,'today')},
+  <div class="w" style="padding-bottom:28px">${nosave}${install||instTip()}${signTip()}${morningTip()}${D.card.size?`<div class="sec"><h2>Add cards</h2><div class="g2"><button class="btn soft" data-act="tab" data-v="add">${svg('plus').replace('<svg','<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"')}New card</button><button class="btn soft" data-act="import">Paste a list</button></div></div>${quizCard()}`:''}${play&&q.list.length?`<div class="sec"><h2 style="margin-bottom:2px">Today's goals</h2>${q.list.map(x=>{const n=x.k==='clear'&&!x.paid?Math.max(0,x.goal-p.total):x.n;return`<div class="goal ${x.paid?'ok':''}"><span class="ck">${x.paid?'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 13l5 5 9-11"/></svg>':''}</span><span>${GOALS[x.k](x.goal)}${!x.paid&&x.goal>1?`<span class="bar" style="display:block"><i style="width:${n/x.goal*100}%"></i></span>`:''}</span><b>${x.paid?'':`${RE.fmt(pay,1)}${STAR}`}</b></div>`}).join('')}<p class="muted sm" style="padding-top:10px">${q.all?'All done, bonus included.':q.list.length>1?`Finish them all for ${RE.fmt(2*pay)} more.`:''}${run.used?' A rest day kept your streak safe.':''}</p></div>`:''}${D.card.size?myGoals():''}<div class="sec"><div class="head"><h2>Decks</h2><button class="link" data-act="newDeck">New deck</button></div>${decks.map(d=>{const set=reach(d.id),k=[...p.ready,...p.rev,...p.neu].filter(u=>inside(u.card,set)).length,r=shaky(units(d.id)),cn=cardsOf(d.id).length;return`<button class="deck" data-act="deck" data-id="${esc(d.id)}">${chip(d.color)}<span><strong>${esc(d.name)}</strong><span class="muted sm">${pl(cn,'card')}${r!=null?`. You'd recall about ${Math.round(r*100)}% now`:''}</span></span><span class="n">${k||''}${k?'<span class="muted sm" style="display:block;font-weight:400;line-height:1">ready</span>':''}</span></button>`}).join('')||'<p class="muted">A deck holds one subject, such as a class or a language.</p>'}</div></div></div>`,'today')},
 deck(){
   const d=V.id&&D.deck.get(V.id);if(V.id&&!d){V={name:'today'};return views.today()}field(d?d.color:null);
   const q=d&&plan(d.id),k=q?q.ready.length+q.rev.length+q.neu.length:0,has=cardsOf(V.id).length,inc=d?(d.inc||[]).map(i=>D.deck.get(i)).filter(Boolean):[];
-  return shell(`<div class="hero"><div class="w"><div class="top" style="margin-left:-12px">${ic('back','home','Back')}<h1 style="font-size:29px">${d?esc(d.name):'All cards'}</h1>${d?ic('edit','editDeck','Edit deck'):''}</div>${d?`${inc.length?`<p style="margin-top:4px">Includes ${esc(names(inc))}</p>`:''}<div class="stackv" style="margin-top:16px">${k?`<button class="btn" data-act="studyDeck">Study ${k} ready now</button>`:''}${has>k||!k?`<button class="btn ${k?'alt':''}" data-act="studyAll" ${has?'':'disabled'}>${has?`Study all ${pl(has,'card')}`:'No cards yet'}</button>`:''}<div class="g2"><button class="btn alt" data-act="addTo">Add a card</button><button class="btn alt" data-act="fromDecks">Add decks</button></div>${has?'<button class="btn alt" data-act="quizDeck">Quiz this deck</button>':''}</div>`:''}</div></div>
+  return shell(`<div class="hero"><div class="w"><div class="top" style="margin-left:-12px">${ic('back','home','Back')}<h1 style="font-size:29px">${d?esc(d.name):'All cards'}</h1>${d?ic('edit','editDeck','Edit deck'):''}</div>${d?`${inc.length?`<p style="margin-top:4px">Includes ${esc(names(inc))}</p>`:''}<div class="stackv" style="margin-top:16px">${k?`<button class="btn" data-act="studyDeck">Study ${k} ready now</button>`:''}${q&&freshN(d.id)>k&&freshN(d.id)<has?`<button class="btn alt" data-act="studyFresh">Study all ${freshN(d.id)} new and ready</button>`:''}${has>k||!k?`<button class="btn ${k?'alt':''}" data-act="studyAll" ${has?'':'disabled'}>${has?`Study all ${pl(has,'card')}`:'No cards yet'}</button>`:''}<div class="g2"><button class="btn alt" data-act="addTo">Add a card</button><button class="btn alt" data-act="fromDecks">Add decks</button></div>${has?'<button class="btn alt" data-act="quizDeck">Quiz this deck</button>':''}</div>`:''}</div></div>
   <div class="w" style="padding-block:16px 28px"><input class="in" id="find" type="search" placeholder="Search ${d?'this deck':'all cards'}" aria-label="Search cards" value="${esc(V.q||'')}" autocomplete="off"><div class="fil">${[['all','All'],['due','Due'],['new','New'],['tricky','Tricky']].map(([f,l])=>`<button data-act="filter" data-f="${f}" aria-pressed="${(V.f||'all')===f}">${l}</button>`).join('')}${d?'<button data-act="import">Paste a list</button>':''}</div>${has?`<button class="link" data-act="select">${V.sel?'Stop selecting':'Select cards to add to another deck'}</button>`:''}<div id="list"></div></div>${V.sel?'<div class="selbar"><div class="w" id="selbar"></div></div>':''}`,'')},
 study(){
   const u=S.cur;if(!u)return S.wait?views.wait():views.done();
@@ -830,7 +882,7 @@ done(){
   return`<div class="study"><div class="w"><div class="top">&nbsp;</div></div><div class="stage w"><div class="index" style="flex:1 0 auto;cursor:default"><div class="lab2">Session finished</div><div class="q" style="font-size:36px;font-weight:750;letter-spacing:-.02em">${S.morn?'The morning after':S.only?'You went over your misses':S.all?'You studied every card':'Done for today'}</div>${play&&S.dust?`<div class="win">+${RE.fmt(S.dust,1)}${STAR}<small>stardust</small></div>`:''}<div class="x" style="font-size:20px;color:inherit;${play?'':'margin-top:36px'}">${pl(S.n,'answer')}${acc!=null?`, ${acc}% recalled`:''}.${play&&S.up?` ${pl(S.up,'star')} grew brighter.`:''}${play&&g.streak>1?` ${g.streak} days in a row.`:''}${nx?` ${pl(nx.n,'card')} due ${nx.when}.`:''}</div>${play?`<div class="lv" style="height:72px;padding-top:8px"><strong>${lv>S.lv?`You reached level ${lv}: `:`Level ${lv}, `}${titleOf(lv)}</strong>${lvBar()}</div>`:''}<div class="x">${cat} ${S.morn?'What stayed is yours. What faded will come back soon, and stick better for it.':'Cards come back just before you would forget them.'}</div>${SLEEPY}</div></div><div class="foot w"><button class="btn" data-act="quit">Finish</button>${buy?`<button class="btn alt" data-act="reality">You can afford: ${buy.name}</button>`:''}${more?'<button class="btn alt" data-act="more">Learn 5 more new cards</button>':''}</div></div>`},
 reality(){
   field(null);const p=plan(),n=p.ready.length+p.rev.length+p.neu.length,all=cardsOf().length,g=G();
-  return shell(`<div class="real" data-e="${RE.stage(g)}"><div class="rtop"><canvas data-act="realStudy" aria-hidden="true"></canvas><div class="rhead"><h1>Your Reality</h1><div id="rhead">${realHead()}</div></div><div class="rfoot"><p id="rstage"></p><button class="btn" data-act="realStudy">${n?`Study ${pl(n,'card')} for stardust`:all?`Nothing due. Study all ${all}`:'Add your first card'}</button></div></div><div class="rtabs"><div class="w" id="rtabs"></div></div><div class="w rpanel" id="rpanel"></div></div>`,'reality')},
+  return shell(`<div class="real" data-e="${RE.stage(g)}"><div class="rtop"><canvas data-act="realStudy" aria-hidden="true"></canvas><div class="rhead"><h1>Your Reality</h1><div id="rhead">${realHead()}</div></div><div class="rfoot"><p id="rstage"></p><button class="btn" data-act="realStudy">${n?`Study ${pl(n,'card')} for stardust`:all?freshN()?`Study ${pl(freshN(),'new card')} for stardust`:'Nothing is ready yet':'Add your first card'}</button></div></div><div class="rtabs"><div class="w" id="rtabs"></div></div><div class="w rpanel" id="rpanel"></div></div>`,'reality')},
 beyond(){return beyondView()},
 edit(){
   const c=V.card,ds=[...D.deck.values()].sort((a,b)=>a.name.localeCompare(b.name)),dk=D.deck.get(c.deck);field(dk?dk.color:null);
@@ -889,20 +941,44 @@ function gameStats(){
   const g=G(),run=streakNow(),days=[...D.day.values()],ans=days.reduce((n,d)=>n+d.n,0),min=Math.round(days.reduce((n,d)=>n+d.ms,0)/6e4),lv=levelOf(ans),best=Math.max(g.best,run.n);
   const rec=[[pl(run.n,'day'),'current streak'],[pl(best,'day'),'best streak'],[ans.toLocaleString(),'answers'],[min<60?`${min} min`:`${Math.floor(min/60)} h ${min%60} min`,'time studied'],[pl(g.longest,'day'),'longest you remembered a card without review'],[pl(g.goals,'goal'),'finished']];
   return`<div class="sec lv"><h2 style="margin-bottom:4px">Level ${lv}, ${titleOf(lv)}</h2>${lvBar()}</div><div class="sec"><h2 style="margin-bottom:2px">Your records</h2><div class="rec">${rec.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><p class="muted sm">${g.rest?`You have ${pl(g.rest,'rest day')} saved. `:''}Every 7 days of streak earns a rest day that covers one you miss. Days with nothing due never break it.</p></div>
-  <div class="sec"><div class="head"><h2>Achievements</h2><button class="link" data-act="medals">See them all</button></div><div class="bar"><i style="width:${g.ach.length}%"></i></div><p class="muted sm" style="padding-top:6px">${g.ach.length} of 100 earned</p></div>`;
+  <div class="sec"><div class="head"><h2>Achievements</h2><button class="link" data-act="medals">See them all</button></div><div class="bar"><i style="width:${g.ach.length/RE.A.length*100}%"></i></div><p class="muted sm" style="padding-top:6px">${g.ach.length} of ${RE.A.length} earned</p></div>`;
 }
 const lvBar=()=>{const n=answers(),l=levelOf(n),a=needFor(l),b=needFor(l+1);return`<div class="bar"><i style="width:${(n-a)/(b-a)*100}%"></i></div><span class="muted sm" style="line-height:1.6">${pl(b-n,'more card')} to level ${l+1}</span>`};
-/* A deck's constellation. Star positions come from each card's place in the deck, so they never move as you add more. */
-const SKY=new Map;
+/* A deck's constellation. Up to 150 stars fill one window. A bigger deck gets a bigger sky, seen through the same window: swipe sideways,
+   use the arrows, or tap Look around to drag any way. Until then an up or down swipe scrolls the page as usual. */
+const SKY=new Map,VIEWS=new Map,WINDOW=150,CW=350;let LOOK=null;
 function constellation(d,l,t){
-  const all=l.length;l=l.slice(0,150);const H=Math.round(Math.min(340,150+l.length*1.700)),o=hash(d.id),fr=x=>x-Math.floor(x),h=hexOf(d.color);let tint=h;for(let i=0;i<9&&light(tint)<.5;i++)tint=mix(tint,'#d5ccff',.2);
-  const pts=l.map((c,i)=>{const m=c.f,due=m.st&&dayNum(m.due)<=t,R=m.S?recall(t-dayNum(m.last),m.S):0;return{id:c.id,col:likeCol(c.like),z:2.400+Math.min(6,1.500*Math.log2(1+(c.ms||0)/3e4)),x:+(18+fr((o%997)/997+(i+1)*.7548777)*314).toFixed(1),y:+(18+fr((o%991)/991+(i+1)*.5698403)*(H-36)).toFixed(1),k:tierOf(m),due,op:R>=.9?.62+(R-.9)*3.8:Math.max(.28,.62-(.9-R)*2)}});SKY.set(d.id,pts);
-  const big=pts.filter(p=>p.k>1),inn=big.slice(0,1),out=big.slice(1);let lines=''; // join the stronger stars, nearest first
-  while(out.length){let b=[1e9];for(const a of inn)for(let j=0;j<out.length;j++){const q=(a.x-out[j].x)**2+(a.y-out[j].y)**2;if(q<b[0])b=[q,a,j]}const p=out.splice(b[2],1)[0];inn.push(p);lines+=`M${b[1].x} ${b[1].y}L${p.x} ${p.y}`}
-  const dot=p=>!p.k?`<circle cx="${p.x}" cy="${p.y}" r="${p.z.toFixed(1)}" fill="none" stroke="${p.col}" stroke-width="1.200" opacity=".6"/>`:`<g opacity="${p.op.toFixed(2)}" ${p.due?'class="tw"':''}><circle cx="${p.x}" cy="${p.y}" r="${(p.z*2.300).toFixed(1)}" fill="${p.col}" opacity=".18"/>${p.k===3?spark(p.x,p.y,+(p.z*1.700+3).toFixed(1),p.col):''}<circle cx="${p.x}" cy="${p.y}" r="${(p.k===3?p.z*.6:p.z).toFixed(1)}" fill="${p.k===3?'#fff6dc':p.col}"/></g>`;
-  const st=pts.filter(p=>p.k===3).length,nw=pts.filter(p=>!p.k).length;
-  return`<div class="cons"><svg viewBox="0 0 350 ${H}" data-act="star" data-id="${esc(d.id)}" role="img" aria-label="${esc(d.name)}: ${pl(l.length,'star')}, ${st} at full strength, ${nw} not lit yet">${lines?`<path d="${lines}" stroke="${tint}" stroke-width="1.300" opacity=".45" fill="none"/>`:''}${pts.map(dot).join('')}<circle class="pickring" r="13" fill="none" stroke="#fff3c9" stroke-width="1.500" visibility="hidden"/></svg>${all>l.length?`<p class="muted sm">Showing the first ${l.length} of ${all} stars.</p>`:''}</div>`;
+  const all=l.length,big=all>WINDOW,grow=big?Math.sqrt(Math.ceil(all/50)*50/WINDOW):1,H=big?340:Math.round(Math.min(340,150+all*1.700)),W=Math.round(CW*grow),T2=Math.round(H*grow),o=hash(d.id),fr=x=>x-Math.floor(x),h=hexOf(d.color);let tint=h;for(let i=0;i<9&&light(tint)<.5;i++)tint=mix(tint,'#d5ccff',.2);
+  const pts=l.map((c,i)=>{const m=c.f,due=m.st&&dayNum(m.due)<=t,R=m.S?recall(t-dayNum(m.last),m.S):0;return{id:c.id,col:likeCol(c.like),z:2.400+Math.min(6,1.500*Math.log2(1+(c.ms||0)/3e4)),x:+(18+fr((o%997)/997+(i+1)*.7548777)*(W-36)).toFixed(1),y:+(18+fr((o%991)/991+(i+1)*.5698403)*(T2-36)).toFixed(1),k:tierOf(m),due,op:R>=.9?.62+(R-.9)*3.8:Math.max(.28,.62-(.9-R)*2)}});
+  // Join the stronger stars, nearest first.
+  const S2=pts.filter(p=>p.k>1),far=S2.map(()=>[1e12,0]),ins=S2.map(()=>false),lines=[];let cur=0;if(S2.length)ins[0]=true;
+  for(let n=1;n<S2.length;n++){let best=-1;S2.forEach((p,j)=>{if(ins[j])return;const q=(p.x-S2[cur].x)**2+(p.y-S2[cur].y)**2;if(q<far[j][0])far[j]=[q,cur];if(best<0||far[j][0]<far[best][0])best=j});ins[best]=true;lines.push([S2[far[best][1]],S2[best]]);cur=best}
+  const sky={pts,lines,tint,W,T:T2,H,big,pick:null};SKY.set(d.id,sky);
+  const v=big?VIEWS.get(d.id)||{x:(W-CW)/2,y:(T2-H)/2}:{x:0,y:0};v.x=Math.min(W-CW,Math.max(0,v.x));v.y=Math.min(T2-H,Math.max(0,v.y));VIEWS.set(d.id,v);
+  const st=pts.filter(p=>p.k===3).length,nw=pts.filter(p=>!p.k).length,id=esc(d.id),svgs=`<svg viewBox="0 0 ${CW} ${H}" data-act="star" data-id="${id}" role="img" aria-label="${esc(d.name)}: ${pl(all,'star')}, ${st} at full strength, ${nw} not lit yet"><g class="cam" transform="translate(${-v.x} ${-v.y})">${starsIn(sky,v)}</g></svg>`;
+  if(!big)return`<div class="cons">${svgs}</div>`;
+  const arrow=(n,dx,dy,p)=>`<button class="pan ${n}" data-act="pan" data-id="${id}" data-x="${dx}" data-y="${dy}" aria-label="Look ${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg></button>`,on=LOOK===d.id;
+  return`<div class="cons vast ${on?'look':''}" data-sky="${id}"><div class="frame">${svgs}${arrow('up',0,-1,'M6 15l6-6 6 6')}${arrow('down',0,1,'M6 9l6 6 6-6')}${arrow('left',-1,0,'M15 6l-6 6 6 6')}${arrow('right',1,0,'M9 6l6 6-6 6')}<svg class="mini" viewBox="-4 -4 ${W+8} ${T2+8}" aria-hidden="true"><rect width="${W}" height="${T2}" rx="24"/><rect class="at" width="${CW}" height="${H}" rx="18"/></svg></div><div class="skybar"><span class="muted sm">${lookText(all,on)}</span><button class="btn soft" data-act="look" data-id="${id}" aria-pressed="${on}">${on?'Done':'Look around'}</button></div></div>`;
 }
+const lookText=(n,on)=>on?'Drag the sky any way you like.':`${pl(n,'star')}. Swipe sideways or use the arrows.`;
+function starsIn(s,v){ // only what the window can see, plus a margin
+  const M=130,see=p=>!s.big||(p.x>v.x-M&&p.x<v.x+CW+M&&p.y>v.y-M&&p.y<v.y+s.H+M);v.dx=v.x;v.dy=v.y;
+  const line=s.lines.filter(([a,b])=>see(a)||see(b)).map(([a,b])=>`M${a.x} ${a.y}L${b.x} ${b.y}`).join('');
+  return`${line?`<path d="${line}" stroke="${s.tint}" stroke-width="1.300" opacity=".45" fill="none"/>`:''}${s.pts.filter(see).map(p=>!p.k?`<circle cx="${p.x}" cy="${p.y}" r="${p.z.toFixed(1)}" fill="none" stroke="${p.col}" stroke-width="1.200" opacity=".6"/>`:`<g opacity="${p.op.toFixed(2)}" ${p.due?'class="tw"':''}><circle cx="${p.x}" cy="${p.y}" r="${(p.z*2.300).toFixed(1)}" fill="${p.col}" opacity=".18"/>${p.k===3?spark(p.x,p.y,+(p.z*1.700+3).toFixed(1),p.col):''}<circle cx="${p.x}" cy="${p.y}" r="${(p.k===3?p.z*.6:p.z).toFixed(1)}" fill="${p.k===3?'#fff6dc':p.col}"/></g>`).join('')}<circle class="pickring" r="13" fill="none" stroke="#fff3c9" stroke-width="1.500" ${s.pick?`cx="${s.pick.x}" cy="${s.pick.y}"`:'visibility="hidden"'}/>`}
+function lookTo(el,x,y){ // move the window over the sky
+  const id=el.dataset.sky,s=SKY.get(id),v=VIEWS.get(id);v.x=Math.min(s.W-CW,Math.max(0,x));v.y=Math.min(s.T-s.H,Math.max(0,y));const cam=$('.cam',el);
+  if(Math.abs(v.x-v.dx)>80||Math.abs(v.y-v.dy)>80)cam.innerHTML=starsIn(s,v);cam.setAttribute('transform',`translate(${-v.x} ${-v.y})`);skyEdges(el)}
+function skyEdges(el){const s=SKY.get(el.dataset.sky),v=VIEWS.get(el.dataset.sky),at=$('.at',el);at.setAttribute('x',v.x);at.setAttribute('y',v.y);for(const[n,off]of[['up',v.y<1],['down',v.y>s.T-s.H-1],['left',v.x<1],['right',v.x>s.W-CW-1]])$('.pan.'+n,el).disabled=off}
+function glide(el,dx,dy){const v=VIEWS.get(el.dataset.sky),x=v.x,y=v.y,n=v.run=(v.run||0)+1;if(calm()){lookTo(el,x+dx,y+dy);return}const t0=performance.now(),go=now=>{if(v.run!==n||!el.isConnected)return;const k=Math.min(1,(now-t0)/320),q=1-(1-k)**3;lookTo(el,x+dx*q,y+dy*q);if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
+function setLook(id){LOOK=id;$$('.cons.vast').forEach(el=>{const on=el.dataset.sky===id,b=$('[data-act=look]',el);el.classList.toggle('look',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Done':'Look around';$('.skybar span',el).textContent=lookText(SKY.get(el.dataset.sky).pts.length,on)})}
+const skyBind=()=>$$('.cons.vast').forEach(el=>{
+  const sv=$('.frame>svg',el),id=el.dataset.sky;let d=null,moved=false;skyEdges(el);
+  sv.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button)return;const v=VIEWS.get(id);v.run=(v.run||0)+1;moved=false;d={x:e.clientX,y:e.clientY,vx:v.x,vy:v.y,k:CW/sv.getBoundingClientRect().width}});
+  sv.addEventListener('pointermove',e=>{if(!d||!e.isPrimary)return;const a=e.clientX-d.x,b=e.clientY-d.y;if(!moved){if(Math.hypot(a,b)<7)return;moved=true;try{sv.setPointerCapture(e.pointerId)}catch{}el.classList.add('drag')}lookTo(el,d.vx-a*d.k,d.vy-b*d.k)});
+  const end=()=>{d=null;el.classList.remove('drag')};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end);
+  sv.addEventListener('click',e=>{if(moved){e.stopPropagation();moved=false}},true); // a drag is not a tap on a star
+});
+document.addEventListener('pointerdown',e=>{if(LOOK&&!e.target.closest?.('.cons.look'))setLook(null)});
 const same=(a,b)=>{const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();return!!n(a)&&n(a)===n(b)};
 const gapText2=m=>m.st===2?daysText(dayNum(m.due)-today()):gapText(m.due-Date.now());
 function nextDay(){const t=today(),m=new Map;for(const u of units())if(u.m.st===2){const k=dayNum(u.m.due)-t;if(k>0)m.set(k,(m.get(k)||0)+1)}if(!m.size)return null;const k=Math.min(...m.keys());return{n:m.get(k),when:k===1?'tomorrow':k<7?new Date(dayStart(t+k)).toLocaleDateString([],{weekday:'long'}):`in ${daysText(k)}`}}
@@ -926,13 +1002,14 @@ function selbar(){
 
 /* ---------- study session ---------- */
 // Asks how to study, remembers the answer, then starts.
-function ready(n,go,title='Ready to study?'){
-  const s=sheet(`<h2>${title}</h2>${n?`<p class="muted">${pl(n,'card')}</p>`:''}<div role="group" aria-label="Order"><strong>Order</strong><div class="seg two">${[[0,'Shuffled','mixes everything'],[1,'In order','as you added them']].map(([v,a,b])=>`<button data-o="${v}">${a}<small>${b}</small></button>`).join('')}</div></div><div role="group" aria-label="Side shown first"><strong>Show first</strong><div class="seg two">${[[0,'Question','regular cards'],[1,'Answer','swapped sides']].map(([v,a,b])=>`<button data-f="${v}">${a}<small>${b}</small></button>`).join('')}</div></div><button class="btn">Start</button>`);
+function ready(n,go,title='Ready to study?',note=''){
+  const s=sheet(`<h2>${title}</h2>${n?`<p class="muted">${pl(n,'card')}${note?`. ${note}`:''}</p>`:''}<div role="group" aria-label="Order"><strong>Order</strong><div class="seg two">${[[0,'Shuffled','mixes everything'],[1,'In order','as you added them']].map(([v,a,b])=>`<button data-o="${v}">${a}<small>${b}</small></button>`).join('')}</div></div><div role="group" aria-label="Side shown first"><strong>Show first</strong><div class="seg two">${[[0,'Question','regular cards'],[1,'Answer','swapped sides']].map(([v,a,b])=>`<button data-f="${v}">${a}<small>${b}</small></button>`).join('')}</div></div><button class="btn">Start</button>`);
   const draw=()=>{$$('[data-o]',s).forEach(b=>b.setAttribute('aria-pressed',!!+b.dataset.o===D.set.ordered));$$('[data-f]',s).forEach(b=>b.setAttribute('aria-pressed',!!+b.dataset.f===D.set.flip))};draw();
   $$('[data-o]',s).forEach(b=>b.onclick=()=>{put('set',{...D.set,ordered:!!+b.dataset.o});draw()});$$('[data-f]',s).forEach(b=>b.onclick=()=>{put('set',{...D.set,flip:!!+b.dataset.f});draw()});
   $('.btn',s).onclick=()=>{s.close();go()};setTimeout(()=>$('.btn',s)?.focus(),40);
 }
 const lineUp=l=>l.sort((a,b)=>(D.deck.get(a.deck)?.name||'').localeCompare(D.deck.get(b.deck)?.name||'')||a.card.at-b.card.at);
+const freshN=deck=>{const p=plan(deck);return p.ready.length+p.rev.length+p.fresh.length};
 const readyN=deck=>{const p=plan(deck);return p.ready.length+p.rev.length+p.neu.length};
 // Work left, for the progress bar: a new card needs two good answers, anything else needs one.
 const load=u=>D.card.get(u.c)?.[u.d].st===0?2:1;
@@ -940,7 +1017,7 @@ const learning=()=>plan(S.deck).learn.filter(u=>(!S.only||S.only.has(u.c))&&!S.h
 const left=()=>S.queue.reduce((n,u)=>n+load(u),0)+(S.cur?load(S.cur):0)+learning().filter(u=>!(S.cur&&u.c===S.cur.c&&u.d===S.cur.d)).length;
 const pctDone=()=>{const l=left();S.base=Math.max(S.base||1,l);return(1-l/S.base)*100};
 function start(deck,all,only){
-  const p=plan(deck);let groups=[...groupBy(p.rev,u=>u.deck),p.neu];
+  const p=plan(deck);let groups=[...groupBy(p.rev,u=>u.deck),...(all==='fresh'?groupBy(p.fresh,u=>u.deck):[p.neu])];if(all==='fresh')all=false;
   if(all){ // every card once, due or not, one direction each: whichever is due sooner
     const held=new Map(p.learn.map(u=>[u.c,u.d])),us=cardsOf(deck).filter(c=>!only||only.includes(c.id)).map(c=>{const d=held.has(c.id)?held.get(c.id):dirs(c).length>1&&c.f.st===2&&c.r.due<c.f.due?'r':'f';return{c:c.id,d,deck:c.deck,m:c[d],card:c}});
     groups=groupBy(us,u=>u.deck)}
@@ -1033,22 +1110,70 @@ function saveCard(){
   if(V.isNew){local.set('recall-deck',c.deck);local.set('recall-draft',null);toast('Card saved. Add another?');const n=blankCard(c.deck);n.rev=c.rev;V.card=n;render();$('main').scrollTop=0;$('#e-front').focus()}else{toast('Card saved');leaveEdit()}
 }
 function leaveEdit(){const r=V.ret||{name:'today'};if(r.name==='study'&&S){V=r;if(S.cur&&!D.card.has(S.cur.c))next();else render()}else{V=r;render()}}
+// What to paste into a chatbot along with your notes.
+const AIHELP=`Turn my notes into flashcards. Reply with only the cards, one per line, in this format:
+
+question | answer
+
+Pictures are optional for every card. Add one only when it really helps someone understand or remember that card. To add one, write Image: and a direct link right after the text of the side it belongs to:
+
+question Image: https://example.com/front.jpg | answer
+question | answer Image: https://example.com/back.jpg
+question Image: https://example.com/front.jpg | answer Image: https://example.com/back.jpg
+
+Rules for pictures:
+- The front and the back can each have their own picture, only one side can have one, or neither.
+- Put a picture on the side it is most relevant to. If the question is about the picture, put it on the front. If it explains or shows the answer, or would give the answer away, put it on the back.
+- Use a direct link to an image file, such as one ending in .jpg, .png or .svg. Wikimedia Commons links that start with https://upload.wikimedia.org work well.
+- Use only links you are sure exist. If you are not sure, leave the picture out.
+
+Rules for cards:
+- One fact per card, with a short answer.
+- Keep each card on one line, and never use the | character inside a question or an answer.
+- For a fill-in-the-blank card, write {{the hidden words}} in the sentence and leave the answer empty: The powerhouse of the cell is the {{mitochondrion}}. |
+
+My notes:
+`;
+/* Pictures in a pasted list: "Image: link" after the question goes on the front, after the answer on the back. "Front image:" and
+   "Back image:" work anywhere, and so do the bracketed links chatbots like to write. */
+const IMGTAG=/!\[[^\]\n]*\]\(\s*(https?:\/\/[^\s)]+)\s*\)|(?:\u0004(front|back)\u0004)?\b(?:image|picture|photo)\s*:\s*(?:\[[^\]\n]*\]\(\s*(https?:\/\/[^\s)]+)\s*\)|[\[<]\s*(https?:\/\/[^\s\]>|]+)\s*[\]>]|(https?:\/\/[^\s|<>"\]]+)|\[?\s*(?:url|none|n\/a)\s*\]?(?=\s*(?:[|;\t]|$)))/gi,MARK=/\u0002(\d+)([fb]?)\u0003/g;
+const tidyUrl=u=>{u=u.replace(/&amp;/g,'&').replace(/^http:/i,'https:');while(/[.,;:!?'*]$/.test(u)||(u.endsWith(')')&&!u.includes('(')))u=u.slice(0,-1);return/^https:\/\/[^\s"'<>]{4,1500}$/i.test(u)?u:''};
 function parse(t){
-  const L=t.replace(/\r/g,'').split('\n').filter(l=>l.trim()&&!/^#(separator|html|tags|columns|notetype|deck|guid)/i.test(l));
-  const has=d=>L.filter(l=>l.includes(d)).length,sep=['\t','|',';',' = ',' - ',' \u2013 ',': ',','].find(d=>has(d)>=L.length*.6);
-  const un=s=>{s=s.trim();if(/^"[\s\S]*"$/.test(s))s=s.slice(1,-1).replace(/""/g,'"');return s.replace(/<br\s*\/?>/gi,'\n').replace(/<\/?(b|i|u|div|span|p|strong|em)(\s[^>]*)?>/gi,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').trim()};
-  return L.map(l=>{let a,b;if(sep===','&&/^"/.test(l)){const m=l.match(/^"((?:[^"]|"")*)",(.*)$/);if(m){a=m[1].replace(/""/g,'"');b=m[2]}}if(a==null){const i=sep?l.indexOf(sep):-1;a=i<0?l:l.slice(0,i);b=i<0?'':l.slice(i+sep.length)}if(sep==='\t')b=b.split('\t')[0];if(sep==='|'){a=a.replace(/^\s*\|/,'');b=b.replace(/\|\s*$/,'')}return{front:un(a),back:un(b)}}).filter(c=>c.front&&(c.back||isCloze(c)));
-}
+  const urls=[];t=t.replace(/\r/g,'').replace(/(^|[|;\t])([ \t]*)(front|back)[ \t]+(?:image|picture|photo)[ \t]*:/gim,'$1$2\u0004$3\u0004Image:').replace(IMGTAG,(m,a,side,b,c,d)=>{const raw=a||b||c||d,u=raw?tidyUrl(raw):'';if(!u)return'';urls.push(u);return` \u0002${urls.length-1}${side?/^f/i.test(side)?'f':'b':''}\u0003${d?(d.match(/[;,]+$/)||[''])[0]:''}`});
+  const L=t.split('\n').filter(l=>l.trim()&&!/^#(separator|html|tags|columns|notetype|deck|guid)/i.test(l)),bare=l=>!l.replace(MARK,'').replace(/[|\s*-]/g,''),T=L.filter(l=>!bare(l));
+  const has=d=>T.filter(l=>l.includes(d)).length,sep=['\t','|',';',' = ',' - ',' \u2013 ',': ',','].find(d=>has(d)>=T.length*.6);
+  const un=s=>{s=s.replace(MARK,'').trim();if(/^"[\s\S]*"$/.test(s))s=s.slice(1,-1).replace(/""/g,'"');return s.replace(/<br\s*\/?>/gi,'\n').replace(/<\/?(b|i|u|div|span|p|strong|em)(\s[^>]*)?>/gi,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').trim()};
+  const pics=(card,s,side)=>{for(const[,i,x]of s.matchAll(MARK)){const k=(x||side)==='f'?'img':'img2';card[k]||=urls[i]}},out=[];
+  for(const l of L){
+    if(bare(l)){if(out.length)pics(out.at(-1),l,'b');continue} // a picture on its own line belongs to the card above it
+    let a,b;if(sep===','&&/^"/.test(l)){const m=l.match(/^"((?:[^"]|"")*)",(.*)$/);if(m){a=m[1].replace(/""/g,'"');b=m[2]}}
+    if(a==null){const i=sep?l.indexOf(sep,sep==='|'&&/^\s*\|/.test(l)?l.indexOf('|')+1:0):-1;a=i<0?l:l.slice(0,i);b=i<0?'':l.slice(i+sep.length)}
+    if(sep==='\t'){const q=b.split('\t');b=q[0]+q.slice(1).filter(x=>bare(x)).join('')}if(sep==='|'){a=a.replace(/^\s*\|/,'');b=b.replace(/\|\s*(?=\u0002)/g,'').replace(/\|\s*$/,'')}
+    const c={front:un(a),back:un(b)};pics(c,a,'f');pics(c,b,'b');out.push(c)}
+  return out.filter(c=>(c.front||c.img)&&(c.back||c.img2||isCloze(c)))}
+async function copyText(t,said){try{await navigator.clipboard.writeText(t);toast(said,2600);return}catch{}const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();toast(ok?said:'Open the instructions and copy them by hand',2800)}
 function importSheet(deck){
   if(!D.deck.size)return deckSheet(null,d=>d&&importSheet(d.id));
-  const s=sheet(`<h2>Paste a list</h2><p>One card per line: question, then a tab, <b>|</b> or <b>;</b>, then answer. You can ask Claude to turn your notes into lines like this.</p><label class="fld" style="margin:0"><span>Deck</span><select class="in" id="im-deck">${[...D.deck.values()].map(d=>`<option value="${esc(d.id)}" ${d.id===deck?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label><textarea class="in" id="im-text" rows="7" aria-label="Cards to add" placeholder="What does LIFO stand for? | Last in, first out"></textarea><label class="link" style="display:flex;align-items:center">Choose a text or CSV file<input type="file" id="im-file" accept=".txt,.csv,.tsv,text/*" hidden></label><p id="im-n" class="muted" role="status">Nothing to add yet</p><button class="btn" id="im-ok" disabled>Add cards</button><button class="btn soft" id="im-no">Cancel</button>`);
-  let got=[];const upd=()=>{const t=$('#im-text',s).value;got=parse(t);const L=t.split('\n').filter(x=>x.trim()).length;$('#im-ok',s).disabled=!got.length;$('#im-ok',s).textContent=got.length?`Add ${pl(got.length,'card')}`:'Add cards';$('#im-n',s).textContent=got.length?`First card: ${plain(got[0].front).slice(0,60)} / ${plain(got[0].back).slice(0,60)||'(blank)'}${L>got.length?`. ${pl(L-got.length,'line')} skipped.`:''}`:L?'No line has both a question and an answer yet':'Nothing to add yet'};
+  const s=sheet(`<h2>Paste a list</h2><p>One card per line: question, then a tab, <b>|</b> or <b>;</b>, then answer.</p><p>Pictures are optional. Write <b>Image:</b> and a link after the question, the answer, or both.</p><div class="ai"><strong>Making cards with a chatbot?</strong><p class="muted sm">Paste these instructions into it, then add your notes. They cover the format and pictures.</p><button class="btn soft" id="im-copy">Copy the instructions</button><details><summary>Read the instructions</summary><pre>${esc(AIHELP)}</pre></details></div><label class="fld" style="margin:0"><span>Deck</span><select class="in" id="im-deck">${byName().map(d=>`<option value="${esc(d.id)}" ${d.id===deck?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label><textarea class="in" id="im-text" rows="7" aria-label="Cards to add" placeholder="What does LIFO stand for? | Last in, first out"></textarea><label class="link" style="display:flex;align-items:center">Choose a text or CSV file<input type="file" id="im-file" accept=".txt,.csv,.tsv,text/*" hidden></label><p id="im-n" class="muted" role="status">Nothing to add yet</p><button class="btn" id="im-ok" disabled>Add cards</button><button class="btn soft" id="im-no">Cancel</button>`);
+  const nPics=l=>l.reduce((n,c)=>n+!!c.img+!!c.img2,0);
+  let got=[];const upd=()=>{const t=$('#im-text',s).value;got=parse(t);const L=t.split('\n').filter(x=>x.trim()).length,p=nPics(got),say=(x,i)=>plain(x).slice(0,60)||(i?'(picture)':'(blank)');$('#im-ok',s).disabled=!got.length;$('#im-ok',s).textContent=got.length?`Add ${pl(got.length,'card')}`:'Add cards';$('#im-n',s).textContent=got.length?`First card: ${say(got[0].front,got[0].img)} / ${say(got[0].back,got[0].img2)}.${p?` ${pl(p,'picture')} found.${hosted?' Pictures from links only show in the installed app.':''}`:''}${L>got.length?` ${pl(L-got.length,'line')} without a card.`:''}`:L?'No line has both a question and an answer yet':'Nothing to add yet'};
+  $('#im-copy',s).onclick=()=>copyText(AIHELP,'Copied. Paste it into your chatbot');
   $('#im-text',s).oninput=upd;$('#im-file',s).onchange=async e=>{const f=e.target.files[0];if(f){$('#im-text',s).value=await f.text();upd()}};$('#im-no',s).onclick=s.close;
-  $('#im-ok',s).onclick=()=>{const dk=$('#im-deck',s).value,t=Date.now(),have=new Set(cardsOf(dk).map(c=>c.front.toLowerCase()));let n=0;got.forEach((g,i)=>{if(have.has(g.front.toLowerCase()))return;have.add(g.front.toLowerCase());put('card',{...blankCard(dk),...g,at:t+i});n++});if(n)didAdd(n);s.close();go('deck',{id:dk});toast(`${pl(n,'card')} added${n<got.length?`, ${got.length-n} you already had`:''}`,2600)};
+  $('#im-ok',s).onclick=()=>{const dk=$('#im-deck',s).value,t=Date.now(),have=new Set(cardsOf(dk).map(c=>c.front.toLowerCase()).filter(Boolean)),pics=[];let n=0;got.forEach((g,i)=>{const k=g.front.toLowerCase();if(k&&have.has(k))return;have.add(k);const c={...blankCard(dk),...g,at:t+i};put('card',c);for(const x of['img','img2'])if(c[x])pics.push({id:c.id,k:x,url:c[x]});n++});if(n)didAdd(n);s.close();go('deck',{id:dk});toast(`${pl(n,'card')} added${n<got.length?`, ${got.length-n} you already had`:''}`,2600);savePics(pics)};
 }
+// Linked pictures are copied onto the device, so they work offline. A site that forbids copying keeps its link; a dead link is dropped.
+async function shrink(blob){const u=URL.createObjectURL(blob);try{const im=new Image;await new Promise((a,b)=>{im.onload=a;im.onerror=b;im.src=u});const w=im.width||900,h=im.height||650,z=Math.min(1,1100/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,w*z);c.height=Math.max(1,h*z);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
+async function grab(url){const a=new AbortController,t=setTimeout(()=>a.abort(),25000);try{const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:a.signal});if(!r.ok)throw 0;const b=await r.blob();if(!/^image\//.test(b.type)||b.size>25e6)throw 0;return await keepPic(await shrink(b))}finally{clearTimeout(t)}}
+const loads=url=>new Promise(ok=>{const i=new Image,t=setTimeout(()=>ok(true),15000);i.referrerPolicy='no-referrer';i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};i.src=url});
+async function savePics(l){
+  if(hosted||!l.length)return;let good=0,bad=0;const todo=[...l];say(`Getting ${pl(l.length,'picture')}`);
+  await Promise.all([0,1,2,3].map(async()=>{for(let p;p=todo.shift();){let v=p.url;try{v=await grab(p.url)}catch{if(navigator.onLine&&!await loads(p.url))v=''}
+    const c=D.card.get(p.id);if(!v){bad++;if(c&&!(p.k==='img'?c.front:c.back||isCloze(c)))v=p.url}else good++;if(c&&c[p.k]===p.url&&v!==p.url)put('card',{...c,[p.k]:v})}}));
+  say(bad?`${pl(bad,'picture')} didn't load${good?`, ${good} added`:''}. ${bad===1?'That card is':'Those cards are'} still here`:`${pl(good,'picture')} added`)}
+document.addEventListener('error',e=>{const i=e.target;if(i?.tagName==='IMG'&&i.classList.contains('pic')){const p=document.createElement('p');p.className='muted sm nopic';p.textContent=hosted?'This picture comes from a link, so it only shows in the installed app.':'This picture did not load. It may need a connection.';i.replaceWith(p)}},true);
 async function backup(){
   const docs=[];for(const k of['deck','card','day'])for(const o of D[k].values())docs.push({k,...o});docs.push({k:'set',...D.set});if(D.game)docs.push({k:'game',...D.game});
-  if(hosted)for(const o of docs)for(const k of['img','img2'])if(o[k]&&!o[k].startsWith('data:'))try{const b=await(await fetch(srcOf(o[k]))).blob();o[k]=await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)})}catch{}
+  if(hosted)for(const o of docs)for(const k of['img','img2'])if(o[k]&&!/^(data|https):/.test(o[k]))try{const b=await(await fetch(srcOf(o[k]))).blob();o[k]=await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)})}catch{}
   const data=JSON.stringify({app:'recall',v:1,at:Date.now(),docs}),d=new Date,name=`stardeck-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   try{
     if(hosted){const dl=await claude.use('downloads');if(!dl)throw new Error('off');await dl.save({filename:name,data})}
@@ -1061,7 +1186,7 @@ async function restore(f){
   let j;try{j=JSON.parse(await f.text())}catch{}
   if(j?.app!=='recall'||!Array.isArray(j.docs)){toast('That file is not a Stardeck backup',3000);return}
   const ok=j.docs.map(o=>[o?.k,clean(o?.k,o)]).filter(x=>x[1]),n=ok.filter(x=>x[0]==='card').length;
-  ask(`Restore ${pl(n,'card')}?`,'Your other cards stay. A card that is in both places goes back to the version in the backup.','Restore',async()=>{if(hosted){toast('Restoring',4000);for(const[k,o]of ok)if(k==='card')for(const s of['img','img2'])if(o[s]?.startsWith('data:'))try{const[h,b]=o[s].split(','),bin=Uint8Array.from(atob(b),c=>c.charCodeAt(0));o[s]=(await shelf.upload(new Blob([bin],{type:h.slice(5,h.indexOf(';'))}))).id}catch{o[s]=''}}else for(const[k,o]of ok)if(k==='card')for(const s of['img','img2'])if(o[s]&&!o[s].startsWith('data:'))o[s]='';
+  ask(`Restore ${pl(n,'card')}?`,'Your other cards stay. A card that is in both places goes back to the version in the backup.','Restore',async()=>{if(hosted){toast('Restoring',4000);for(const[k,o]of ok)if(k==='card')for(const s of['img','img2'])if(o[s]?.startsWith('data:'))try{const[h,b]=o[s].split(','),bin=Uint8Array.from(atob(b),c=>c.charCodeAt(0));o[s]=(await shelf.upload(new Blob([bin],{type:h.slice(5,h.indexOf(';'))}))).id}catch{o[s]=''}}else for(const[k,o]of ok)if(k==='card')for(const s of['img','img2'])if(o[s]&&!/^(data|https):/.test(o[s]))o[s]='';
     for(const[k,o]of ok)if(k!=='game'||!D.game||(o.v===2&&o.total>=G().total))put(k,o); // never lose stardust to an older backup
     toast(`${pl(n,'card')} restored`);go('today')});
 }
@@ -1070,6 +1195,67 @@ async function photo(f,k){
     if(V.name!=='edit')return;const card=V.card;readForm();toast('Adding your photo');const id=await keepPic(c);card[k]=id;if(V.name==='edit'&&V.card===card){readForm();const y=$('main').scrollTop;render();$('main').scrollTop=y;toast('Photo added')}
   }catch(e){toast(e?.code==='quota_or_state'?'Photo storage is full. Remove some photos first.':'That photo could not be added',3000)}finally{if(u)URL.revokeObjectURL(u)}
 }
+/* ---------- the starter deck: what research says about learning, one fact per card ---------- */
+const STARTER=[
+['Which builds a stronger memory: rereading your notes, or recalling them without looking?','Recalling them','The testing effect. Close the notes, say what you remember, then check.'],
+['In a 2006 study, self-testers remembered 61% of a passage a week later. How much did rereaders remember?','40%','Roediger and Karpicke. Both groups spent the same time on it.'],
+['In that same study, who did better just five minutes after studying: rereaders or self-testers?','Rereaders','Rereading wins for minutes and loses within days. That is why cramming feels like it works.'],
+['A 2013 review rated ten study methods. Which two came out on top?','Practice testing and spreading study out over time','Dunlosky and colleagues. Flashcards on a schedule use both.'],
+['Which three popular methods did that review rate as low in usefulness?','Highlighting, rereading and summarizing','They are fine as a first pass. Follow them with recall.'],
+['Why try to answer a card before you flip it, even when you are unsure?','The attempt itself strengthens the memory','Even a wrong guess helps, as long as you then see the right answer.'],
+['Guessing an answer before you have been taught it is called {{pretesting}}.','','It primes you to notice the answer when it arrives.'],
+['Which mistakes are more likely to be fixed for good once corrected: confident ones or unsure ones?','Confident ones','The hypercorrection effect. Surprise makes you pay attention.'],
+['Spreading study over several days beats the same time in one sitting. This is called the {{spacing effect}}.','','One of the oldest and most repeated findings in memory research.'],
+['Your test is a week away. About how long should you wait before reviewing?','1 to 3 days','In a large 2008 study, the best gap was about 20 to 40% of the time until a test one week away.'],
+['The longer you need to remember something, the {{longer}} the best gap between reviews.','','That is why your cards come back after days, then weeks, then months.'],
+['You want to remember something for a year. Roughly how long is the best gap before reviewing it?','3 to 5 weeks','About 5 to 10% of the year, from the same 2008 study by Cepeda and colleagues.'],
+['When is a review worth the most?','Just before you would have forgotten','Recall should take effort but still succeed.'],
+['Who measured the first forgetting curve, in 1885?','Hermann Ebbinghaus','He tested himself on long lists of made-up syllables.'],
+['When do you forget the fastest?','Soon after learning','The curve is steep at first, then flattens. An early review pays off most.'],
+['What did Robert Bjork call challenges that slow practice but improve lasting memory?','Desirable difficulties','If studying feels a little hard, it is often working.'],
+['What is it called when you mix different topics in one study session?','Interleaving','It feels messier than one topic at a time, but tends to last longer.'],
+['Why does mixing problem types help in subjects like math?','You practice choosing the right method','Doing twenty of the same kind only practices carrying it out.'],
+['Something feels easy because you just read it. What is this trap called?','The illusion of fluency','Familiar is not the same as known.'],
+['How can you find out whether you really know something?','Wait a while, then recall it without looking','Judging right after studying makes almost everyone overconfident.'],
+['True or false: people learn better when lessons match their preferred learning style.','False','A 2008 review found no good evidence for matching. Methods like recall help everyone.'],
+['What is the hidden cost of cramming?','You forget most of it soon after','It can rescue tomorrow. It does little for next month.'],
+['You got a card right once. Are you done with it?','No, recall it again on later days','Getting it right in several separate sessions is what makes it last.'],
+['What is it called when you ask yourself "why is this true?" about a fact?','Elaborative interrogation','Answering ties the fact to things you already know.'],
+['What is it called when you explain each step to yourself in your own words?','Self-explanation','It shows you exactly where your understanding stops.'],
+['Why link a new fact to something you already know?','It gives you more ways to find it later','Each link is another path back to the memory.'],
+['Learning with words and a matching picture together is called {{dual coding}}.','','Two kinds of memory for one idea. The picture has to show the idea, not decorate it.'],
+['You remember what you came up with yourself better than what you only read. This is the {{generation effect}}.','','Write your own cards and examples when you can.'],
+['Saying a word out loud makes it easier to remember than reading it silently. This is the {{production effect}}.','','Whispering your answer to a card is enough to help.'],
+['Which is remembered better: a word whose meaning you thought about, or one whose letters you looked at?','The one whose meaning you thought about','Craik and Lockhart called this depth of processing.'],
+['What is grouping small pieces into one meaningful unit called?','Chunking','A phone number is easier as three groups than as ten digits.'],
+['About how many separate things can you hold in mind at once?','About 4','The famous older figure was seven. Chunking is how you get around the limit.'],
+['What is it called when you picture facts placed along a route you know well?','The method of loci, or a memory palace','Walk the route again in your mind to collect them.'],
+['After six weeks of memory palace training, how did ordinary people do next to memory champions on a word list?','Almost as well','A 2017 study by Dresler and colleagues. Great memory is mostly method.'],
+['The odd one out in a list is easier to remember. This is the {{von Restorff effect}}.','','Make the one thing you keep missing look strange.'],
+['Which parts of a list are easiest to remember?','The beginning and the end','More short sessions give you more beginnings and endings.'],
+['How does expecting to teach something change how you learn it?','You organize it better and remember more','Pretend you have to explain it to a friend tomorrow.'],
+['How many facts should one flashcard ask for?','One','Small cards are quicker to answer and easier to judge honestly.'],
+['An answer has four parts. What should you do with the card?','Split it into four cards','Otherwise you keep reviewing three parts you know to reach the one you don\'t.'],
+['What should you do before you try to memorize something?','Understand it','Facts that make sense need far fewer repeats.'],
+['You keep missing the same card. What is the best fix?','Rewrite it or add a memory trick','The card is the problem, not you. Make it simpler or stranger.'],
+['You remembered a card, but it took ten seconds of effort. Which button should you press?','Medium','Hard is for answers you missed or barely got. Effort that succeeds still counts.'],
+['After studying, {{sleep}} helps your brain settle new memories.','','A short review in the evening gives sleep something to work on.'],
+['The night before an exam, which usually helps more: a few extra hours of study, or sleep?','Sleep','Losing sleep hurts both storing new facts and finding old ones.'],
+['What happens to learning when you keep checking your phone?','Less of it gets stored','Your attention is split. Put the phone away, or keep only this app open.'],
+['Which does distraction harm more: taking information in, or recalling it later?','Taking it in','So protect your focus most when something is new.'],
+['Which part of the brain, vital for new memories, benefits from regular exercise?','The hippocampus','In one study of older adults, a year of regular walking slightly enlarged it.'],
+['"When I finish dinner, I open my cards." What is this kind of plan called?','An implementation intention','Deciding when and where makes you much more likely to follow through.'],
+['What can ten quiet minutes right after learning do?','Help the new memory settle','Rest without a screen. New input can crowd out what you just learned.'],
+['What is the best way to use a wrong answer?','See the right one, then try again later','Mistakes with quick feedback teach more than answers you never tested.']];
+const SID='starter-memory';
+// Added once for everyone. It is stamped as very old, so a copy you already studied on another device always wins.
+function addStarter(again){
+  const t=Date.now(),w=(k,o)=>{D[k].set(o.id,o);queue(k+'_'+o.id,{k,...o},again?0:1)};
+  w('deck',{id:SID,name:'How to remember anything',color:2,inc:[],at:t});
+  STARTER.forEach(([front,back,note],i)=>w('card',{...blankCard(SID),id:`starter-${String(i+1).padStart(2,'0')}`,front,back,note,at:t+i}))}
+function starter(){
+  if(D.set.starter)return false;const add=!D.deck.has(SID);if(add)addStarter();
+  D.set={...D.set,starter:true};queue('set_main',{k:'set',...D.set},T.get('set_main')||1);return add}
 const SAMPLE=[['What strengthens a memory more: rereading it, or recalling it?','Recalling it','Known as the testing effect. It is why this app makes you answer before you look.'],['Spreading reviews over days beats one long session. This is called the {{spacing effect}}.','',''],['Who published the first forgetting curve, in 1885?','Hermann Ebbinghaus','He tested himself on lists of made-up syllables.'],['What is interleaving?','Mixing different topics in one study session','It feels harder than one topic at a time, but it trains you to tell ideas apart.'],['What makes a flashcard easy to remember?','It asks for one fact','If an answer has four parts, make four cards.'],['You remembered a card, but it took ten seconds of effort. Which button?','Medium','Hard is for answers you missed or barely got. Recall that takes some effort still counts.'],['What did Robert Bjork call effort that slows practice but improves long-term memory?','A desirable difficulty',''],['After studying, {{sleep}} helps your brain settle new memories.','','']];
 
 /* ---------- quiz: a graded test. It never moves a card's review date by itself; missed cards can be studied afterwards ---------- */
@@ -1092,30 +1278,30 @@ function wrongFor(c){ // believable wrong answers: same deck, same kind and simi
   const near=mixUp(cardsOf()).filter(x=>x.id!==c.id&&x.front.trim().toLowerCase()!==same).map(x=>{const b=ansOf(x);return[(x.deck===c.deck?0:40)+(isCloze(x)===isCloze(c)?0:12)+(/^[\d.,\s%]+$/.test(b)===num?0:15)+Math.min(30,Math.abs(b.length-a.length)),b]}).sort((x,y)=>x[0]-y[0]);
   const out=[];for(const[,b]of near){const k=keyOf(b);if(k&&!seen.has(k)){seen.add(k);out.push(b)}if(out.length===6)break}return mixUp(out).slice(0,3)}
 function newQuiz(){
-  const o=quizSet(),pool=mixUp(poolOf(o));if(!pool.length)return;
+  const o=quizSet(),mix=mixUp(poolOf(o)),pool=[...mix.filter(quizPays),...mix.filter(c=>!quizPays(c))];if(!pool.length)return; // new and ready cards come first
   const list=pool.slice(0,sizeOf(o,pool.length)).map((c,i)=>{const a=ansOf(c),long=a.length>40||a.includes('\n'),w=wrongFor(c),pick=w.length&&(o.type==='pick'||(o.type==='mix'&&(long||i%2===0)));if(!pick)return{c:c.id,t:'t',long};const opts=mixUp([a,...w]);return{c:c.id,t:'p',o:opts,r:opts.indexOf(a)}});
-  Q={deck:o.deck,list:o.type==='mix'?mixUp(list):list,i:0,res:[],cur:null};askNext();
+  Q={deck:o.deck,list:mixUp(list),i:0,res:[],cur:null};askNext();
 }
 const keepQuiz=()=>local.set('recall-quiz',Q?JSON.stringify({deck:Q.deck,list:Q.list,i:Q.i,res:Q.res,day:today()}):null);
 const savedQuiz=()=>{try{const q=JSON.parse(local.get('recall-quiz'));return q&&q.i>0&&q.i<q.list.length&&q.res.length===q.i&&q.list.every(x=>D.card.has(x.c))?q:null}catch{return null}};
 function askNext(){Q.cur=null;Q.t0=Date.now();V={name:'quizrun'};keepQuiz();render();$('#qtype')?.focus()}
 function mark(ok,a){if(Q.cur)return;Q.cur={ok,a,ms:Date.now()-Q.t0};if(ok!=null)chime(ok?[523,659]:[330]);render();$('[data-act=qnext]')?.focus({preventScroll:true});$('#qres')?.scrollIntoView({block:'nearest'})}
 function quizNext(){
-  const q=Q.list[Q.i],r=Q.cur;if(!r||r.ok==null)return;Q.res.push({c:q.c,ok:r.ok,a:r.a,pay:r.ms>=1000});
-  const g=begin();touchDay(g);const d=deepDay();d.n++;if(r.ok)d.ok++;d.ms+=spent(r.ms);put('day',d);const qc=D.card.get(q.c);if(qc)put('card',{...qc,ms:(qc.ms||0)+spent(r.ms)});settle(g);
+  const q=Q.list[Q.i],r=Q.cur;if(!r||r.ok==null)return;const pc=D.card.get(q.c),pay=r.ms>=1000&&!!pc&&quizPays(pc);Q.res.push({c:q.c,ok:r.ok,a:r.a,pay});
+  const g=begin();touchDay(g);if(pay){const t=today();g.qd={day:t,ids:[...(g.qd?.day===t?g.qd.ids:[]),q.c]}}const d=deepDay();d.n++;if(r.ok)d.ok++;d.ms+=spent(r.ms);put('day',d);const qc=D.card.get(q.c);if(qc)put('card',{...qc,ms:(qc.ms||0)+spent(r.ms)});settle(g);
   Q.i++;if(Q.i<Q.list.length)askNext();else quizEnd();
 }
 function quizEnd(){
   const n=Q.res.length,ok=Q.res.filter(r=>r.ok).length,[,letter,x]=gradeOf(ok/n),g=begin(),pts=ok?RE.perCard(g,facts(g))*Q.res.filter(r=>r.pay).length*x*(RE.law(g,'quiz')?2:1):0;
-  earn(g,pts);g.qz=[...(g.qz||[]),{at:Date.now(),d:Q.deck,n,ok}].slice(-20);settle(g);
+  earn(g,pts);tick(g,'qz');g.qz=[...(g.qz||[]),{at:Date.now(),d:Q.deck,n,ok}].slice(-20);settle(g);
   Q.out={n,ok,letter,pts};local.set('recall-quiz',null);V={name:'quizdone'};render();
   if(ok===n){chime([523,659,784,1047]);if(!calm()&&D.set.game){const s=document.createElement('div');s.className='shoot';document.body.append(s);setTimeout(()=>s.remove(),1150)}}
 }
 // The quiz, on Home: start one with your last choices, or pick new ones.
 function quizCard(){const o=quizSet(),m=poolOf(o).length,n=sizeOf(o,m),sv=savedQuiz(),l=(G().qz||[]).at(-1);
-  return`<div class="sec"><h2>Quiz</h2><p style="margin:-4px 0 12px">${sv?`You have a quiz in progress, ${sv.i} of ${sv.list.length} answered.`:l?`Last time you got ${/^A|^F/.test(gradeOf(l.ok/l.n)[1])?'an':'a'} <strong>${gradeOf(l.ok/l.n)[1]}</strong>, with ${l.ok} of ${l.n} right.`:'Test yourself and earn stardust for your grade.'}</p><div class="g2">${sv?'<button class="btn soft" data-act="qresume">Continue quiz</button>':m?`<button class="btn soft" data-act="qquick">Quick quiz: ${n}</button>`:''}<button class="btn soft" data-act="quizPage">Pick questions</button></div></div>`}
+  return`<div class="sec"><h2>Quiz</h2><p style="margin:-4px 0 12px">${sv?`You have a quiz in progress, ${sv.i} of ${sv.list.length} answered.`:l?`Last time you got ${/^A|^F/.test(gradeOf(l.ok/l.n)[1])?'an':'a'} <strong>${gradeOf(l.ok/l.n)[1]}</strong>, with ${l.ok} of ${l.n} right.`:'Test yourself and get a grade. New and ready cards earn stardust.'}</p><div class="g2">${sv?'<button class="btn soft" data-act="qresume">Continue quiz</button>':m?`<button class="btn soft" data-act="qquick">Quick quiz: ${n}</button>`:''}<button class="btn soft" data-act="quizPage">Pick questions</button></div></div>`}
 const TICK='<svg viewBox="0 0 24 24" class="qm" role="img" aria-label="Right answer"><path d="M5 13l5 5 9-11"/></svg>',CROSS='<svg viewBox="0 0 24 24" class="qm" role="img" aria-label="Your answer, wrong"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-const payTable=n=>{const g=G(),per=RE.perCard(g,facts(g));return`<div class="pays">${GRADES.slice(0,5).map(([,l,x])=>`<div><b>${l}</b><span>${STAR}${RE.fmt(per*n*x*(RE.law(g,'quiz')?2:1),1)}</span></div>`).join('')}</div>`};
+const payTable=n=>{const g=G(),per=RE.perCard(g,facts(g)),k=Math.min(n,poolOf(quizSet()).filter(quizPays).length);return k?`<div class="pays">${GRADES.slice(0,5).map(([,l,x])=>`<div><b>${l}</b><span>${STAR}${RE.fmt(per*k*x*(RE.law(g,'quiz')?2:1),1)}</span></div>`).join('')}</div><p class="muted sm" style="margin-top:8px">${k<n?`${k} of these ${n} questions can earn stardust.`:'Every question here can earn stardust.'} Only new cards and cards ready to study do, once a day each.</p>`:`<p class="muted">No stardust right now. These cards are all on a timer or already earned today. You still get a grade, and it counts toward goals.</p>`};
 function quizFoot(){const o=quizSet(),m=poolOf(o).length,n=sizeOf(o,m),b=$('#qgo');if(!b)return;b.disabled=!m;b.textContent=m?`Start ${pl(n,'question')}`:'No cards match';const p=$('#qpays');if(p)p.innerHTML=m?payTable(n):'';$$('[data-act=qn]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===n));return n}
 const quizViews={
 quiz(){
@@ -1142,7 +1328,7 @@ quizrun(){
 quizdone(){
   field(null);const{n,ok,letter,pts}=Q.out,miss=Q.res.filter(r=>!r.ok&&D.card.has(r.c)),g=G(),buy=D.set.game&&nextGoal(g);
   const line={'A+':'Every single one. Lovely work.',A:'Excellent. Nearly perfect.',B:'Strong work, with a few to polish.',C:'A solid base to build on.',D:'You know more than half. Keep going.',F:'Now you know what to study next.'}[letter];
-  return`<div class="study"><div class="w"><div class="top">&nbsp;</div></div><div class="stage w"><div class="index qz"><div class="lab2">Quiz finished</div><div class="qg"><b>${letter}</b><span>${ok} of ${n} right<br>${Math.round(ok/n*100)}%</span></div><div class="x" style="color:inherit;font-size:19px">${line}</div>${D.set.game?`<div class="win">+${RE.fmt(pts,1)}${STAR}<small>stardust</small></div>`:''}</div>${miss.length?`<h2 style="margin:22px 0 4px">What you missed</h2>${miss.map(r=>{const c=D.card.get(r.c);return`<div class="qmiss"><strong>${rich(c.front).replace(CL,'<span class="gap" role="img" aria-label="blank"></span>')}</strong><p class="ans">${rich(ansOf(c))}</p>${r.a?`<p class="muted sm">You answered: ${esc(r.a.slice(0,160))}</p>`:''}</div>`}).join('')}`:SLEEPY}</div>
+  return`<div class="study"><div class="w"><div class="top">&nbsp;</div></div><div class="stage w"><div class="index qz"><div class="lab2">Quiz finished</div><div class="qg"><b>${letter}</b><span>${ok} of ${n} right<br>${Math.round(ok/n*100)}%</span></div><div class="x" style="color:inherit;font-size:19px">${line}</div>${D.set.game?pts?`<div class="win">+${RE.fmt(pts,1)}${STAR}<small>stardust</small></div>`:'<p class="muted sm">No stardust this time. Only new and ready cards earn it.</p>':''}</div>${miss.length?`<h2 style="margin:22px 0 4px">What you missed</h2>${miss.map(r=>{const c=D.card.get(r.c);return`<div class="qmiss"><strong>${rich(c.front).replace(CL,'<span class="gap" role="img" aria-label="blank"></span>')}</strong><p class="ans">${rich(ansOf(c))}</p>${r.a?`<p class="muted sm">You answered: ${esc(r.a.slice(0,160))}</p>`:''}</div>`}).join('')}`:SLEEPY}</div>
   <div class="foot w">${miss.length?`<button class="btn" data-act="qmissed">Study the ${miss.length===1?'one':miss.length} you missed</button><div class="g2"><button class="btn alt" data-act="qagain">New quiz</button><button class="btn alt" data-act="qleave">Finish</button></div>`:`<button class="btn" data-act="qleave">Finish</button><div class="${buy?'g2':''}"><button class="btn alt" data-act="qagain">New quiz</button>${buy?'<button class="btn alt" data-act="reality">Spend stardust</button>':''}</div>`}</div></div>`}
 };
 const quizActs={
@@ -1155,7 +1341,7 @@ const quizActs={
   qcheck(){const q=Q.list[Q.i],a=$('#qtype').value.trim();if(!a){toast('Type an answer, or tap I don\'t know');$('#qtype').focus();return}const ok=keyOf(a)===keyOf(ansOf(D.card.get(q.c)));mark(ok||(q.long?null:false),a)},
   qself(b){Q.cur.ok=b.dataset.v==='1';quizNext()},qright(){Q.cur.ok=true;render();$('[data-act=qnext]').focus()},qnext(){quizNext()},
   qquit(){if(!Q.i&&!Q.cur){Q=null;local.set('recall-quiz',null);go('quiz');return}ask('Leave this quiz?','You can continue it later from Home. You get your grade and stardust when you finish.','Leave for now',()=>{if(Q.cur&&Q.cur.ok!=null&&Q.i+1<Q.list.length){quizNext()}Q=null;go('quiz')})},
-  quizPage(){go('quiz')},qquick(){newQuiz()},
+  quizPage(){go('quiz')},myGoal(b){goalSheet(b.dataset.id)},pan(b){const el=b.closest('.cons');glide(el,+b.dataset.x*210,+b.dataset.y*200)},look(b){setLook(LOOK===b.dataset.id?null:b.dataset.id)},qquick(){newQuiz()},
   qmissed(){const only=Q.res.filter(r=>!r.ok).map(r=>r.c);Q=null;start(null,true,only);S.from='quiz'},qagain(){Q=null;go('quiz')},qleave(){Q=null;go('today')}
 };
 Object.assign(views,quizViews);
@@ -1184,7 +1370,7 @@ let K=null; // the walk in progress
 const exploreViews={
 explore(){
   field(null);const t=today(),us=units(),fade=us.filter(u=>u.m.st===2&&dayNum(u.m.due)<=t).length,lit=us.filter(u=>tierOf(u.m)===3).length,tr=trek(),ds=byName().map(d=>[d,realCards(d.id),[...D.card.values()].filter(c=>c.deck===d.id).sort((a,b)=>a.at-b.at)]).filter(x=>x[1].length);SKY.clear();
-  return shell(`<div class="space"><div class="w"><div class="top"><h1>Explore</h1>${D.set.game?dustPill(G()):''}</div>${ds.length?`<p style="margin-top:8px;font-size:18px;max-width:34em">It's quiet, and nothing is due out here. Each planet is a deck you can walk at night, and the stars around it are its cards.</p><div class="skey"><span>Like it less</span><i></i><span>more</span></div><p class="muted sm" style="margin-top:6px">Bigger stars had more study time. Fading ones are ready for review.</p>${morningTip()}${fade?`<button class="btn" data-act="study" style="margin-top:16px;max-width:420px">Brighten ${pl(fade,'fading star')}</button>`:''}`:`<div class="tip" style="margin-top:22px"><strong>No worlds yet</strong>Every deck you make becomes a planet here, and every card a star around it.<button class="btn" data-act="tab" data-v="add" style="margin-top:12px">Add a card</button></div>`}</div>
+  return shell(`<div class="space"><div class="w"><div class="top"><h1>Sky</h1>${D.set.game?dustPill(G()):''}</div>${ds.length?`<p style="margin-top:8px;font-size:18px;max-width:34em">It's quiet, and nothing is due out here. Each planet is a deck you can walk at night, and the stars around it are its cards.</p><div class="skey"><span>Like it less</span><i></i><span>more</span></div><p class="muted sm" style="margin-top:6px">Bigger stars had more study time. Fading ones are ready for review.</p>${morningTip()}${fade?`<button class="btn" data-act="study" style="margin-top:16px;max-width:420px">Brighten ${pl(fade,'fading star')}</button>`:''}`:`<div class="tip" style="margin-top:22px"><strong>No worlds yet</strong>Every deck you make becomes a planet here, and every card a star around it.<button class="btn" data-act="tab" data-v="add" style="margin-top:12px">Add a card</button></div>`}</div>
   <div class="w orbits">${ds.map(([d,l,own],i)=>{const n=l.filter(c=>c.lit).length;return`<section class="orbit ${i%2?'flip':''}"><div class="ohead"><button class="world" data-act="land" data-id="${esc(d.id)}" aria-label="Walk on ${esc(d.name)}">${planetPic(d,l,Math.round(118+Math.min(46,l.length*1.200)))}</button><div><h2>${esc(d.name)}</h2><p class="muted sm">${n===l.length?'Every place is lit':n?`${n} of ${l.length} places lit`:`${pl(l.length,'place')} to light`}</p><div class="olinks"><button class="btn soft" data-act="land" data-id="${esc(d.id)}">Walk here</button><button class="link" data-act="deck" data-id="${esc(d.id)}">Open deck</button></div></div></div>${own.length?constellation(d,own,t):`<p class="muted sm" style="padding-block:6px 10px">Its stars shine around the decks it includes.</p>`}</section>`}).join('')}</div></div>
   <div class="w jour">${ds.length?`<p style="padding-top:18px"><strong>${lit} of ${pl(us.length,'star')}</strong> will shine for a month or more.</p>`:''}${tr.log.length?`<div class="sec"><h2>Field journal</h2>${[...tr.log].reverse().slice(0,6).map(j=>`<details class="jr"><summary><strong>${esc(D.deck.get(j.d)?.name||'A lost world')}, ${layerName(j.l)}</strong><span class="muted sm">${new Date(j.at).toLocaleDateString([],{month:'short',day:'numeric'})}</span></summary><p>${esc(j.t)}</p></details>`).join('')}</div>`:''}
   ${tr.found.length?`<div class="sec"><h2>Things you found</h2><p class="muted sm" style="margin-bottom:4px">${tr.found.length} of ${FOUND.length}</p>${[...tr.found].reverse().map(i=>FOUND[i]?`<p class="fd">${FOUND[i]}</p>`:'').join('')}</div>`:''}</div>`,'explore')},
@@ -1280,7 +1466,7 @@ function lookAt(id){const c=D.card.get(id);K.at=id;K.t0=Date.now();panel(`<p cla
 function finishLook(knew){
   const c=D.card.get(K.at),ms=spent(Date.now()-K.t0),t=today(),first=!c.lit,g=begin(),tr=structuredCopy(g.tr);touchDay(g);
   if(tr.day!==t){tr.old=[...new Set([...tr.old,...tr.ids])].slice(-24);tr.ids=[];tr.day=t}
-  const again=tr.ids.includes(c.id);if(!again){tr.ids.push(c.id);if(ms>=1000){const p=RE.perCard(g,facts(g))*(RE.law(g,'walk')?3:1);earn(g,p);K.pts+=p}}g.tr=tr;
+  const again=tr.ids.includes(c.id);if(!again){tr.ids.push(c.id);if(ms>=1000&&owesAny(c)){const p=RE.perCard(g,facts(g))*(RE.law(g,'walk')?3:1);earn(g,p);K.pts+=p}}g.tr=tr;
   put('card',{...c,lit:Date.now(),ms:(c.ms||0)+ms});const d=deepDay();d.n++;if(knew)d.ok++;d.ms+=ms;put('day',d);settle(g);if(first){K.lit++;chime([392,587,784])}wHud();
   const mates=K.ids.filter(i=>i!==c.id&&D.card.get(i)?.lit),mate=mates.length&&hash(c.id+t)%2?D.card.get(mates[hash(c.id)%mates.length]):null;
   panel(`<strong class="wh">${knew?'You carried that one here yourself.':'Now you know something you didn\'t a minute ago.'}</strong><label class="fld" style="margin:0"><span>${mate?`How does this connect to "${esc(plain(mate.front).slice(0,90))}"?`:['Why is this true?','How would you explain this to a friend?','What does this remind you of?'][hash(c.id+'q')%3]}</span><textarea class="in" id="wnote" rows="3" placeholder="A few words are enough">${esc(c.note)}</textarea></label><p class="muted sm">Saved on the card, and shown with its answer when you study.</p><button class="btn" data-act="wkeep">${c.note?'Save and walk on':'Keep this and walk on'}</button><button class="btn soft" data-act="wclose">Walk on</button>`)}
@@ -1315,7 +1501,7 @@ async function dropReminders(){
   try{await(await(await navigator.serviceWorker.ready).pushManager?.getSubscription())?.unsubscribe();await caches.delete('stardeck-note');await navigator.clearAppBadge?.();
     if(o.put&&/^d\w+$/.test(o.id||'')&&canSign&&ACC.me)await post(`${FS}${ROOT()}:commit`,{writes:[{update:{name:`${ROOT()}/users/${ACC.me.uid}/docs/push_main`,fields:{}},updateMask:{fieldPaths:[`dev.${o.id}`]}}]},await freshToken());
     local.set('recall-remind',null)}catch(e){console.warn('reminders',e)}}
-Object.assign(views,exploreViews,accViews);after.walk=wake;
+Object.assign(views,exploreViews,accViews);after.walk=wake;after.explore=skyBind;
 
 /* ---------- actions ---------- */
 const act={
@@ -1324,25 +1510,26 @@ const act={
   make(b){const i=+b.dataset.i,k=+b.dataset.k,n=G().b[i];if(buy(RE.price(i,n,k,RE.off(G())),g=>{g.b=[...g.b];g.b[i]+=k})){n?chime([[330,392,440,523][i%4],659]):reveal(RE.B[i]);$(`[data-act=make][data-i="${i}"]`)?.focus({preventScroll:true})}},
   upg(b){const u=RE.UI[b.dataset.id];if(G().up.includes(u.id))return;if(buy(RE.upCost(G(),u),g=>{g.up=[...g.up,u.id]})){say(`${u.name} is yours`);chime([523,784])}},
   uinfo(b){const u=RE.UI[b.dataset.id];info(`<strong>${u.name}</strong><p class="muted sm">${RE.says(u)}</p>`)},
-  ainfo(b){const a=RE.A.find(x=>x.id===b.dataset.id),g=G(),on=g.ach.includes(a.id),v=RE.val(g,facts(g),a);$$('.medal').forEach(m=>m.toggleAttribute('aria-current',m===b));info(`<strong>${a.name}</strong><p class="muted sm">${achText(a)}. ${on?'Earned.':`You have ${RE.fmt(v)} so far.`}</p>`)},
-  realStudy(){if(!cardsOf().length)return openAdd();const n=readyN();ready(n||cardsOf().length,()=>{start(null,!n);S.from='reality'},n?undefined:'Study all')},
-  star(b,e){const q=b.getBoundingClientRect(),k=350/q.width,x=(e.clientX-q.left)*k,y=(e.clientY-q.top)*k,p=(SKY.get(b.dataset.id)||[]).map(p=>[(p.x-x)**2+(p.y-y)**2,p]).sort((a,c)=>a[0]-c[0])[0];$$('.pickring').forEach(r=>r.setAttribute('visibility','hidden'));const i=$('#info');if(!p||p[0]>900){i.innerHTML='';return}
+  ainfo(b){const a=RE.A.find(x=>x.id===b.dataset.id),g=G(),on=g.ach.includes(a.id),v=RE.val(g,facts(g),a);$$('.medal').forEach(m=>m.toggleAttribute('aria-current',m===b));info(`<strong>${a.name}</strong><p class="muted sm">${achText(a)}. ${on?'Earned.':`You have ${RE.fmt(v)} so far.`}</p><p class="sm">${on?'Already paid.':achPay(a,g)}</p>`)},
+  realStudy(){if(!cardsOf().length)return openAdd();const n=readyN(),m=n||freshN();if(!m){const x=nextDay();toast(`Nothing is ready yet.${x?` ${pl(x.n,'card')} due ${x.when}.`:''}`,2800);return}ready(m,()=>{start(null,n?false:'fresh');S.from='reality'},n?undefined:'New cards')},
+  star(b,e){const id=b.dataset.id,sk=SKY.get(id),v=VIEWS.get(id),q=b.getBoundingClientRect(),k=350/q.width,x=(e.clientX-q.left)*k+v.x,y=(e.clientY-q.top)*k+v.y,p=sk.pts.map(p=>[(p.x-x)**2+(p.y-y)**2,p]).sort((a,c)=>a[0]-c[0])[0];for(const o of SKY.values())o.pick=null;$$('.pickring').forEach(r=>r.setAttribute('visibility','hidden'));const i=$('#info');if(!p||p[0]>900){i.innerHTML='';return}sk.pick=p[1];
     const c=D.card.get(p[1].id),m=c.f,ring=$('.pickring',b);ring.setAttribute('cx',p[1].x);ring.setAttribute('cy',p[1].y);ring.setAttribute('visibility','visible');info(`<strong>${esc(plain(c.front).slice(0,140))||'(photo)'}</strong><p class="muted sm">${!m.st?'Not lit yet. Study it once to light it.':`You would recall this about ${Math.round(recall(today()-dayNum(m.last),m.S)*100)}% of the time. ${dayNum(m.due)<=today()?'Due today':`Due in ${daysText(dayNum(m.due)-today())}`}.`} ${c.like==null?'Not rated yet.':`You like it ${c.like}%.`}${c.ms>=1000?` Studied for ${tfmt(c.ms)}.`:''}</p><button class="link" data-act="card" data-id="${esc(c.id)}">Open card</button>`)},tricky(){go('deck',{f:'tricky'})},
   ...quizActs,...exploreActs,...accActs,...instActs,
-  study(){const p=plan();ready(readyN()||p.learn.length,()=>start(null))},studyDeck(){const d=V.id;ready(readyN(d),()=>start(d))},studyAll(){const d=V.name==='deck'?V.id:null;ready(cardsOf(d).length,()=>start(d,true),'Study all')},
+  study(){const p=plan();ready(readyN()||p.learn.length,()=>start(null))},studyDeck(){const d=V.id;ready(readyN(d),()=>start(d))},studyAll(){const d=V.name==='deck'?V.id:null;ready(cardsOf(d).length,()=>start(d,true),'Study all',D.set.game&&freshN(d)<cardsOf(d).length?'Cards still on a timer earn no stardust.':'')},
+  studyFresh(){const d=V.name==='deck'?V.id:null;ready(freshN(d),()=>start(d,'fresh'),'New and ready cards','Skips every card that is still on a timer.')},
   beyond(){go('beyond')},
   doors(){const g=G(),e=RE.echoes(g.run);if(!e)return;const l=RE.doors(hash(D.day.size?[...D.day.keys()].sort()[0]:'sky'),g.past.length+1),s=sheet(`<h2>Where do you begin again?</h2><p>Each universe has its own law. You carry ${pl(e,'new echo').replace('echos','echoes')} with you.</p>${l.map((u,i)=>`<button class="door" data-i="${i}" style="--u:${u.color}">${orbOf(u,54)}<span><strong>${u.name}</strong><span>${RE.LAWS[u.law.k](u.law)}</span></span></button>`).join('')}<button class="btn soft">Stay here for now</button>`);
     $('.btn',s).onclick=s.close;$$('.door',s).forEach(b=>b.onclick=()=>{s.close();const u=l[+b.dataset.i],g=begin(),n=answers(),was=g.uni||{name:'The first night',color:'#8f7ce6',law:null,at:0,from:0};
       g.past=[...g.past,{...was,end:Date.now(),cards:Math.max(0,n-(was.from||0)),made:g.run}].slice(-60);g.echo+=RE.echoes(g.run);g.dust=0;g.run=0;g.b=RE.B.map(()=>0);g.up=[];g.uni={...u,at:Date.now(),from:n,end:0,cards:0,made:0};settle(g);go('reality');chime([262,392,523,784,1047]);
       if(calm()){toast(`Welcome to ${u.name}`,2600);return}const v=document.createElement('div');v.className='reveal bang';v.setAttribute('role','status');v.style.setProperty('--u',u.color);v.innerHTML=`<div>${orbOf(u,150)}<strong>${u.name}</strong><p>${RE.LAWS[u.law.k](u.law)}.</p></div>`;v.onclick=()=>v.remove();document.body.append(v);setTimeout(()=>v.remove(),3400);COS.burst(90)})},
-  hideInfo(){$('#info').innerHTML='';$$('.pickring').forEach(r=>r.setAttribute('visibility','hidden'))},
+  hideInfo(){$('#info').innerHTML='';for(const o of SKY.values())o.pick=null;$$('.pickring').forEach(r=>r.setAttribute('visibility','hidden'))},
   fromDecks(){fromSheet(D.deck.get(V.id))},select(){V.sel=V.sel?null:new Set;const m=$('main').scrollTop;render();$('main').scrollTop=m},
   tick(b){const i=b.dataset.id;V.sel.has(i)?V.sel.delete(i):V.sel.add(i);b.setAttribute('aria-pressed',V.sel.has(i));selbar()},
   tickAll(){const all=V.hits.every(i=>V.sel.has(i));V.hits.forEach(i=>all?V.sel.delete(i):V.sel.add(i));list()},addSel(){addToSheet([...V.sel])},
   dropSel(){const n=V.sel.size;for(const i of V.sel){const c=D.card.get(i);put('card',{...c,also:c.also.filter(x=>x!==V.id)})}V.sel=null;render();toast(`${pl(n,'card')} removed from this deck`)},
   more(){const d=deepDay();d.extra=Math.max(d.extra,d.nw-D.set.perDay)+5;put('day',d);const f=S?.from;start(V.name==='study'?S.deck:null);S.from=f},
   deck(b){go('deck',{id:b.dataset.id})},newDeck(){deckSheet(null,d=>d&&go('deck',{id:d.id}))},editDeck(){deckSheet(D.deck.get(V.id),()=>render())},addTo(){openAdd(V.id)},import(){importSheet(V.name==='edit'?V.card.deck:V.id)},
-  sample(){const id=uid(),t=Date.now();put('deck',{id,name:'How memory works',color:2,at:t});SAMPLE.forEach(([front,back,note],i)=>put('card',{...blankCard(id),front,back,note,at:t+i}));render();toast('Sample deck added')},
+  sample(){addStarter(true);render();toast('Sample deck added')},
   show(){if(S.show)return;S.typed=$('#typed')?.value.trim()||'';S.show=true;const w=$('.stage').scrollTop;render();$('.stage').scrollTop=w;$('.gr.key')?.focus({preventScroll:true})},hint(){S.hint=true;render()},
   grade(b){if(S.show&&!S.busy)answer(+b.dataset.g,b)},undo(){if(!S.busy)undo()},quit(){const d=S.deck,f=S.from;S=null;f?go(f):d?go('deck',{id:d}):go('today')},now(){next(true)},
   editNow(){go('edit',{card:{...D.card.get(S.cur.c)},ret:V})},card(b){go('edit',{card:{...D.card.get(b.dataset.id)},ret:V})},
@@ -1373,7 +1560,7 @@ document.addEventListener('visibilitychange',()=>{if(canSign&&mode==='idb'){if(d
 (async()=>{
   const slow=setTimeout(()=>{const p=$('#app p');if(p)p.textContent='Still loading. Check your connection.'},9000);
   try{const b=hosted?cloud:idb;await b.start();backend=b;mode=hosted?'cloud':'idb'}catch(e){console.warn('storage',e);mode='none'}
-  clearTimeout(slow);if(!hosted)ACC.load();render();
+  clearTimeout(slow);if(!hosted)ACC.load();starter();render();
   if(canSign&&mode==='idb'){await backFromGoogle();ACC.sync();addEventListener('online',()=>ACC.sync());setInterval(()=>document.hidden||ACC.sync(),9e4)}
   if(!hosted&&'serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
   dropReminders();
