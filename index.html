@@ -91,12 +91,21 @@ nav button{display:grid;justify-items:center;gap:2px;padding:9px 0 7px;font-size
 .morn{background:linear-gradient(110deg,#3a2a6a,#6a3f63);line-height:1.45}
 .lays{max-height:44vh;overflow-y:auto}.opt:disabled{opacity:.45}.ldot{width:16px;height:16px;border-radius:50%;margin-inline-start:9px;box-shadow:inset 0 0 0 2px var(--edge)}.ldot.on{background:var(--key);box-shadow:0 0 12px var(--key)}
 .jr{border-bottom:1px solid var(--line);padding:4px 0}.jr summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;line-height:1.3}.jr p{padding:2px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#c9c2e6}.fd{padding:11px 0;border-bottom:1px solid var(--line)}
-.walk{position:relative;height:100%;overflow:hidden;background:#0b0918;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.walk canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
-.wtop{position:absolute;inset:0 0 auto;padding-top:calc(10px + env(safe-area-inset-top,0px));display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;line-height:1.25;text-shadow:0 1px 8px #0b0918;pointer-events:none}.wtop>*{pointer-events:auto}.wtop strong,.wtop span{display:block}.wtop span{font-size:15px;color:#c9c2e6}.wtop [aria-pressed=true] .mute{display:none}
-.wdots{position:absolute;inset:calc(64px + env(safe-area-inset-top,0px)) 0 auto;display:flex;justify-content:center;gap:9px;pointer-events:none}.wdots i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.500px #a9a0d6}.wdots i.on{background:var(--key);box-shadow:0 0 10px var(--key)}
-.wsay{position:absolute;inset:calc(92px + env(safe-area-inset-top,0px)) 0 auto;text-align:center;padding-inline:24px;font-size:17px;color:#d9d2f2;text-shadow:0 1px 8px #0b0918;pointer-events:none}
-.wctl{position:absolute;inset:auto 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:66px 1fr 66px;gap:12px}.wb{height:62px;border-radius:18px;background:rgba(58,49,112,.82);display:grid;place-items:center;touch-action:none;box-shadow:inset 0 0 0 1px rgba(200,190,245,.3)}.wb svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.wb:active{background:var(--pick)}.wctl .btn{min-height:62px}.wctl .btn:disabled{background:rgba(58,49,112,.6);color:#c9c2e6;opacity:1}
-.wp{position:absolute;inset:auto 0 0;max-height:78%;overflow-y:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;background:rgba(26,21,53,.97);border-radius:22px 22px 0 0;box-shadow:0 -1px 0 rgba(200,190,245,.25),0 -20px 60px rgba(5,3,18,.6);padding:22px 0 calc(18px + env(safe-area-inset-bottom,0px));animation:in .2s ease-out}.wp>.w{display:grid;gap:12px}.wh{font-size:22px;line-height:1.25}.wq{font-size:24px;line-height:1.4;font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere}.wq.sm2{font-size:18px;color:#c9c2e6}.wq mark,.ans mark{background:var(--mark);color:#ffe3a3;border-radius:4px;padding:1px 5px}.wp .like{margin-top:0;background:#120f26}.wp .ans{overflow-wrap:anywhere}
+.walk{position:relative;height:100%;overflow:hidden;background:#040309;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:default}.walk canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dtop{position:absolute;inset:0 0 auto;padding:calc(6px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) 0 calc(8px + env(safe-area-inset-left,0px));display:flex;justify-content:space-between;transition:opacity 1.200s;z-index:2}.idle .dtop{opacity:.28}.dtop [aria-pressed=true] .mute{display:none}
+.dtext,.dways{position:absolute;left:0;right:0;margin-inline:auto;width:min(100%,600px);padding-inline:calc(24px + env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-right,0px));transition:opacity .5s}.gone{opacity:0;pointer-events:none}
+.dtext{top:calc(56px + env(safe-area-inset-top,0px));max-height:46%;overflow-y:auto;scrollbar-width:none;display:grid;gap:13px;align-content:start;font-size:21px;line-height:1.480;text-shadow:0 1px 14px #040309,0 0 3px #040309;touch-action:pan-y;padding-block:4px 20px;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 22px),transparent);mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 22px),transparent)}.dtext::-webkit-scrollbar{display:none}
+.ln{animation:ln 1s ease-out both;transition:color .9s;overflow-wrap:anywhere}.ln.old{color:#a8a0cc}.dq,.dq.old{color:#f0cb72;font-weight:650}.dq.big,.dq.big.old{font-size:28px;line-height:1.3;color:#fff3cf}.dname{font-size:31px;line-height:1.2;letter-spacing:-.02em}.ln .fq{display:block;color:#c9c2e6}.ln b{font-weight:700}.ln.plain{text-shadow:none}@keyframes ln{from{opacity:0;transform:translateY(9px)}}
+.dways{bottom:0;max-height:42%;overflow-y:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:4px;scrollbar-width:none;touch-action:pan-y}.dways>*{animation:ln .9s ease-out both}.dways>:nth-child(2){animation-delay:.12s}.dways>:nth-child(3){animation-delay:.3s}.dways>:nth-child(4){animation-delay:.48s}
+.way{display:grid;grid-template-columns:14px 1fr;gap:14px;align-items:center;text-align:start;min-height:54px;padding:8px 4px;font-size:18.500px;line-height:1.3;font-weight:600;border-radius:12px;text-shadow:0 1px 10px #040309;transition:opacity .5s,color .3s}.way i{width:12px;height:12px;border-radius:50%;background:var(--w);box-shadow:0 0 14px 3px var(--w)}.way small{display:block;font-weight:400;font-size:14.500px;color:#b7afd8}@media(hover:hover){.way:hover{color:#fff3cf}}.chosen .way{opacity:.22}.chosen .way.on{opacity:1;color:#fff3cf}
+.dlinks{display:flex;flex-wrap:wrap;gap:2px 22px;padding-inline-start:30px}.dlinks .link{min-height:44px;color:#b7afd8;font-size:16px}.dlinks:empty{display:none}.dhint{text-align:center;color:#b7afd8;font-size:16px;padding-bottom:6px;text-shadow:0 1px 8px #040309}.dgo{display:grid;gap:10px}.dgo .link{justify-self:center}.dgo textarea,.dgo input{background:rgba(26,21,53,.9)}
+.dhome{position:absolute;inset:0;overflow-y:auto;background:linear-gradient(rgba(5,4,14,.6),rgba(5,4,14,.9) 30%);padding:calc(64px + env(safe-area-inset-top,0px)) 0 calc(26px + env(safe-area-inset-bottom,0px));animation:in .8s ease-out;user-select:text;-webkit-user-select:text;touch-action:pan-y}.dhome>.w{display:grid;gap:16px;max-width:600px}.dsince{font-size:25px;line-height:1.35}.dhome[hidden]{display:none}
+.trail{list-style:none;padding:0;margin:0}.trail li{position:relative;padding:0 0 14px 28px;line-height:1.35}.trail li::before{content:"";position:absolute;left:2px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--key);box-shadow:0 0 10px var(--key)}.trail li:not(:last-child)::after{content:"";position:absolute;left:7px;top:20px;bottom:-4px;width:1.500px;background:linear-gradient(var(--key),rgba(240,203,114,.25))}.trail summary{cursor:pointer;font-weight:600;list-style:none;min-height:28px}.trail summary::-webkit-details-marker{display:none}.trail details p{color:#c9c2e6;padding-top:6px;font-size:17px;line-height:1.5}.jr small{display:block;font-weight:400;font-size:15px;color:var(--dim)}.jr .trail{padding-top:8px}
+@media(max-width:699px) and (max-height:700px){.dtext{font-size:18px;line-height:1.420;gap:9px;max-height:39%}.dq.big,.dq.big.old{font-size:23px}.dname{font-size:26px}.way{font-size:16.500px;min-height:46px;padding-block:5px}.dways{gap:0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.dlinks{gap:0 16px;padding-inline-start:28px}.dlinks .link{font-size:15px}}
+@media(min-width:700px){.dways{top:calc(var(--gy,62%) + 14px);bottom:0;width:100%;max-height:none;padding-inline:0;align-content:start;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}.dways>.dgo,.dways>.dhint,.dlinks{grid-column:1/-1;justify-self:center}.dgo{width:min(100% - 48px,520px)}.way{grid-template-columns:1fr;justify-items:center;gap:10px;text-align:center;font-size:19px;padding:6px clamp(8px,2vw,34px);align-content:start}.dlinks{padding:10px 0 0;justify-content:center}.dlinks:only-child{padding-top:9vh}.dtext{width:min(100%,760px);font-size:24px}.dq.big,.dq.big.old{font-size:34px}}
+@media(min-width:900px) and (min-height:521px){.dtext{top:9vh}}
+@media(min-width:700px) and (max-height:520px){.dtext{max-height:42%;font-size:17px;gap:7px;line-height:1.4;top:calc(28px + env(safe-area-inset-top,0px))}.dq.big,.dq.big.old{font-size:24px}.dways{top:calc(var(--gy,57%) + 6px);padding-bottom:0}.way{font-size:16px;min-height:44px;gap:5px;padding-block:3px}.way i{width:8px;height:8px}.dlinks{padding-top:0}.dgo{grid-template-columns:repeat(2,1fr);align-items:center}.dgo>.dhint,.dgo>textarea,.dgo>.fld,.dgo>.link{grid-column:1/-1}.dgo>.dhint{padding:0}.dgo>.btn:only-of-type{grid-column:1/-1}.dgo textarea{min-height:64px;height:64px}}
+.wyou{padding:12px 14px;border-radius:12px;background:#120f26;white-space:pre-wrap;color:#c9c2e6;overflow-wrap:anywhere}.wh{font-size:22px;line-height:1.25}.wq{font-size:24px;line-height:1.4;font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere}.wq mark,.ans mark{background:var(--mark);color:#ffe3a3;border-radius:4px;padding:1px 5px}
 .wall>div{padding:9px 0;border-bottom:1px solid var(--line);line-height:1.4;overflow-wrap:anywhere}.wyou{padding:12px 14px;border-radius:12px;background:#120f26;white-space:pre-wrap;overflow-wrap:anywhere}
 /* quiz */
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:46px;padding:0 15px;border-radius:23px;background:var(--soft);font-weight:650;font-size:16px}.chips small{font-size:14px;font-weight:500;color:var(--dim)}.chips [aria-pressed=true],.chips [aria-pressed=true] small{background:var(--pick);color:#fff}.chips .in{width:84px;text-align:center;font-weight:700;min-height:46px;padding:6px}.fld[role=group]>span{margin-bottom:8px}
@@ -196,7 +205,6 @@ h1{font-size:40px}.hero{padding-top:30px}
 .prog{max-width:1180px;padding-inline:40px;columns:2;column-gap:56px}.prog>.sec{break-inside:avoid}main>.hero:has(+.prog)>.w{max-width:1180px;padding-inline:40px}
 #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}#list>:not(.c){grid-column:1/-1}main:has(#list) .w{max-width:900px}
 .study .w{max-width:760px}.study{position:relative;overflow:hidden}.stage .index{padding-inline:34px}.lab2{font-size:16px}.keys{display:block;text-align:center;font-size:15px;color:var(--dim)}.sheet{align-items:center}.sheet>div{border-radius:22px;max-width:560px;padding:30px}.login{display:grid;grid-template-columns:1.100fr 1fr}.login>.hero{height:100vh;display:grid;align-content:center}.login #acf{align-self:center;max-width:460px}
-.wp{inset:auto 32px 32px auto;width:min(520px,46vw);max-height:calc(100% - 130px);border-radius:22px;padding:26px 6px}.wctl{max-width:560px;padding-bottom:30px}.wtop strong{font-size:22px}
 }
 @media(min-width:900px) and (hover:none){.keys{display:none}}
 @media(min-width:1240px) and (min-height:521px){.side{display:block;position:absolute;bottom:46px;width:min(19vw,270px);height:auto;margin:0;opacity:.85;pointer-events:none;overflow:visible}.side.l{left:3vw}.side.r{right:3vw}.stage .index .art{display:none}}
@@ -385,12 +393,12 @@ function clean(k,o){ // accept only what the app understands, from backups and t
   const ids=v=>Array.isArray(v)?[...new Set(v.filter(x=>typeof x==='string'&&/^[\w-]{1,60}$/.test(x)))].slice(0,200):[];
   const pic=v=>typeof v==='string'&&(/^https:\/\/[^\s"'<>]{4,1500}$/i.test(v)||/^data:image\/(jpeg|png|webp|gif);base64,[\w+/=]+$/.test(v)||/^[\w-]{16,64}$/.test(v))?v:'';
   const mem=m=>m&&typeof m==='object'?{st:[0,1,2,3].includes(m.st)?m.st:0,S:num(m.S),D:num(m.D),due:num(m.due),last:num(m.last),step:num(m.step),reps:num(m.reps),lapses:num(m.lapses)}:fresh();
-  if(k==='deck')return{id:o.id,name:str(o.name,120)||'Untitled',color:/^#[0-9a-f]{6}$/i.test(o.color)?o.color.toLowerCase():Math.abs(num(o.color))%6|0,inc:ids(o.inc),at:num(o.at)};
+  if(k==='deck')return{id:o.id,name:str(o.name,120)||'Untitled',color:/^#[0-9a-f]{6}$/i.test(o.color)?o.color.toLowerCase():Math.abs(num(o.color))%6|0,inc:ids(o.inc),at:num(o.at),...(Array.isArray(o.deep)&&o.deep.length?{deep:o.deep.slice(0,40).map(p=>({t:str(p?.t,200),s:(Array.isArray(p?.s)?p.s:[]).slice(0,14).map(x=>({q:str(x?.q,240),a:str(x?.a,1500)})).filter(x=>x.q&&x.a),o:str(p?.o,300)})).filter(p=>p.t&&p.s.length)}:{}),...(Array.isArray(o.wonder)&&o.wonder.length?{wonder:o.wonder.slice(-30).map(x=>str(x,240)).filter(Boolean)}:{})};
   if(k==='card')return{id:o.id,deck:str(o.deck,60),front:str(o.front),back:str(o.back),hint:str(o.hint),note:str(o.note),rev:!!o.rev,also:ids(o.also),img:pic(o.img),img2:pic(o.img2),like:o.like==null||!Number.isFinite(+o.like)?null:Math.min(100,Math.max(0,+o.like)),ms:num(o.ms),lit:num(o.lit),at:num(o.at),f:mem(o.f),r:mem(o.r),h:Array.isArray(o.h)?o.h.slice(-100).map(num):[]};
   if(k==='day')return{id:o.id,n:num(o.n),ok:num(o.ok),rn:num(o.rn),rok:num(o.rok),nw:num(o.nw),ms:num(o.ms),extra:num(o.extra)};
-  if(k==='set')return{id:'main',perDay:Math.min(100,Math.max(0,num(o.perDay,NEWCAP)|0)),keep:[.85,.9,.95].includes(o.keep)?o.keep:.9,typed:!!o.typed,backup:num(o.backup),hideInstall:!!o.hideInstall,game:o.game!==false,sound:!!o.sound,ordered:!!o.ordered,flip:!!o.flip,night:!!o.night,hideSign:!!o.hideSign,starter:!!o.starter};
+  if(k==='set')return{id:'main',perDay:Math.min(100,Math.max(0,num(o.perDay,NEWCAP)|0)),keep:[.85,.9,.95].includes(o.keep)?o.keep:.9,typed:!!o.typed,backup:num(o.backup),hideInstall:!!o.hideInstall,game:o.game!==false,sound:!!o.sound,ordered:!!o.ordered,flip:!!o.flip,night:!!o.night,hideSign:!!o.hideSign,starter:o.starter===true?1:num(o.starter)};
   const uniOf=u=>u&&typeof u==='object'?{name:str(u.name,40)||'Unnamed',color:/^#[0-9a-f]{6}$/i.test(u.color)?u.color:'#a98ef2',law:u.law&&RE.LAWS[u.law.k]?{k:u.law.k,...(u.law.k==='thing'?{i:Math.min(19,Math.max(0,num(u.law.i)|0))}:{})}:null,at:num(u.at),end:num(u.end),from:num(u.from),cards:num(u.cards),made:num(u.made)}:null;
-  const trekOf=t=>{t=t&&typeof t==='object'?t:{};return{day:num(t.day),ids:ids(t.ids).slice(-40),old:ids(t.old).slice(-40),found:(Array.isArray(t.found)?t.found:[]).filter(Number.isInteger).slice(0,60),log:(Array.isArray(t.log)?t.log:[]).slice(-12).map(x=>({at:num(x?.at),d:str(x?.d,60),l:num(x?.l),t:str(x?.t,2000)}))}};
+  const trekOf=t=>{t=t&&typeof t==='object'?t:{};return{day:num(t.day),ids:ids(t.ids).slice(-40),old:ids(t.old).slice(-40),found:(Array.isArray(t.found)?t.found:[]).filter(Number.isInteger).slice(0,60),seen:(Array.isArray(t.seen)?t.seen:[]).filter(x=>typeof x==='string').slice(-600).map(x=>x.slice(0,20)),log:(Array.isArray(t.log)?t.log:[]).slice(-12).map(x=>({at:num(x?.at),d:str(x?.d,60),l:num(x?.l),t:str(x?.t,2000),r:(Array.isArray(x?.r)?x.r:[]).slice(0,60).map(y=>str(y,240)),m:num(x?.m)}))}};
   if(k==='game'){const q=o.q&&typeof o.q==='object'?o.q:{},has=(v,l)=>[...new Set(Array.isArray(v)?v:[])].filter(i=>l.some(x=>x.id===i));
     return{id:'main',v:o.v===2?2:1,dust:num(o.dust),total:num(o.total),b:RE.B.map((_,i)=>Math.max(0,num(o.b?.[i])|0)),up:has(o.up,RE.U),ach:has(o.ach,RE.A),lucky:num(o.lucky),seen:has(o.seen??o.ach,RE.A),echo:Math.max(0,num(o.echo)|0),hz:Math.max(0,num(o.hz)|0),run:num(o.run??o.total),uni:uniOf(o.uni),past:(Array.isArray(o.past)?o.past:[]).slice(-60).map(uniOf).filter(Boolean),tr:trekOf(o.tr),streak:num(o.streak),best:num(o.best),last:num(o.last),rest:num(o.rest),longest:num(o.longest),goals:num(o.goals),mine:num(o.mine),mineW:num(o.mineW),av:!!o.av,my:(Array.isArray(o.my)?o.my:[]).filter(x=>x&&typeof x.id==='string'&&/^[\w-]{1,60}$/.test(x.id)&&MINE[x.k]?.t&&num(x.n)>0).slice(0,8).map(x=>({id:x.id,k:x.k,per:x.per==='week'?'week':'day',n:num(x.n),met:num(x.met,-1),hits:num(x.hits),at:num(x.at)})),tal:(Array.isArray(o.tal)?o.tal:[]).filter(x=>x&&num(x.d)>0).slice(-9).map(x=>({d:num(x.d),dust:num(x.dust),ach:num(x.ach),qz:num(x.qz)})),qd:{day:num(o.qd?.day),ids:ids(o.qd?.ids)},qz:(Array.isArray(o.qz)?o.qz:[]).filter(x=>x&&num(x.n)>0).slice(-20).map(x=>({at:num(x.at),d:str(x.d,60),n:num(x.n),ok:num(x.ok)})),q:{day:num(q.day),all:!!q.all,decks:ids(q.decks),list:(Array.isArray(q.list)?q.list:[]).filter(x=>x&&GOALS[x.k]).slice(0,3).map(x=>({k:x.k,goal:num(x.goal,1),n:num(x.n),paid:!!x.paid}))}}}
   return null;
@@ -592,7 +600,7 @@ function firstGame(was){
   const n=answers();if(firstMemo&&firstMemo.was===was&&firstMemo.n===n&&firstMemo.c===D.card.size)return firstMemo.g;
   const ds=[...D.day.values()].filter(d=>d.n).sort((a,b)=>a.id-b.id);let run=0,best=0,last=0;
   for(const d of ds){run=+d.id===last+1?run+1:1;last=+d.id;best=Math.max(best,run)}
-  const g={streak:run,best,last,rest:0,longest:0,goals:0,q:{day:0,all:false,decks:[],list:[]},...was,id:'main',v:2,dust:n,total:n,b:RE.B.map(()=>0),up:[],ach:[],seen:[],lucky:0,echo:0,hz:0,run:n,uni:null,past:[],tr:{day:0,ids:[],old:[],found:[],log:[]}};
+  const g={streak:run,best,last,rest:0,longest:0,goals:0,q:{day:0,all:false,decks:[],list:[]},...was,id:'main',v:2,dust:n,total:n,b:RE.B.map(()=>0),up:[],ach:[],seen:[],lucky:0,echo:0,hz:0,run:n,uni:null,past:[],tr:{day:0,ids:[],old:[],found:[],seen:[],log:[]}};
   g.ach=RE.earned(g,facts(g));g.seen=[...g.ach];firstMemo={was,n,c:D.card.size,g};return g
 }
 const earn=(g,x)=>{g.dust+=x;g.total+=x;g.run+=x;if(x>0)tick(g,'dust',x)};
@@ -663,7 +671,7 @@ function settle(g){ // pays finished goals, awards achievements, saves, and says
 }
 const GOALPAY=3; // a goal pays as much as three cards
 // Messages wait their turn instead of covering each other.
-const queued=[];let saying=0;function say(m){queued.push(m);if(!saying)(function go(){const x=queued.shift();if(!x){saying=0;return}saying=1;toast(x,2100);setTimeout(go,2300)})()}
+const queued=[];let saying=0;function say(m){if(V.name==='walk'&&K){K.later.push(m);return}queued.push(m);if(!saying)(function go(){const x=queued.shift();if(!x){saying=0;return}saying=1;toast(x,2100);setTimeout(go,2300)})()}
 const didAdd=(n,notes)=>{const g=begin();if(n)bump(g,'make',n);if(notes)bump(g,'note',notes);settle(g)};
 function touchDay(g){const t=today();if(g.last===t)return;const k=streakNow();g.streak=k.n+1;g.rest=k.rest;if(g.streak%7===0)g.rest=Math.min(2,g.rest+1);g.best=Math.max(g.best,g.streak);g.last=t}
 function reward(u,was,g,rating){ // call before the card is saved
@@ -676,7 +684,7 @@ function reward(u,was,g,rating){ // call before the card is saved
   const pts=real?RE.perCard(g,facts(g))*(due?RE.wait(g,gap):1)*(lucky?10:1):0;
   earn(g,pts);return{pts,lucky}
 }
-let ac;const chime=notes=>{if(!D.set.sound||!D.set.game)return;try{ac??=new(window.AudioContext||window.webkitAudioContext);ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+i*.1;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.09,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.75)})}catch{}};
+let ac;const chime=notes=>{if(!D.set.sound||!D.set.game||V.name==='walk')return;try{ac??=new(window.AudioContext||window.webkitAudioContext);ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+i*.1;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.09,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.75)})}catch{}};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function fly(b,pts,lucky){
   if(!D.set.game)return;if(lucky){say('A shooting star! This card paid 10 times as much');chime([784,988,1175])}else chime([[392,440,523,587,659][S.n%5]]);
@@ -857,7 +865,7 @@ deck(){
   const d=V.id&&D.deck.get(V.id);if(V.id&&!d){V={name:'today'};return views.today()}field(d?d.color:null);
   const q=d&&plan(d.id),k=q?q.ready.length+q.rev.length+q.neu.length:0,has=cardsOf(V.id).length,inc=d?(d.inc||[]).map(i=>D.deck.get(i)).filter(Boolean):[];
   return shell(`<div class="hero"><div class="w"><div class="top" style="margin-left:-12px">${ic('back','home','Back')}<h1 style="font-size:29px">${d?esc(d.name):'All cards'}</h1>${d?ic('edit','editDeck','Edit deck'):''}</div>${d?`${inc.length?`<p style="margin-top:4px">Includes ${esc(names(inc))}</p>`:''}<div class="stackv" style="margin-top:16px">${k?`<button class="btn" data-act="studyDeck">Study ${k} ready now</button>`:''}${q&&freshN(d.id)>k&&freshN(d.id)<has?`<button class="btn alt" data-act="studyFresh">Study all ${freshN(d.id)} new and ready</button>`:''}${has>k||!k?`<button class="btn ${k?'alt':''}" data-act="studyAll" ${has?'':'disabled'}>${has?`Study all ${pl(has,'card')}`:'No cards yet'}</button>`:''}<div class="g2"><button class="btn alt" data-act="addTo">Add a card</button><button class="btn alt" data-act="fromDecks">Add decks</button></div>${has?'<button class="btn alt" data-act="quizDeck">Quiz this deck</button>':''}</div>`:''}</div></div>
-  <div class="w" style="padding-block:16px 28px"><input class="in" id="find" type="search" placeholder="Search ${d?'this deck':'all cards'}" aria-label="Search cards" value="${esc(V.q||'')}" autocomplete="off"><div class="fil">${[['all','All'],['due','Due'],['new','New'],['tricky','Tricky']].map(([f,l])=>`<button data-act="filter" data-f="${f}" aria-pressed="${(V.f||'all')===f}">${l}</button>`).join('')}${d?'<button data-act="import">Paste a list</button>':''}</div>${has?`<button class="link" data-act="select">${V.sel?'Stop selecting':'Select cards to add to another deck'}</button>`:''}<div id="list"></div></div>${V.sel?'<div class="selbar"><div class="w" id="selbar"></div></div>':''}`,'')},
+  <div class="w" style="padding-block:16px 28px"><input class="in" id="find" type="search" placeholder="Search ${d?'this deck':'all cards'}" aria-label="Search cards" value="${esc(V.q||'')}" autocomplete="off"><div class="fil">${[['all','All'],['due','Due'],['new','New'],['tricky','Tricky']].map(([f,l])=>`<button data-act="filter" data-f="${f}" aria-pressed="${(V.f||'all')===f}">${l}</button>`).join('')}${d?'<button data-act="import">Paste a list</button><button data-act="deepen">Deeper paths</button>':''}</div>${has?`<button class="link" data-act="select">${V.sel?'Stop selecting':'Select cards to add to another deck'}</button>`:''}<div id="list"></div></div>${V.sel?'<div class="selbar"><div class="w" id="selbar"></div></div>':''}`,'')},
 study(){
   const u=S.cur;if(!u)return S.wait?views.wait():views.done();
   const c=D.card.get(u.c),d=D.deck.get(c.deck),m=c[u.d],cz=isCloze(c),r=S.flip?canFlip(c):u.d==='r';field(d.color);
@@ -1111,7 +1119,7 @@ function saveCard(){
 }
 function leaveEdit(){const r=V.ret||{name:'today'};if(r.name==='study'&&S){V=r;if(S.cur&&!D.card.has(S.cur.c))next();else render()}else{V=r;render()}}
 // What to paste into a chatbot along with your notes.
-const AIHELP=`Turn my notes into flashcards. Reply with only the cards, one per line, in this format:
+const aiHelp=()=>`Turn my notes into flashcards, then add rabbit holes that go deeper into the ideas behind them. Reply with only the cards and that section. Write one card per line, in this format:
 
 question | answer
 
@@ -1132,6 +1140,11 @@ Rules for cards:
 - Keep each card on one line, and never use the | character inside a question or an answer.
 - For a fill-in-the-blank card, write {{the hidden words}} in the sentence and leave the answer empty: The powerhouse of the cell is the {{mitochondrion}}. |
 
+After the cards, add a section titled Abstract concepts.
+
+Abstract concepts
+${DEEPRULES}
+
 My notes:
 `;
 /* Pictures in a pasted list: "Image: link" after the question goes on the front, after the answer on the back. "Front image:" and
@@ -1150,16 +1163,18 @@ function parse(t){
     if(a==null){const i=sep?l.indexOf(sep,sep==='|'&&/^\s*\|/.test(l)?l.indexOf('|')+1:0):-1;a=i<0?l:l.slice(0,i);b=i<0?'':l.slice(i+sep.length)}
     if(sep==='\t'){const q=b.split('\t');b=q[0]+q.slice(1).filter(x=>bare(x)).join('')}if(sep==='|'){a=a.replace(/^\s*\|/,'');b=b.replace(/\|\s*(?=\u0002)/g,'').replace(/\|\s*$/,'')}
     const c={front:un(a),back:un(b)};pics(c,a,'f');pics(c,b,'b');out.push(c)}
-  return out.filter(c=>(c.front||c.img)&&(c.back||c.img2||isCloze(c)))}
+  const good=out.filter(c=>(c.front||c.img)&&(c.back||c.img2||isCloze(c))),num=good.map(c=>+(c.front.match(/^(\d{1,3})[.)]\s+\S/)?.[1]||0)); // a numbered list: 1. 2. 3.
+  if(good.length>1&&num[0]===1&&num.every((n,i)=>!n||n===i+1)&&num.filter(Boolean).length>good.length*.6)good.forEach((c,i)=>{if(num[i])c.front=c.front.replace(/^\d+[.)]\s+/,'')});
+  return good}
 async function copyText(t,said){try{await navigator.clipboard.writeText(t);toast(said,2600);return}catch{}const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();toast(ok?said:'Open the instructions and copy them by hand',2800)}
 function importSheet(deck){
   if(!D.deck.size)return deckSheet(null,d=>d&&importSheet(d.id));
-  const s=sheet(`<h2>Paste a list</h2><p>One card per line: question, then a tab, <b>|</b> or <b>;</b>, then answer.</p><p>Pictures are optional. Write <b>Image:</b> and a link after the question, the answer, or both.</p><div class="ai"><strong>Making cards with a chatbot?</strong><p class="muted sm">Paste these instructions into it, then add your notes. They cover the format and pictures.</p><button class="btn soft" id="im-copy">Copy the instructions</button><details><summary>Read the instructions</summary><pre>${esc(AIHELP)}</pre></details></div><label class="fld" style="margin:0"><span>Deck</span><select class="in" id="im-deck">${byName().map(d=>`<option value="${esc(d.id)}" ${d.id===deck?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label><textarea class="in" id="im-text" rows="7" aria-label="Cards to add" placeholder="What does LIFO stand for? | Last in, first out"></textarea><label class="link" style="display:flex;align-items:center">Choose a text or CSV file<input type="file" id="im-file" accept=".txt,.csv,.tsv,text/*" hidden></label><p id="im-n" class="muted" role="status">Nothing to add yet</p><button class="btn" id="im-ok" disabled>Add cards</button><button class="btn soft" id="im-no">Cancel</button>`);
+  const s=sheet(`<h2>Paste a list</h2><p>One card per line: question, then a tab, <b>|</b> or <b>;</b>, then answer.</p><p>Pictures are optional. Write <b>Image:</b> and a link after the question, the answer, or both.</p><div class="ai"><strong>Making cards with a chatbot?</strong><p class="muted sm">Paste these instructions into it, then add your notes. They cover the format, pictures, and <b>Abstract concepts</b>: the rabbit holes you follow when you walk down into this deck.</p><button class="btn soft" id="im-copy">Copy the instructions</button><details><summary>Read the instructions</summary><pre>${esc(aiHelp())}</pre></details></div><label class="fld" style="margin:0"><span>Deck</span><select class="in" id="im-deck">${byName().map(d=>`<option value="${esc(d.id)}" ${d.id===deck?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label><textarea class="in" id="im-text" rows="7" aria-label="Cards to add" placeholder="What does LIFO stand for? | Last in, first out"></textarea><label class="link" style="display:flex;align-items:center">Choose a text or CSV file<input type="file" id="im-file" accept=".txt,.csv,.tsv,text/*" hidden></label><p id="im-n" class="muted" role="status">Nothing to add yet</p><button class="btn" id="im-ok" disabled>Add cards</button><button class="btn soft" id="im-no">Cancel</button>`);
   const nPics=l=>l.reduce((n,c)=>n+!!c.img+!!c.img2,0);
-  let got=[];const upd=()=>{const t=$('#im-text',s).value;got=parse(t);const L=t.split('\n').filter(x=>x.trim()).length,p=nPics(got),say=(x,i)=>plain(x).slice(0,60)||(i?'(picture)':'(blank)');$('#im-ok',s).disabled=!got.length;$('#im-ok',s).textContent=got.length?`Add ${pl(got.length,'card')}`:'Add cards';$('#im-n',s).textContent=got.length?`First card: ${say(got[0].front,got[0].img)} / ${say(got[0].back,got[0].img2)}.${p?` ${pl(p,'picture')} found.${hosted?' Pictures from links only show in the installed app.':''}`:''}${L>got.length?` ${pl(L-got.length,'line')} without a card.`:''}`:L?'No line has both a question and an answer yet':'Nothing to add yet'};
-  $('#im-copy',s).onclick=()=>copyText(AIHELP,'Copied. Paste it into your chatbot');
+  let got=[],deep=[];const upd=()=>{const all=takePaths($('#im-text',s).value),t=all.rest;deep=all.paths;got=parse(t);const L=t.split('\n').filter(x=>x.trim()).length,p=nPics(got),say=(x,i)=>plain(x).slice(0,60)||(i?'(picture)':'(blank)');$('#im-ok',s).disabled=!got.length&&!deep.length;$('#im-ok',s).textContent=got.length||deep.length?`Add ${[got.length&&pl(got.length,'card'),deep.length&&pl(deep.length,'path')].filter(Boolean).join(' and ')}`:'Add cards';$('#im-n',s).textContent=!got.length&&deep.length?`First path: ${deep[0].t}`:got.length?`First card: ${say(got[0].front,got[0].img)} / ${say(got[0].back,got[0].img2)}.${p?` ${pl(p,'picture')} found.${hosted?' Pictures from links only show in the installed app.':''}`:''}${L>got.length?` ${pl(L-got.length,'line')} without a card.`:''}`:L?'No line has both a question and an answer yet':'Nothing to add yet'};
+  $('#im-copy',s).onclick=()=>copyText(aiHelp(),'Copied. Paste it into your chatbot');
   $('#im-text',s).oninput=upd;$('#im-file',s).onchange=async e=>{const f=e.target.files[0];if(f){$('#im-text',s).value=await f.text();upd()}};$('#im-no',s).onclick=s.close;
-  $('#im-ok',s).onclick=()=>{const dk=$('#im-deck',s).value,t=Date.now(),have=new Set(cardsOf(dk).map(c=>c.front.toLowerCase()).filter(Boolean)),pics=[];let n=0;got.forEach((g,i)=>{const k=g.front.toLowerCase();if(k&&have.has(k))return;have.add(k);const c={...blankCard(dk),...g,at:t+i};put('card',c);for(const x of['img','img2'])if(c[x])pics.push({id:c.id,k:x,url:c[x]});n++});if(n)didAdd(n);s.close();go('deck',{id:dk});toast(`${pl(n,'card')} added${n<got.length?`, ${got.length-n} you already had`:''}`,2600);savePics(pics)};
+  $('#im-ok',s).onclick=()=>{const dk=$('#im-deck',s).value,t=Date.now(),have=new Set(cardsOf(dk).map(c=>c.front.toLowerCase()).filter(Boolean)),pics=[];let n=0;got.forEach((g,i)=>{const k=g.front.toLowerCase();if(k&&have.has(k))return;have.add(k);const c={...blankCard(dk),...g,at:t+i};put('card',c);for(const x of['img','img2'])if(c[x])pics.push({id:c.id,k:x,url:c[x]});n++});const np=deep.length?addPaths(dk,deep):0;if(n)didAdd(n);s.close();go('deck',{id:dk});toast(`${[got.length&&`${pl(n,'card')}${n<got.length?` (${got.length-n} you already had)`:''}`,np&&pl(np,'path')].filter(Boolean).join(' and ')||'Nothing new'} added`,2800);savePics(pics)};
 }
 // Linked pictures are copied onto the device, so they work offline. A site that forbids copying keeps its link; a dead link is dropped.
 async function shrink(blob){const u=URL.createObjectURL(blob);try{const im=new Image;await new Promise((a,b)=>{im.onload=a;im.onerror=b;im.src=u});const w=im.width||900,h=im.height||650,z=Math.min(1,1100/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,w*z);c.height=Math.max(1,h*z);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
@@ -1195,67 +1210,113 @@ async function photo(f,k){
     if(V.name!=='edit')return;const card=V.card;readForm();toast('Adding your photo');const id=await keepPic(c);card[k]=id;if(V.name==='edit'&&V.card===card){readForm();const y=$('main').scrollTop;render();$('main').scrollTop=y;toast('Photo added')}
   }catch(e){toast(e?.code==='quota_or_state'?'Photo storage is full. Remove some photos first.':'That photo could not be added',3000)}finally{if(u)URL.revokeObjectURL(u)}
 }
-/* ---------- the starter deck: what research says about learning, one fact per card ---------- */
+/* ---------- the starter deck: how to learn, as things you do rather than names to memorize ---------- */
 const STARTER=[
-['Which builds a stronger memory: rereading your notes, or recalling them without looking?','Recalling them','The testing effect. Close the notes, say what you remember, then check.'],
-['In a 2006 study, self-testers remembered 61% of a passage a week later. How much did rereaders remember?','40%','Roediger and Karpicke. Both groups spent the same time on it.'],
-['In that same study, who did better just five minutes after studying: rereaders or self-testers?','Rereaders','Rereading wins for minutes and loses within days. That is why cramming feels like it works.'],
-['A 2013 review rated ten study methods. Which two came out on top?','Practice testing and spreading study out over time','Dunlosky and colleagues. Flashcards on a schedule use both.'],
-['Which three popular methods did that review rate as low in usefulness?','Highlighting, rereading and summarizing','They are fine as a first pass. Follow them with recall.'],
-['Why try to answer a card before you flip it, even when you are unsure?','The attempt itself strengthens the memory','Even a wrong guess helps, as long as you then see the right answer.'],
-['Guessing an answer before you have been taught it is called {{pretesting}}.','','It primes you to notice the answer when it arrives.'],
-['Which mistakes are more likely to be fixed for good once corrected: confident ones or unsure ones?','Confident ones','The hypercorrection effect. Surprise makes you pay attention.'],
-['Spreading study over several days beats the same time in one sitting. This is called the {{spacing effect}}.','','One of the oldest and most repeated findings in memory research.'],
-['Your test is a week away. About how long should you wait before reviewing?','1 to 3 days','In a large 2008 study, the best gap was about 20 to 40% of the time until a test one week away.'],
-['The longer you need to remember something, the {{longer}} the best gap between reviews.','','That is why your cards come back after days, then weeks, then months.'],
-['You want to remember something for a year. Roughly how long is the best gap before reviewing it?','3 to 5 weeks','About 5 to 10% of the year, from the same 2008 study by Cepeda and colleagues.'],
-['When is a review worth the most?','Just before you would have forgotten','Recall should take effort but still succeed.'],
-['Who measured the first forgetting curve, in 1885?','Hermann Ebbinghaus','He tested himself on long lists of made-up syllables.'],
-['When do you forget the fastest?','Soon after learning','The curve is steep at first, then flattens. An early review pays off most.'],
-['What did Robert Bjork call challenges that slow practice but improve lasting memory?','Desirable difficulties','If studying feels a little hard, it is often working.'],
-['What is it called when you mix different topics in one study session?','Interleaving','It feels messier than one topic at a time, but tends to last longer.'],
-['Why does mixing problem types help in subjects like math?','You practice choosing the right method','Doing twenty of the same kind only practices carrying it out.'],
-['Something feels easy because you just read it. What is this trap called?','The illusion of fluency','Familiar is not the same as known.'],
-['How can you find out whether you really know something?','Wait a while, then recall it without looking','Judging right after studying makes almost everyone overconfident.'],
-['True or false: people learn better when lessons match their preferred learning style.','False','A 2008 review found no good evidence for matching. Methods like recall help everyone.'],
-['What is the hidden cost of cramming?','You forget most of it soon after','It can rescue tomorrow. It does little for next month.'],
-['You got a card right once. Are you done with it?','No, recall it again on later days','Getting it right in several separate sessions is what makes it last.'],
-['What is it called when you ask yourself "why is this true?" about a fact?','Elaborative interrogation','Answering ties the fact to things you already know.'],
-['What is it called when you explain each step to yourself in your own words?','Self-explanation','It shows you exactly where your understanding stops.'],
-['Why link a new fact to something you already know?','It gives you more ways to find it later','Each link is another path back to the memory.'],
-['Learning with words and a matching picture together is called {{dual coding}}.','','Two kinds of memory for one idea. The picture has to show the idea, not decorate it.'],
-['You remember what you came up with yourself better than what you only read. This is the {{generation effect}}.','','Write your own cards and examples when you can.'],
-['Saying a word out loud makes it easier to remember than reading it silently. This is the {{production effect}}.','','Whispering your answer to a card is enough to help.'],
-['Which is remembered better: a word whose meaning you thought about, or one whose letters you looked at?','The one whose meaning you thought about','Craik and Lockhart called this depth of processing.'],
-['What is grouping small pieces into one meaningful unit called?','Chunking','A phone number is easier as three groups than as ten digits.'],
-['About how many separate things can you hold in mind at once?','About 4','The famous older figure was seven. Chunking is how you get around the limit.'],
-['What is it called when you picture facts placed along a route you know well?','The method of loci, or a memory palace','Walk the route again in your mind to collect them.'],
-['After six weeks of memory palace training, how did ordinary people do next to memory champions on a word list?','Almost as well','A 2017 study by Dresler and colleagues. Great memory is mostly method.'],
-['The odd one out in a list is easier to remember. This is the {{von Restorff effect}}.','','Make the one thing you keep missing look strange.'],
-['Which parts of a list are easiest to remember?','The beginning and the end','More short sessions give you more beginnings and endings.'],
-['How does expecting to teach something change how you learn it?','You organize it better and remember more','Pretend you have to explain it to a friend tomorrow.'],
-['How many facts should one flashcard ask for?','One','Small cards are quicker to answer and easier to judge honestly.'],
-['An answer has four parts. What should you do with the card?','Split it into four cards','Otherwise you keep reviewing three parts you know to reach the one you don\'t.'],
-['What should you do before you try to memorize something?','Understand it','Facts that make sense need far fewer repeats.'],
-['You keep missing the same card. What is the best fix?','Rewrite it or add a memory trick','The card is the problem, not you. Make it simpler or stranger.'],
-['You remembered a card, but it took ten seconds of effort. Which button should you press?','Medium','Hard is for answers you missed or barely got. Effort that succeeds still counts.'],
-['After studying, {{sleep}} helps your brain settle new memories.','','A short review in the evening gives sleep something to work on.'],
-['The night before an exam, which usually helps more: a few extra hours of study, or sleep?','Sleep','Losing sleep hurts both storing new facts and finding old ones.'],
-['What happens to learning when you keep checking your phone?','Less of it gets stored','Your attention is split. Put the phone away, or keep only this app open.'],
-['Which does distraction harm more: taking information in, or recalling it later?','Taking it in','So protect your focus most when something is new.'],
-['Which part of the brain, vital for new memories, benefits from regular exercise?','The hippocampus','In one study of older adults, a year of regular walking slightly enlarged it.'],
-['"When I finish dinner, I open my cards." What is this kind of plan called?','An implementation intention','Deciding when and where makes you much more likely to follow through.'],
-['What can ten quiet minutes right after learning do?','Help the new memory settle','Rest without a screen. New input can crowd out what you just learned.'],
-['What is the best way to use a wrong answer?','See the right one, then try again later','Mistakes with quick feedback teach more than answers you never tested.']];
-const SID='starter-memory';
-// Added once for everyone. It is stamped as very old, so a copy you already studied on another device always wins.
-function addStarter(again){
-  const t=Date.now(),w=(k,o)=>{D[k].set(o.id,o);queue(k+'_'+o.id,{k,...o},again?0:1)};
-  w('deck',{id:SID,name:'How to remember anything',color:2,inc:[],at:t});
-  STARTER.forEach(([front,back,note],i)=>w('card',{...blankCard(SID),id:`starter-${String(i+1).padStart(2,'0')}`,front,back,note,at:t+i}))}
+// before you start
+['You are about to read a new chapter. What should you do first?','Try to answer questions about it, even by guessing','Wrong guesses still help. They wake up your curiosity and give the real answer somewhere to land.'],
+['How do you turn a heading into a better way to read?','Turn it into a question, then read to answer it','"Causes of the war" becomes "Why did it start, and could it have been avoided?"'],
+['You want to memorize something you don\'t understand yet. What comes first?','Make sense of it','Ask for an example or a simpler version. Things that make sense need far fewer repeats.'],
+['A new idea won\'t stick. How do you give it something to hold on to?','Connect it to something you already know well','Ask "what is this like?", then ask where the comparison breaks.'],
+['Everything in the chapter looks important. What do you learn first?','The few ideas that explain the others','Details are easier to keep once they have something to hang from.'],
+// while you learn
+['You just finished a page. What is the most useful next minute?','Look away and say what it said','If you can\'t, you have found exactly what to read again.'],
+['Why does closing the book help more than reading the page again?','Pulling something out of memory strengthens it','Seeing it again mostly makes it feel familiar.'],
+['Your notes are almost word for word. What is going wrong?','You are copying without thinking','Listen first, pause, then write it in your own words.'],
+['How can you tell if you understand something or only recognize it?','Explain it without looking','The place where you get stuck is the thing to study.'],
+['You can say what something is. Which question takes you deeper?','Why is it true, and what would change if it weren\'t?','Ask why again about your answer. Two or three times is usually enough to hit something interesting.'],
+['An idea feels too abstract to grasp. What makes it solid?','Find two different examples, and one thing that isn\'t an example','The thing that doesn\'t fit shows you where the edges are.'],
+['When does a picture help you remember something?','When it shows how the idea works','A picture that only decorates is pleasant, but it teaches nothing. A rough sketch of your own often beats both.'],
+['You like highlighting. How do you make it count?','Turn each highlight into a question, then answer it later','Highlighting alone does very little. It just marks where the work should start.'],
+// making it stick
+['You have to remember a list in order. What is a strong way to do it?','Place each item along a route you know, then walk it in your mind','Make each scene strange: a huge lemon blocking your front door is hard to forget.'],
+['You keep mixing up two similar things. What should you do?','Put them side by side and ask what is different','Studying them apart is what keeps them blurred.'],
+['How do you memorize something with no logic to it, like a foreign word?','Tie it to a vivid picture or a word it sounds like','The sillier the link, the easier it is to find again.'],
+['How do you make a long number or list easier to hold in mind?','Break it into small groups that mean something to you','You can only hold a few things at once, but each thing can be a whole group.'],
+['You learned a definition. How do you make it something you can use?','Apply it to a new example the same day','Use one from your own life if you can.'],
+['You keep getting the same card wrong. What should you change?','The card','Make it simpler, split it in two, or add a strange picture. The trouble is usually the card, not you.'],
+['What makes a flashcard easy to remember?','One clear question with one short answer','If you can\'t tell whether you got it right, the card is asking too much.'],
+['A card\'s answer is a list of five things. What works better?','Five small cards, or one missing item at a time','Otherwise you review four things you know to reach the one you don\'t.'],
+['Why write your own cards when you can find ready-made ones?','Choosing and wording them is already studying','Ready-made cards are fine too, once you understand the material.'],
+// when to study
+['You have three hours for a subject this week. How should you spend them?','Spread them over several days','The same hours do far more apart than together.'],
+['Why does waiting before you review make a memory stronger?','You have begun to forget, so recalling it takes effort, and effort is what strengthens it','Reviewing too soon feels good and does little.'],
+['When is the best moment to review something?','When it is getting hard to remember but you still can','This app tries to find that moment for each of your cards.'],
+['Your exam is in a week. When should you first review what you learned today?','In the next day or two','Then once more before the exam. The further away the exam is, the longer you can wait.'],
+['Your exam is tomorrow and you are behind. What is the best use of tonight?','Test yourself on the most important things, then sleep','Rereading everything feels safer and helps less.'],
+['You got a card right today. Why see it again next week?','Being right once shows you know it now. Being right later is what makes it last','That is why a card you know keeps coming back, but less and less often.'],
+['The exam is over. How do you keep what you learned for years?','Review it with longer and longer gaps','Weeks, then months. A few minutes each time is enough.'],
+['You study one topic until it feels perfect, then move to the next. What works better?','Switch between topics and keep coming back','It feels messier, and you remember more.'],
+['Why practice different kinds of problems mixed together?','You learn to choose the right method, not only to carry it out','An exam won\'t tell you which chapter a question came from.'],
+['Mixed practice feels slower and you make more mistakes. Should you stop?','No, keep going','That difficulty is often the sign that it is working.'],
+// being honest with yourself
+['Studying feels smooth and easy. What might that mean?','You are recognizing it, not recalling it','Cover the answer and find out.'],
+['When can you best judge how well you know something?','A day later, from memory','Right after studying, almost everything feels known.'],
+['You look at an answer and think "I knew that." How do you know you really did?','You said it before you looked','If you didn\'t, press Hard. It costs you nothing and it is the truth.'],
+['You got something wrong. How do you get the most from it?','Work out why, then try it again later','The second try matters as much as the correction.'],
+['You were sure of an answer, and it was wrong. Why is that good news?','Surprise makes the right answer stick','Mistakes made with confidence are often the easiest to fix for good.'],
+['You remembered a card, but only after a struggle. Which button do you press?','Medium','Hard is for the ones you missed. A struggle that ends in the right answer is a success.'],
+// attention, habits, sleep
+['You glance at your phone for a second while learning. What does it cost?','Your attention has to find its way back, and less gets stored','Put it in another room, or keep only this app open.'],
+['How do you study regularly without waiting to feel motivated?','Attach it to something you already do every day','"After I brush my teeth, I open my cards." A clear moment works better than a promise.'],
+['You can\'t get yourself to start. What is the smallest useful step?','Answer one card','Starting is the hard part. You are allowed to stop after one.'],
+['You have been staring at the page and nothing goes in. What now?','Take a real break away from screens, then begin by recalling','Coming back to a question is easier than coming back to a page.'],
+['Why does sleep count as part of studying?','Your brain keeps strengthening new memories while you sleep','Cutting sleep to study more often means remembering less.'],
+['What can you do in the last few minutes before bed?','Recall the main ideas of the day, without looking','Then stop. Sleep takes it from there.'],
+['How do you get ready for the pressure of an exam?','Practice the way you will be tested','Timed, without notes, and out of order.'],
+// going deeper
+['How do you find the gaps in your own understanding?','Teach it to someone, or pretend to','Simple words are the test. Long words are good at hiding gaps.'],
+['How do you turn scattered facts into something bigger?','Ask how each one explains, causes or resembles another','Try it with two cards that seem to have nothing in common.'],
+['A side question catches your interest while you study. Should you follow it?','Yes, for a while','Curiosity helps you remember, even things you weren\'t curious about.'],
+['Why does learning more about a subject get easier over time?','New facts have more to connect to','The first weeks are the slowest. It is not a sign that you are bad at it.'],
+['What is the whole method, in one breath?','Understand it, recall it, wait, and recall it again','Everything else is a way of doing one of those four things well.']];
+const SID='starter-memory',SNAME='How to learn anything',learnId=i=>`learn-${String(i+1).padStart(2,'0')}`;
+// The first version of this deck asked for names and terms. Its cards are swapped for these, unless you had rewritten them.
+const OLDCARDS=new Set([2579846902,1801366436,3868584074,3107202755,2700400885,2204879888,3230858604,3609802276,1206364923,2420445864,1487841852,1760814851,3734506012,651080625,4139212438,1729546282,3321975827,3131527497,1305832675,3918124683,1959197170,478018742,3176221638,2286509310,3237697706,2519139830,2998633190,423951101,2353200764,1608008747,1986214123,2351577312,2522528361,1987286425,1150371945,2729098182,3490017606,3873498253,2572616717,111795328,3559871308,687429940,2812656540,818362636,380180499,1990276633,2789010276,719852730,668116428,2087838124]);
+const placeCard=(i,t,old)=>{const[front,back,note]=STARTER[i],o={...blankCard(SID),id:learnId(i),front,back,note,at:t+i};D.card.set(o.id,o);queue('card_'+o.id,{k:'card',...o},old)};
+// Stamped as very old, so a copy you already studied on another device always wins.
+function addStarter(again){const t=Date.now(),old=again?0:1,d={id:SID,name:SNAME,color:2,inc:[],at:t};D.deck.set(SID,d);queue('deck_'+SID,{k:'deck',...d},old);STARTER.forEach((_,i)=>placeCard(i,t,old))}
 function starter(){
-  if(D.set.starter)return false;const add=!D.deck.has(SID);if(add)addStarter();
-  D.set={...D.set,starter:true};queue('set_main',{k:'set',...D.set},T.get('set_main')||1);return add}
+  if(D.set.starter>=2)return false;const first=!D.set.starter,d=D.deck.get(SID);let add=false;
+  if(first&&!d){addStarter();add=true}
+  else if(d&&![...D.card.keys()].some(k=>k.startsWith('learn-'))){const t=Date.now();for(let i=1;i<=50;i++){const c=D.card.get(`starter-${String(i).padStart(2,'0')}`);if(c&&c.deck===SID&&!c.img&&!c.img2&&OLDCARDS.has(hash([c.front,c.back,c.note||''].join('\n'))))del('card',c.id)}STARTER.forEach((_,i)=>placeCard(i,t,1));if(d.name==='How to remember anything')put('deck',{...d,name:SNAME});add=true}
+  D.set={...D.set,starter:2};queue('set_main',{k:'set',...D.set},T.get('set_main')||1);return add}
+/* Its rabbit holes. Every step leans on one of the cards above and moves one step further from it. */
+const c_=n=>learnId(n-1),LEARNPATHS=[
+{t:'Why do you forget things you wanted to keep?',s:[
+  {q:'Is your memory just bad at its job?',a:'Most of last Tuesday is already gone. It feels like a leak. But a mind that kept everything would bury what matters under what doesn\'t. Forgetting is how it chooses.',c:c_(24)},
+  {q:'Then how does it choose what to keep?',a:'It keeps what gets used. Each time you pull an idea back out, your brain treats that as a sign you will need it again. Nobody tells you this is happening. It happens in the second before you look at the answer.',c:c_(7)},
+  {q:'What happens to a memory while you are holding it?',a:'In many experiments, a memory that has just been recalled can be changed before it settles again. So remembering may not be like playing a recording. It may be closer to rebuilding a room by hand, from the same plans, every time you want to stand in it.',c:c_(28)},
+  {q:'If it gets rebuilt each time, is it still the same memory?',a:'The material isn\'t the same. Most of the proteins where your brain cells meet are replaced within days or weeks. Yet something you learned when you were six is still here. What lasted was never the stuff. It was the pattern.',c:c_(29)},
+  {q:'Where else does a pattern outlive what it is made of?',a:'A river keeps its shape while all of its water leaves. A language outlives everyone who ever spoke it. You are made of mostly different atoms than you were as a child, and you still answer to your name.',c:c_(47)}],
+  o:'If you are a pattern that keeps being rebuilt, which part of it is you?'},
+{t:'Why does a good idea feel like a place?',s:[
+  {q:'Why do memory champions imagine going for a walk?',a:'They leave each fact somewhere along a road they know, then stroll back to collect them. Most of them say they were not born with unusual memories. They learned to put things somewhere.',c:c_(14)},
+  {q:'Why would a brain care where a fact is?',a:'Deep inside it is a small curved region you need for forming new memories of your days. In rats, some of its cells stay quiet until the animal stands in one particular spot. Where you are and what happened to you seem to be kept by the same neighbors.',c:c_(4)},
+  {q:'What if ideas have locations too?',a:'In one experiment, people learned a family of imaginary birds that differed only in the length of their necks and legs. As they thought about them, their brains showed a pattern much like the one used for finding your way through space. Nobody was walking anywhere. They were moving through a landscape made of birds.',c:c_(11)},
+  {q:'Then what is it like to learn a subject?',a:'At first there are a few lit rooms with nothing but dark between them. You learn another fact, and another room lights up, alone. Then one night two of them turn out to share a wall. After that you are not collecting rooms anymore. You are living in a house.',c:c_(47)},
+  {q:'Who else has this map?',a:'Other people know this subject. Some know it far better than you. But nobody has joined it up in your order, with your examples, out of your life. The territory is shared. The map has only ever existed in one place.',c:c_(22)}],
+  o:'When you finally understand something, did you find a place or build one?'},
+{t:'What is going on in there while you sleep?',s:[
+  {q:'Why would a mind that is finished for the day keep working?',a:'From outside, sleep looks like nothing. But people tend to remember better after sleeping than after the same hours awake. You lie down with a loose handful of things, and something in there gets to work without you.',c:c_(43)},
+  {q:'What is it doing in the dark?',a:'Scientists once recorded the brains of rats that had run along a track. Later, in deep sleep, the same cells fired again in the same order, about twenty times faster. A whole run went by in a tenth of a second. The day seemed to be playing itself back.',c:c_(44)},
+  {q:'Why play back a day that is already over?',a:'One idea is that new memories are held quickly and loosely, then passed slowly to the rest of the brain, where they join everything you knew before. Nobody has settled it. But it would explain why something can make more sense in the morning, when you did nothing but lie there.',c:c_(28)},
+  {q:'Then who solved it?',a:'You have felt this. Stuck at midnight, obvious by breakfast. Some part of you kept turning it over and never mentioned it. It didn\'t ask for your help, and it didn\'t wait to be thanked.',c:c_(42)},
+  {q:'How much of you do you ever actually see?',a:'You notice the results of thinking far more than the thinking. A word arrives when you need it. An answer arrives. You take the credit, because it came up in your voice. But you were not in the room when it was made.',c:c_(6)}],
+  o:'If most of your mind works in the dark, what is the lit part for?'},
+{t:'Why does real learning feel like failing?',s:[
+  {q:'Why does easy studying fool you?',a:'Read a page twice and it goes down smoothly. Your mind takes the smoothness for knowledge. It is only familiarity, the way a face on your street is familiar and you have never learned the name.',c:c_(33)},
+  {q:'So what does learning feel like while it is happening?',a:'Often, like not knowing. A blank, a pause, a reach into the dark for something that should be there. Most people stop at the blank and decide they are bad at this. The reach was the part that was changing them.',c:c_(32)},
+  {q:'Why would effort leave a mark?',a:'Living things often work this way. Bone thickens where it carries weight. Muscle rebuilds after strain. A memory seems to gain the most when it was nearly lost and you went and got it back.',c:c_(25)},
+  {q:'Is there a right amount of difficulty?',a:'Too easy, and your mind wanders off. Too hard, and it gives up. Between them is a narrow band where you stop noticing yourself at all. People who find it look up and discover that an hour has gone.',c:c_(31)},
+  {q:'Where does the hour go?',a:'Your sense of time leans on your attention. Give all of it to something else, and nobody is left to watch the clock. It works best when it\'s quiet, when nothing is due, when no one is waiting for you. Something like now.',c:c_(39)}],
+  o:'If your best hours are the ones you don\'t notice passing, how would you know you had them?'},
+{t:'How does one small fact open into everything?',s:[
+  {q:'Why do some questions itch?',a:'Curiosity seems to be strongest when you know a little. Know nothing, and there is no gap to feel. Know it all, and the gap is closed. In between you can sense the exact shape of what is missing.',c:c_(1)},
+  {q:'What does curiosity do to you while you wait?',a:'In one study, people waited to hear answers they were curious about. During the wait they were shown the faces of strangers. Later they remembered those faces better too. Curiosity had opened a door, and whatever was standing nearby came in with the answer.',c:c_(48)},
+  {q:'Then why does nobody tell you to wander?',a:'Because it looks like wasting time. But every fact you pick up gives the next one more to hold on to, so people who know a lot about something learn more of it faster. The side roads were building the main road.',c:c_(49)},
+  {q:'What happens if you keep asking why?',a:'Take any card you have. Ask why it is true, then ask why of the answer. Four or five steps down, you have usually left the subject. History turns into geography, chemistry turns into physics, and nearly anything turns into people. The walls between subjects were put there by timetables.',c:c_(10)},
+  {q:'Is there a bottom?',a:'Every subject has a floor, where the honest answer is that nobody knows yet. It is closer than it looks from a classroom. Most people turn back long before they reach it, and never find out how near they were.',c:c_(5)}],
+  o:'What was the first thing you ever wanted to understand, before anyone told you it was a subject?'}];
 const SAMPLE=[['What strengthens a memory more: rereading it, or recalling it?','Recalling it','Known as the testing effect. It is why this app makes you answer before you look.'],['Spreading reviews over days beats one long session. This is called the {{spacing effect}}.','',''],['Who published the first forgetting curve, in 1885?','Hermann Ebbinghaus','He tested himself on lists of made-up syllables.'],['What is interleaving?','Mixing different topics in one study session','It feels harder than one topic at a time, but it trains you to tell ideas apart.'],['What makes a flashcard easy to remember?','It asks for one fact','If an answer has four parts, make four cards.'],['You remembered a card, but it took ten seconds of effort. Which button?','Medium','Hard is for answers you missed or barely got. Recall that takes some effort still counts.'],['What did Robert Bjork call effort that slows practice but improves long-term memory?','A desirable difficulty',''],['After studying, {{sleep}} helps your brain settle new memories.','','']];
 
 /* ---------- quiz: a graded test. It never moves a card's review date by itself; missed cards can be studied afterwards ---------- */
@@ -1346,15 +1407,163 @@ const quizActs={
 };
 Object.assign(views,quizViews);
 
-/* ---------- Explore: wander what you're learning, at night, with no timer and no grades ----------
-   Built on the feeling of a late-night rabbit hole. Each deck is a small planet and each card a dark place on it that you light by
-   recalling it, then asking why. That glow of knowing can fool you, so every layer ends with telling it back from memory, and the
-   next morning the app asks what survived the night. */
-const LAYERS=['the surface','below the roots','the quiet caves','the glowing sea','the stone library','the deep'],layerName=n=>LAYERS[n]||`the deep, ${n-4} further`;
-const PER=8,realCards=d=>cardsOf(d).filter(c=>c.back||c.img2||isCloze(c)).sort((a,b)=>a.at-b.at),layersOf=l=>Array.from({length:Math.ceil(l.length/PER)},(_,i)=>l.slice(i*PER,i*PER+PER));
-const FOUND=['A day on Venus is longer than its year.','Olympus Mons on Mars is more than twice as tall as Everest.','Saturn is less dense than water.','Footprints on the Moon can last for millions of years. There is no wind to smooth them.','Sunlight is about eight minutes old when it reaches you.','It rains liquid methane on Titan, one of Saturn\'s moons.','Jupiter\'s Great Red Spot is wider than Earth.','The iron in your blood was made inside stars.','Uranus is tipped so far over that it rolls around the Sun on its side.','Sunsets on Mars are blue.','Enceladus sprays ice into space, and it feeds one of Saturn\'s rings.','Io is the most volcanic place in the solar system.','You can see the Andromeda galaxy with your own eyes. Its light left 2.5 million years ago.','Mercury is close to the Sun, yet it has ice in craters that never see light.','Voyager 1 is the farthest thing people have ever made.','Earth has more trees than the Milky Way has stars.','Europa likely hides an ocean under its ice.','Neptune has the fastest winds of any planet in the solar system.','A teaspoon of neutron star would weigh billions of tons.','The Moon drifts about 4 centimeters farther from Earth every year.'];
+/* ---------- Walking down: one unbroken descent, following whatever question pulls at you ----------
+   Built on what brings on a late-night rabbit hole. Nothing is due and nothing is scored while you are down there. Related ideas follow
+   each other with no interruption. Every step asks why, so each one moves further from the card and closer to something big. You choose
+   every turn. The cat gets smaller and the world gets larger. Cards glow in the walls and are recalled in passing, while you are curious.
+   The feeling of knowing can fool you, so at the end you tell it back, and tomorrow the app asks what stayed. */
+const realCards=d=>cardsOf(d).filter(c=>c.back||c.img2||isCloze(c)).sort((a,b)=>a.at-b.at);
 const trek=()=>G().tr,morning=()=>{const t=trek();return[...new Set([...(t.old||[]),...(t.day<today()?t.ids:[])])].filter(i=>D.card.has(i))};
-const morningTip=()=>{const l=morning();return l.length?`<div class="tip morn" style="margin-top:20px"><strong>What survived the night?</strong>You lit ${pl(l.length,'place')} while exploring. Knowing them in the moment is easy, so see which ones stayed.<button class="btn" data-act="survive" style="margin-top:12px">Find out</button></div>`:''};
+const morningTip=()=>{const l=morning();return l.length?`<div class="tip morn" style="margin-top:20px"><strong>What survived the night?</strong>${l.length===1?'A card':`${l.length} cards`} lit up while you were walking down there. Things feel clear in the moment, so see which ones stayed.<button class="btn" data-act="survive" style="margin-top:12px">Find out</button></div>`:''};
+const face=c=>isCloze(c)?rich(c.front).replace(CL,'<span class="gap" role="img" aria-label="blank"></span>'):rich(c.front),full=c=>isCloze(c)?`${rich(c.front).replace(CL,'<mark>$1</mark>')}${c.back?`<br>${rich(c.back)}`:''}`:rich(c.back);
+/* ----- paths ----- */
+function pathsOf(id){const d=D.deck.get(id),out=[],seen=new Set;if(d)for(const x of[d,...(d.inc||[]).map(i=>D.deck.get(i)).filter(Boolean)])for(const p of[...(x.deep||[]),...(x.id===SID?LEARNPATHS:[])])if(!seen.has(p.t)){seen.add(p.t);out.push(p)}return out}
+const stepKey=(p,i)=>hash(p.t+'|'+i).toString(36),beenTo=(p,i)=>trek().seen.includes(stepKey(p,i)),firstNew=p=>p.s.findIndex((_,i)=>!beenTo(p,i));
+const COMMON=new Set('that this with from have what when your they them then than into more most some only each does were will would could about there their which while because after before where other like just been over under still also even very much make made know thing things something nothing anything everything people time first never'.split(' '));
+const stems=t=>new Set((plain(String(t)).toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]).filter(w=>!COMMON.has(w)).map(w=>w.slice(0,6)));
+const alike=(a,b)=>{let n=0;for(const w of a)if(b.has(w))n++;return n};
+// The card that says something about this step, or failing that any card that hasn't come up tonight.
+function cardFor(text,pick){
+  if(pick&&D.card.has(pick)&&!K.used.has(pick))return pick;const l=realCards(K.deck).filter(c=>!K.used.has(c.id));if(!l.length)return null;
+  const w=stems(text),best=l.map(c=>[alike(w,stems(c.front+' '+c.back)),hash(c.id+K.seed),c.id]).sort((a,b)=>b[0]-a[0]||a[1]-b[1])[0];return best[2]}
+const linesOf=t=>t.replace(/([.!?\u2026\u3002]["'\u201d\u2019)]*)\s+(?=["'\u201c\u2018(]?[\p{Lu}\p{N}])/gu,'$1\u0001').split('\u0001').reduce((l,x)=>{const p=l.at(-1);if(p&&/\b(Dr|Mr|Mrs|Ms|St|vs|e\.g|i\.e|etc|No|approx)\.$/.test(p))l[l.length-1]=p+' '+x;else l.push(x);return l},[]).map(x=>x.trim()).filter(Boolean);
+/* ----- decks without paths still have somewhere to go: old, large questions, asked of your own cards ----- */
+const told=c=>`<span class="fq">${face(c)}</span><b>${full(c)}</b>`;
+const DRIFT=[
+  {q:'What is underneath it?',l:c=>[told(c),'Ask why it has to be that way.','Then ask why of your answer. Two or three steps down, the words start to get bigger.']},
+  {q:'What if it had never been true?',l:()=>['Take that one idea out of the world.','Something stops working. Then something that was leaning on it.','Follow the damage until it reaches something you touched today.']},
+  {q:'What does it look like from far away?',l:(c,n)=>[told(c),`Now pull back. It is one light among ${n}.`,'All of them are trying to describe the same large thing from different sides.','If you had to call that thing by one word, what would it be?']},
+  {q:'Where else does this shape turn up?',l:()=>['Forget the subject and keep only the shape of it. What pushes? What gives way? What comes back?','Something in your own life moves like that.','Hold the two next to each other for a moment.']},
+  {q:'Who was the first to see it?',l:c=>[told(c),'For almost all of history, nobody knew this.','Then somebody did, and for a little while they were the only one.','What must they have been looking at?']},
+  {q:'Where does it stop being true?',l:()=>['Push it. Make it bigger, smaller, faster, older.','Somewhere it breaks.','The edge of an idea usually tells you more than the middle does.']},
+  {q:'What is it doing here, in your life?',l:c=>[told(c),'You could have lived without ever knowing this.','Now it is in there, with everything else you know, and it will quietly change what you notice next.','What might it change?']}];
+const DRIFTEND=['What would you have to find out to be sure of any of it?','Which part of this would still matter to you in ten years?','What is the question that all of these cards are secretly about?'];
+/* ----- the trip ----- */
+let K=null;
+const KINDS=['roots','cave','sea','library','arches','sky'];
+function startWalk(id){
+  const seed=hash(id+today()+(trek().log.length||0)),n=seed%KINDS.length;
+  K={deck:id,seed,d:0,kind:'surface',mode:'gate',room:null,lines:[],line:0,ways:[],trail:[],used:new Set,lit:[],pts:0,t0:Date.now(),at:Date.now(),order:KINDS.map((_,i)=>KINDS[(i+n)%KINDS.length]),paths:pathsOf(id),later:[],
+    cam:0,camTo:0,cx:.5,cxTo:.5,face:1,v:0,flare:0,wa:0,fall:null,drift:0,left:0};
+  V={name:'walk'};render()}
+const say2=(h,c='')=>{const e=$('#dtext');if(!e)return;e.querySelectorAll('.ln').forEach(x=>x.classList.add('old'));e.insertAdjacentHTML('beforeend',`<div class="ln ${c}">${h}</div>`);e.scrollTo({top:e.scrollHeight,behavior:calm()?'auto':'smooth'})};
+const clearText=()=>{$('#dtext').innerHTML='';$('#dways').innerHTML=''},options=h=>{const e=$('#dways');e.innerHTML=h;e.scrollTop=0};
+function gate(){
+  const d=D.deck.get(K.deck),h=new Date().getHours(),n=realCards(K.deck).length;clearText();say2(`<strong class="dname">${esc(d.name)}</strong>`);
+  say2(h>=21||h<5?'It\'s late, and nothing here is due.':'Nothing here is due.');
+  setTimeout(()=>{if(K?.mode!=='gate')return;say2(K.paths.length?'There is no score and no clock. Follow whatever pulls at you, and come back up whenever you like.':`There are ${n===1?'no paths':'no written paths'} under this world yet, so you would be walking by the light of your own cards.`);
+    options(`<div class="dgo"><button class="btn" data-act="dstart" data-v="1">Go down with sound</button><button class="btn soft" data-act="dstart" data-v="0">Go down quietly</button>${K.paths.length?'':'<button class="link" data-act="deepen" data-id="'+esc(K.deck)+'">Write paths for it first</button>'}</div>`)},calm()?0:1100)}
+// Two of the large questions that haven't been asked on this walk yet, both about the card you started from.
+const driftOn=(r,k)=>{const asked=new Set(K.trail.map(t=>t.q)),l=DRIFT.map((x,i)=>({x,i})).filter(o=>!asked.has(o.x.q)).sort((a,b)=>hash(a.x.q+K.seed+K.d)-hash(b.x.q+K.seed+K.d));return l.slice(0,k).map(o=>({kind:'drift',c:r.c,i:o.i,n:r.n+1,q:o.x.q}))};
+// The ways on from here. On the surface, each is the start of a path. Further down: the next question, a side door, or something at the edge.
+function waysFrom(){
+  const r=K.room,P=K.paths,out=[],s=K.seed+K.d*7;
+  if(!r){
+    if(P.length){const l=[...P].sort((a,b)=>(firstNew(a)<0)-(firstNew(b)<0)||hash(a.t+K.seed+K.turn)-hash(b.t+K.seed+K.turn)).slice(0,3);for(const p of l){const i=firstNew(p);out.push(i>0?{kind:'path',p,i,q:p.s[i].q,sub:`Further down "${p.t}"`}:{kind:'path',p,i:0,q:p.t,sub:i<0?'You have been here before':''})}return out}
+    return realCards(K.deck).sort((a,b)=>hash(a.id+K.seed+K.turn)-hash(b.id+K.seed+K.turn)).slice(0,3).map(c=>({kind:'drift',c:c.id,i:hash(c.id)%DRIFT.length,n:0,q:plain(c.front).replace(/\{\{|\}\}/g,'').slice(0,120)}))}
+  if(r.kind==='path'||r.back){const p=r.back?r.back.p:r.p,i=r.back?r.back.i:r.i;if(p.s[i+1])out.push({kind:'path',p,i:i+1,q:p.s[i+1].q});else if(p.o)out.push({kind:'open',p,q:'Keep going to the end'})}
+  if(r.kind==='drift'){if(r.n<4)out.push(...driftOn(r,2));else out.push({kind:'open',q:'Keep going to the end',o:DRIFTEND[s%DRIFTEND.length]})}
+  // a side door into another path, at the step that has most in common with this one
+  const here=stems(r.q+' '+(r.text||'')),been=new Set(K.trail.map(t=>t.key)),doors=[];for(const p of P)if(p!==(r.p||r.back?.p))p.s.forEach((x,i)=>{if(i<=Math.max(1,K.d)&&!been.has(stepKey(p,i)))doors.push([alike(here,stems(x.q+' '+x.a))+(beenTo(p,i)?-3:0),hash(x.q+s),{kind:'path',p,i,q:r.kind==='open'&&!i?p.t:x.q}])});
+  doors.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);if(r.kind==='open'){const l=P.filter(p=>p!==r.p&&!K.trail.some(t=>t.t===p.t)).sort((a,b)=>(firstNew(a)<0)-(firstNew(b)<0)||hash(a.t+s)-hash(b.t+s)).slice(0,2);for(const p of l)out.push({kind:'path',p,i:0,q:p.t,sub:'Another way down'})}else if(doors[0])out.push(doors[0][2]);
+  if(r.kind!=='side'&&r.kind!=='open'&&K.d%3===2){const c=strayCard();if(c)out.push({kind:'side',c,back:r.kind==='path'?{p:r.p,i:r.i}:null,from:r,q:'Something glints at the edge of the light',edge:true})}
+  if(r.kind==='side'&&!r.back)out.unshift(...driftOn(r.from,2));
+  return out}
+// A card from far away: another deck if there is one, or whatever in this one has least to do with here.
+function strayCard(){const far=[...D.card.values()].filter(c=>c.back&&!K.used.has(c.id)&&!cardsOf(K.deck).some(x=>x.id===c.id)),l=far.length?far:realCards(K.deck).filter(c=>!K.used.has(c.id)&&c.back);return l.length>2?l.sort((a,b)=>hash(a.id+K.seed+K.d)-hash(b.id+K.seed+K.d))[0].id:null}
+function roomOf(w){ // what you find when you get there
+  const r={...w};
+  if(w.kind==='path'){const x=w.p.s[w.i];r.q=x.q;r.text=x.a;r.lines=linesOf(x.a).map(rich);r.key=stepKey(w.p,w.i);r.t=w.p.t;r.glow=(K.d+1)%2===0?cardFor(x.q+' '+x.a,x.c):null}
+  else if(w.kind==='open'){const o=w.o||w.p.o;r.q=o;r.text='';r.big=true;r.lines=['There is no card with the answer to this one.','You can leave it here, or carry it back up with you.'];r.t=w.p?.t;r.key='o'+hash(o)}
+  else if(w.kind==='side'){const c=D.card.get(w.c),d=D.deck.get(c.deck);r.q='Something that wandered in';r.lines=[c.deck===K.deck?'This one was lying far from everything else.':`This came from another of your worlds: ${esc(d?.name||'somewhere')}.`,told(c),`And a moment ago you were thinking about this: ${esc((w.from.q||'').replace(/^./,x=>x.toLowerCase()).replace(/[?.]$/,''))}.`,'They have no business being in the same place. What would a thread between them be made of?'];K.used.add(w.c);r.key='s'+w.c}
+  else{const c=D.card.get(w.c),x=DRIFT[w.i];r.q=w.n?x.q:'Start with something small';r.lines=(w.n?x:DRIFT[0]).l(c,realCards(K.deck).length);r.text=plain(c.front+' '+c.back);if(!w.n)K.used.add(w.c);r.key='d'+w.c+w.i;r.glow=w.n%2?cardFor(r.text):null}
+  return r}
+function enter(w){
+  const r=roomOf(w),from=K.kind;stepDone();K.d++;K.mode='fall';K.ways=[];K.room=r;K.lines=r.lines;K.line=0;
+  const to=r.kind==='open'?'edge':r.kind==='side'?'mist':K.order[(K.d-1)%K.order.length];K.trail.push({q:r.q,a:r.text||'',key:r.key,t:r.t});
+  $('#dtext').classList.add('gone');$('#dways').classList.add('gone');tuneNight(K.d);drop();
+  const go=()=>{if(!K)return;K.mode='read';K.at=Date.now();K.wa=0;clearText();$('#dtext').classList.remove('gone');$('#dways').classList.remove('gone');say2(rich(r.q),r.big?'dq big':'dq');hintOnce();setTimeout(()=>K?.mode==='read'&&!K.line&&onward(),r.big?2600:calm()?200:1100)};
+  K.fall={t0:performance.now(),dur:calm()?500:1900,from,to,go}}
+let hinted=false;const hintOnce=()=>{if(!hinted)setTimeout(()=>{const e=$('#dways');if(!hinted&&K?.mode==='read'&&e&&!e.innerHTML&&K.line<K.lines.length)e.innerHTML='<p class="dhint">Tap anywhere to go on</p>'},3200)};
+// One more line. The cat walks a little further in with each one, so reading is how you move.
+function onward(){
+  if(!K||K.mode!=='read')return;if(K.line>=K.lines.length){if(Date.now()-K.lineAt>450)K.done?.();return}K.lineAt=Date.now();if(K.line>1){hinted=true;if($('.dhint'))options('')}
+  say2(K.lines[K.line++]);K.camTo+=110+(K.seed+K.line*37)%60;K.cxTo=.42+((K.seed>>K.line)%5)*.04;K.face=1;
+  if(K.line===K.lines.length){const r=K.room,wait=Math.min(2800,700+plain(K.lines.at(-1)).length*18),done=K.done=()=>{if(K?.room===r&&K.mode==='read')r.glow?glowing(r.glow):openWays()};setTimeout(done,calm()?300:wait)}}
+function glowing(id){const c=D.card.get(id);if(!c)return openWays();K.mode='card';K.used.add(id);K.card=id;K.at2=Date.now();clearText();say2('Something you have been learning is glowing in the wall.','old');say2(`<div class="wq">${face(c)}</div>${picHtml(c.img)}`,'plain');options(`<div class="dgo"><p class="dhint">Say it to yourself first.</p><button class="btn" data-act="dlook">Hold the lantern up to it</button></div>`)}
+function openWays(){
+  if(!K)return;K.mode='ways';K.turn??=0;K.ways=waysFrom();const l=K.ways,deep=K.d>0;K.cxTo=l.length>2?.34:l.length===1?.36:.5;K.face=1;K.camTo+=60;
+  const col=['#f0cb72','#b9a8ff','#8fe0d2'];l.forEach((w,i)=>w.col=w.edge?'#9fe8d8':col[i%3]);
+  if(!deep){clearText();say2('Which one pulls at you?')}$('#dways').style.setProperty('--n',Math.max(1,l.length));options(`${l.map((w,i)=>`<button class="way" data-act="dway" data-i="${i}" style="--w:${w.col}"><i></i><span>${rich(w.q)}${w.sub?`<small>${esc(w.sub)}</small>`:w.kind==='path'&&deep&&beenTo(w.p,w.i)?'<small>You have been here before</small>':''}</span></button>`).join('')}<div class="dlinks">${!deep&&(K.paths.length>3||(!K.paths.length&&realCards(K.deck).length>3))?'<button class="link" data-act="dturn">Look for other ways</button>':''}${deep?'<button class="link" data-act="dask">Leave a question</button>':''}${K.d>1||!l.length?'<button class="link" data-act="dclimb">Climb back up</button>':''}</div>`)}
+// What each step leaves behind: the place is known, and the time counts as study.
+function stepDone(){
+  const r=K.room;if(!r||r.saved)return;r.saved=true;const g=begin(),tr=structuredCopy(g.tr);if(r.kind==='path'&&!tr.seen.includes(r.key))tr.seen=[...tr.seen,r.key].slice(-600);g.tr=tr;put('game',g);
+  const d=deepDay(),ms=spent(Date.now()-K.at);if(ms>2000){d.ms+=ms;put('day',d)}}
+// A card recalled on the way: it glows from now on, earns stardust if it was new or ready, and is asked about tomorrow.
+function litUp(id){
+  const c=D.card.get(id);if(!c)return;const ms=spent(Date.now()-K.at2),t=today(),g=begin(),tr=structuredCopy(g.tr);touchDay(g);if(tr.day!==t){tr.old=[...new Set([...tr.old,...tr.ids])].slice(-24);tr.ids=[];tr.day=t}
+  if(!tr.ids.includes(c.id)){tr.ids.push(c.id);if(ms>=1000&&owesAny(c)){const p=RE.perCard(g,facts(g))*(RE.law(g,'walk')?3:1);earn(g,p);K.pts+=p}}g.tr=tr;put('card',{...c,lit:Date.now(),ms:(c.ms||0)+ms});settle(g);if(!K.lit.includes(id))K.lit.push(id);K.flare=1;ping([392,523,659])}
+function climb(){
+  if(!K||K.mode==='fall')return;stepDone();if(K.d<1)return leaveWalk();K.mode='fall';$('#dtext').classList.add('gone');$('#dways').classList.add('gone');tuneNight(0);
+  K.fall={t0:performance.now(),dur:calm()?500:2300,from:K.kind,to:'surface',up:true,go:()=>{if(!K)return;K.mode='home';K.wa=0;clearText();$('#dtext').classList.remove('gone');$('#dways').classList.remove('gone');K.trail.length<2?homeMap(''):homeTell()}}}
+function homeTell(){
+  say2('The room comes back.');setTimeout(()=>{if(K?.mode!=='home'||$('#dtell'))return;say2('Before it fades, tell it to someone who has never been down there. What did you find?');options('<div class="dgo"><textarea class="in" id="dtell" rows="4" aria-label="What you found" placeholder="Start anywhere. A few lines are enough."></textarea><button class="btn" data-act="dtold">Show me the way I went</button><button class="btn soft" data-act="dskip">Skip this</button></div>')},calm()?0:1300)}
+function homeMap(t){
+  const m=Math.max(1,Math.round((Date.now()-K.t0)/6e4)),d=D.deck.get(K.deck),g=begin(),tr=structuredCopy(g.tr);tr.log=[...tr.log,{at:Date.now(),d:K.deck,l:K.d,t:t.slice(0,2000),r:K.trail.map(x=>x.q.slice(0,240)),m}].slice(-12);g.tr=tr;put('game',g);K.saved=true;
+  const e=$('#dhome'),w=(d.wonder||[]).length;e.hidden=false;e.innerHTML=`<div class="w"><p class="dsince">You were down there for <strong>${pl(m,'minute')}</strong>.</p>${t?`<p class="wyou">${esc(t)}</p>`:''}<h2>The way you went</h2><ol class="trail">${K.trail.map(x=>x.a?`<li><details><summary>${rich(x.q)}</summary><p>${rich(x.a)}</p></details></li>`:`<li><span>${rich(x.q)}</span></li>`).join('')}</ol>${t?'<p>Open any step you left out. Explaining it is harder than recognizing it, and that gap is worth knowing about.</p>':''}<p>You chose every turn, so this route is yours.${K.lit.length?` ${K.lit.length===1?'One card':`${K.lit.length} cards`} lit up on the way, and tomorrow you'll find out what stayed.`:''}${D.set.game&&K.pts?` You carried home ${RE.fmt(K.pts,1)} stardust.`:''}</p>${w?`<div class="tip"><strong>You have left ${pl(w,'question')} in this world</strong>A chatbot can turn ${w===1?'it into a new path':'them into new paths'}.<button class="btn soft" data-act="deepen" data-id="${esc(K.deck)}" style="margin-top:12px">Grow new paths</button></div>`:!K.paths.length?`<div class="tip"><strong>This world could go much deeper</strong>A chatbot can write real paths from your cards.<button class="btn soft" data-act="deepen" data-id="${esc(K.deck)}" style="margin-top:12px">Write paths for it</button></div>`:''}<button class="btn" data-act="dleave">${new Date().getHours()>=20||new Date().getHours()<5?'Good night':'Done'}</button></div>`;e.scrollTop=0;$('#dtext').classList.add('gone');options('')}
+function leaveWalk(){const l=K?.later||[];night(false);try{awake?.release()}catch{}awake=null;K=null;go('explore');l.forEach(say)}
+let awake=null;
+const deepViews={
+walk(){const d=D.deck.get(K.deck);field(d.color);
+  return`<div class="walk"><canvas aria-hidden="true"></canvas><div class="dtop">${ic('x','dexit','Climb back up')}<button class="ic" data-act="wsound" aria-label="Night sounds" aria-pressed="${D.set.night}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/><path class="mute" d="M3 3l18 18"/></svg></button></div><div class="dtext" id="dtext" role="log" aria-live="polite"></div><div class="dways" id="dways"></div><div class="dhome" id="dhome" hidden></div></div>`}};
+const deepActs={
+  survive(){const l=morning(),g=begin();g.tr={...structuredCopy(g.tr),old:[],ids:g.tr.day<today()?[]:g.tr.ids};put('game',g);const from=V.name;start(null,true,l);if(S){S.morn=l.length;S.from=from}},
+  land(b){startWalk(b.dataset.id)},deepen(b){const id=b.dataset.id||V.id;if(V.name==='walk')leaveWalk();deepSheet(id)},
+  dstart(b){const on=b.dataset.v==='1';if(D.set.night!==on)put('set',D.set={...D.set,night:on});$('[data-act=wsound]')?.setAttribute('aria-pressed',on);night(on);navigator.wakeLock?.request('screen').then(l=>awake=l).catch(()=>{});clearText();K.turn=0;K.t0=Date.now();openWays()},
+  dway(b){const w=K.ways[+b.dataset.i];if(!w||K.mode!=='ways'||K.pick!=null)return;K.pick=+b.dataset.i;b.classList.add('on');$('#dways').classList.add('chosen');const x=wayX(K.pick,K.ways.length);K.face=x<K.cx?-1:1;K.cxTo=x;setTimeout(()=>{if(!K)return;K.pick=null;$('#dways').classList.remove('chosen');enter(w)},calm()?150:900)},
+  dturn(){K.turn++;openWays()},dlook(){const c=D.card.get(K.card);litUp(K.card);say2(`<div class="ans">${full(c)}</div>${picHtml(c.img2)}${c.note?`<p class="muted">${rich(c.note)}</p>`:''}`,'plain');options('');const r=K.room;setTimeout(()=>K?.room===r&&openWays(),calm()?200:1500)},
+  dask(){options('<div class="dgo"><label class="fld" style="margin:0"><span>What do you wonder?</span><input class="in" id="dq" maxlength="240" autocomplete="off"></label><button class="btn" data-act="dasked">Leave it here</button><button class="btn soft" data-act="dback">Never mind</button></div>');$('#dq').focus({preventScroll:true})},
+  dasked(){const q=$('#dq').value.trim(),d=D.deck.get(K.deck);if(q){put('deck',{...d,wonder:[...(d.wonder||[]),q.slice(0,240)].slice(-30)});say2('You leave it on the ground, glowing a little. It will still be here.');K.left++;ping([330,440])}openWays()},dback(){openWays()},
+  dclimb(){climb()},dexit(){if(K.mode==='home'){if(!K.saved&&K.trail.length>1)homeMap('');else leaveWalk();return}climb()},dtold(){homeMap($('#dtell').value.trim())},dskip(){homeMap('')},dleave(){leaveWalk()},
+  wsound(b){const on=!D.set.night;put('set',D.set={...D.set,night:on});b.setAttribute('aria-pressed',on);night(on);if(on)tuneNight(K.d)}
+};
+/* ----- the chatbot writes paths ----- */
+const DEEPRULES=`These are rabbit holes to wander through late at night, with no test in mind. Each one starts close to a card and ends up somewhere surprisingly deep. Write 3 to 6 of them in exactly this format:
+
+Path: a big question that a curious person could not scroll past
+a question | two to four short sentences that answer it and leave something unfinished
+a question | two to four short sentences that answer it and leave something unfinished
+Open: a question that nobody can fully answer
+
+Rules for paths:
+- Put 4 to 7 steps between Path: and Open:, one per line, each with one | between the question and the answer.
+- Each answer should make the next question hard to resist.
+- Move further from the card with every step: from the fact, to why it has to be that way, to the pattern underneath it, to other places the same pattern turns up, to what it says about people, time or the universe.
+- Use an idea from my cards by name in every step, so wandering also reinforces them.
+- Write only true things. If something is debated or uncertain, say so inside the sentence. Never invent studies, quotes or numbers.
+- Write quietly and plainly, to one person in the dark. Say "you". No lists, no exclamation marks, no "did you know".
+- Let paths share ideas with each other, so there are side doors between them.`;
+function takePaths(t){ // pulls the Abstract concepts section out of pasted text
+  const paths=[],keep=[];let inside=false,cur=null;
+  for(const raw of t.replace(/\r/g,'').split('\n')){
+    if(/^\s*```/.test(raw))continue;const l=raw.replace(/\*\*|__/g,'').replace(/^[\s>#=~•-]+/,'').replace(/^(?:\d+[.)]\s+)/,'').replace(/[\s=]+$/,'').trim();
+    if(/^abstract concepts\b[^|]{0,3}$/i.test(l)){inside=true;cur=null;continue}if(inside&&/^(?:flash ?)?cards\b[^|]{0,3}$/i.test(l)){inside=false;cur=null;continue}
+    const m=l.match(/^(?:rabbit hole|path)(?:\s*\d+)?\s*:\s*([^|]+)$/i);if(m){inside=true;cur={t:m[1].trim().slice(0,200),s:[],o:''};paths.push(cur);continue}
+    if(!inside){keep.push(raw);continue}if(!l||!cur)continue;
+    const o=l.match(/^open(?: question)?\s*:\s*(.+)$/i);if(o){cur.o=o[1].trim().slice(0,300);continue}
+    const i=l.search(/[|\t]/);if(i>0){const q=l.slice(0,i).trim(),a=l.slice(i+1).replace(/\|\s*$/,'').trim();if(q&&a&&!/^question$/i.test(q)&&!/^[-: ]+$/.test(q))cur.s.push({q:q.slice(0,240),a:a.slice(0,1500)})}
+    else if(cur.s.length&&!cur.o)cur.s.at(-1).a=(cur.s.at(-1).a+' '+l).slice(0,1500)}
+  return{rest:keep.join('\n'),paths:paths.filter(p=>p.s.length>1).slice(0,40)}}
+function addPaths(id,l){const d=D.deck.get(id),have=new Set((d.deep||[]).map(p=>p.t.toLowerCase())),n=l.filter(p=>!have.has(p.t.toLowerCase()));if(n.length)put('deck',{...d,deep:[...(d.deep||[]),...n].slice(-40),wonder:[]});return n.length}
+function deepAsk(id){
+  const d=D.deck.get(id),l=realCards(id);let room=14000;const pick=l.length>160?l.filter((_,i)=>i%Math.ceil(l.length/160)===0):l,cards=[];for(const c of pick){const x=isCloze(c)?plain(c.front):`${plain(c.front)} | ${plain(c.back)}`.replace(/\n/g,' ');if((room-=x.length)<0)break;cards.push(x)}
+  const have=pathsOf(id).map(p=>p.t);return`Write a section called Abstract concepts for my flashcards about "${d.name}". Reply with only that section.\n\nAbstract concepts\n${DEEPRULES}\n${(d.wonder||[]).length?`\nQuestions I had while exploring. Give each one its own path:\n${d.wonder.map(q=>'- '+q).join('\n')}\n`:''}${have.length?`\nI already have these, so make yours different:\n${have.slice(-20).map(q=>'- '+q).join('\n')}\n`:''}\nMy flashcards:\n${cards.join('\n')}`}
+function deepSheet(id){
+  const d=D.deck.get(id);if(!d)return;const own=(d.deep||[]).length,w=(d.wonder||[]).length;
+  const s=sheet(`<h2>Deeper paths for ${esc(d.name)}</h2><p>Paths are the rabbit holes you follow when you walk down into a world. Any chatbot can write them from your cards.${w?` It will also answer the ${pl(w,'question')} you left down there.`:''}</p><div class="ai"><strong>1. Ask a chatbot</strong><p class="muted sm">This copies the request along with your cards.</p><button class="btn soft" id="dp-copy">Copy the request</button></div><label class="fld" style="margin:0"><span>2. Paste its reply</span><textarea class="in" id="dp-text" rows="6" placeholder="Path: Why does anything stay in your head?"></textarea></label><p class="muted" id="dp-n" role="status">${own?`This deck has ${pl(own,'path')} already.`:'Nothing pasted yet'}</p><button class="btn" id="dp-ok" disabled>Add paths</button>${own?'<button class="btn soft" id="dp-del">Remove the paths it has</button>':''}<button class="btn soft" id="dp-no">Cancel</button>`);
+  let got=[];$('#dp-copy',s).onclick=()=>copyText(deepAsk(id),'Copied. Paste it into your chatbot');$('#dp-text',s).oninput=e=>{got=takePaths(e.target.value).paths;$('#dp-ok',s).disabled=!got.length;$('#dp-ok',s).textContent=got.length?`Add ${pl(got.length,'path')}`:'Add paths';$('#dp-n',s).textContent=got.length?`First one: ${got[0].t} (${pl(got[0].s.length,'step')})`:e.target.value.trim()?'No paths found yet. Each one starts with "Path:".':'Nothing pasted yet'};
+  $('#dp-ok',s).onclick=()=>{const n=addPaths(id,got);s.close();render();toast(n?`${pl(n,'path')} added. Walk down and see`:'You already had these',2800)};if(own)$('#dp-del',s).onclick=()=>{s.close();ask('Remove these paths?','Your cards stay as they are.','Remove paths',()=>{put('deck',{...D.deck.get(id),deep:[]});render();toast('Paths removed')},true)};$('#dp-no',s).onclick=s.close}
+const FOUND=['A day on Venus is longer than its year.','Olympus Mons on Mars is more than twice as tall as Everest.','Saturn is less dense than water.','Footprints on the Moon can last for millions of years. There is no wind to smooth them.','Sunlight is about eight minutes old when it reaches you.','It rains liquid methane on Titan, one of Saturn\'s moons.','Jupiter\'s Great Red Spot is wider than Earth.','The iron in your blood was made inside stars.','Uranus is tipped so far over that it rolls around the Sun on its side.','Sunsets on Mars are blue.','Enceladus sprays ice into space, and it feeds one of Saturn\'s rings.','Io is the most volcanic place in the solar system.','You can see the Andromeda galaxy with your own eyes. Its light left 2.5 million years ago.','Mercury is close to the Sun, yet it has ice in craters that never see light.','Voyager 1 is the farthest thing people have ever made.','Earth has more trees than the Milky Way has stars.','Europa likely hides an ocean under its ice.','Neptune has the fastest winds of any planet in the solar system.','A teaspoon of neutron star would weigh billions of tons.','The Moon drifts about 4 centimeters farther from Earth every year.'];
 /* A deck's planet, as a picture. City lights show the places you've lit. */
 function planetPic(d,l,q){
   const h=hash(d.id),c=hexOf(d.color),dark=mix(c,'#0d0b1c',.62),mid=mix(c,'#1a1440',.25),pale=mix(c,'#fff6dc',.35),n=k=>(hash(d.id+k)%1000)/1000,k=h%5,lit=l.filter(x=>x.lit).length,dots=Math.min(26,lit?Math.max(2,Math.round(lit/l.length*26)):0);let s='';
@@ -1366,131 +1575,122 @@ function planetPic(d,l,q){
   let li='';for(let i=0;i<dots;i++){const a=n('l'+i)*6.283,r=Math.sqrt(n('m'+i))*46;li+=`<circle cx="${60+Math.cos(a)*r}" cy="${60+Math.sin(a)*r}" r="1.900" fill="#ffe9b0"/><circle cx="${60+Math.cos(a)*r}" cy="${60+Math.sin(a)*r}" r="4.500" fill="#ffdc8a" opacity=".22"/>`}
   const id='p'+hash(d.id+q).toString(36),ring=h%3===0;
   return`<svg viewBox="-22 0 164 120" width="${q}" height="${q*120/164}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="60" cy="60" r="54"/></clipPath><radialGradient id="${id}s" cx=".33" cy=".3" r=".85"><stop offset=".2" stop-color="#0d0b1c" stop-opacity="0"/><stop offset="1" stop-color="#0d0b1c" stop-opacity=".82"/></radialGradient></defs>${ring?`<ellipse cx="60" cy="60" rx="78" ry="17" transform="rotate(-14 60 60)" fill="none" stroke="${pale}" stroke-width="5" opacity=".55"/>`:''}<circle cx="60" cy="60" r="57" fill="${c}" opacity=".16"/><g clip-path="url(#${id})"><circle cx="60" cy="60" r="54" fill="${mid}"/>${s}<circle cx="60" cy="60" r="54" fill="url(#${id}s)"/>${li}</g>${ring?`<path d="M-15.700 78.900A78 17 -14 00135.700 41.100" fill="none" stroke="${pale}" stroke-width="5" opacity=".8"/>`:''}</svg>`}
-let K=null; // the walk in progress
 const exploreViews={
 explore(){
   field(null);const t=today(),us=units(),fade=us.filter(u=>u.m.st===2&&dayNum(u.m.due)<=t).length,lit=us.filter(u=>tierOf(u.m)===3).length,tr=trek(),ds=byName().map(d=>[d,realCards(d.id),[...D.card.values()].filter(c=>c.deck===d.id).sort((a,b)=>a.at-b.at)]).filter(x=>x[1].length);SKY.clear();
-  return shell(`<div class="space"><div class="w"><div class="top"><h1>Sky</h1>${D.set.game?dustPill(G()):''}</div>${ds.length?`<p style="margin-top:8px;font-size:18px;max-width:34em">It's quiet, and nothing is due out here. Each planet is a deck you can walk at night, and the stars around it are its cards.</p><div class="skey"><span>Like it less</span><i></i><span>more</span></div><p class="muted sm" style="margin-top:6px">Bigger stars had more study time. Fading ones are ready for review.</p>${morningTip()}${fade?`<button class="btn" data-act="study" style="margin-top:16px;max-width:420px">Brighten ${pl(fade,'fading star')}</button>`:''}`:`<div class="tip" style="margin-top:22px"><strong>No worlds yet</strong>Every deck you make becomes a planet here, and every card a star around it.<button class="btn" data-act="tab" data-v="add" style="margin-top:12px">Add a card</button></div>`}</div>
-  <div class="w orbits">${ds.map(([d,l,own],i)=>{const n=l.filter(c=>c.lit).length;return`<section class="orbit ${i%2?'flip':''}"><div class="ohead"><button class="world" data-act="land" data-id="${esc(d.id)}" aria-label="Walk on ${esc(d.name)}">${planetPic(d,l,Math.round(118+Math.min(46,l.length*1.200)))}</button><div><h2>${esc(d.name)}</h2><p class="muted sm">${n===l.length?'Every place is lit':n?`${n} of ${l.length} places lit`:`${pl(l.length,'place')} to light`}</p><div class="olinks"><button class="btn soft" data-act="land" data-id="${esc(d.id)}">Walk here</button><button class="link" data-act="deck" data-id="${esc(d.id)}">Open deck</button></div></div></div>${own.length?constellation(d,own,t):`<p class="muted sm" style="padding-block:6px 10px">Its stars shine around the decks it includes.</p>`}</section>`}).join('')}</div></div>
-  <div class="w jour">${ds.length?`<p style="padding-top:18px"><strong>${lit} of ${pl(us.length,'star')}</strong> will shine for a month or more.</p>`:''}${tr.log.length?`<div class="sec"><h2>Field journal</h2>${[...tr.log].reverse().slice(0,6).map(j=>`<details class="jr"><summary><strong>${esc(D.deck.get(j.d)?.name||'A lost world')}, ${layerName(j.l)}</strong><span class="muted sm">${new Date(j.at).toLocaleDateString([],{month:'short',day:'numeric'})}</span></summary><p>${esc(j.t)}</p></details>`).join('')}</div>`:''}
-  ${tr.found.length?`<div class="sec"><h2>Things you found</h2><p class="muted sm" style="margin-bottom:4px">${tr.found.length} of ${FOUND.length}</p>${[...tr.found].reverse().map(i=>FOUND[i]?`<p class="fd">${FOUND[i]}</p>`:'').join('')}</div>`:''}</div>`,'explore')},
-walk(){
-  const d=D.deck.get(K.deck);field(d.color);
-  return`<div class="walk"><canvas></canvas><div class="wtop w">${ic('x','wleave','Head home')}<div><strong>${esc(d.name)}</strong><span>${layerName(K.layer)}</span></div><button class="ic" data-act="wsound" aria-label="Night sounds" aria-pressed="${D.set.night}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/><path class="mute" d="M3 3l18 18"/></svg></button></div><div class="wdots w" id="wdots"></div><p class="wsay" id="wsay" role="status"></p>
-  <div class="wctl w"><button class="wb" data-dir="-1" aria-label="Walk left">${svg('back')}</button><button class="btn" id="wact" data-act="wact" disabled></button><button class="wb" data-dir="1" aria-label="Walk right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="wpanel"></div></div>`}
+  return shell(`<div class="space"><div class="w"><div class="top"><h1>Sky</h1>${D.set.game?dustPill(G()):''}</div>${ds.length?`<p style="margin-top:8px;font-size:18px;max-width:34em">Each planet is one of your decks, and the stars around it are its cards. Walk down into one when it's quiet, and follow whatever pulls at you.</p><div class="skey"><span>Like it less</span><i></i><span>more</span></div><p class="muted sm" style="margin-top:6px">Bigger stars had more study time. Fading ones are ready for review.</p>${morningTip()}${fade?`<button class="btn" data-act="study" style="margin-top:16px;max-width:420px">Brighten ${pl(fade,'fading star')}</button>`:''}`:`<div class="tip" style="margin-top:22px"><strong>No worlds yet</strong>Every deck you make becomes a planet here, and every card a star around it.<button class="btn" data-act="tab" data-v="add" style="margin-top:12px">Add a card</button></div>`}</div>
+  <div class="w orbits">${ds.map(([d,l,own],i)=>{const ps=pathsOf(d.id),n=ps.filter(p=>firstNew(p)<0).length,w=(d.wonder||[]).length;return`<section class="orbit ${i%2?'flip':''}"><div class="ohead"><button class="world" data-act="land" data-id="${esc(d.id)}" aria-label="Walk on ${esc(d.name)}">${planetPic(d,l,Math.round(118+Math.min(46,l.length*1.200)))}</button><div><h2>${esc(d.name)}</h2><p class="muted sm">${ps.length?`${pl(ps.length,'path')} down${n?`, ${n===ps.length?'all':n} walked`:''}`:'No written paths yet'}${w?`. ${pl(w,'question')} left behind`:''}</p><div class="olinks"><button class="btn soft" data-act="land" data-id="${esc(d.id)}">Walk here</button><button class="link" data-act="deck" data-id="${esc(d.id)}">Open deck</button>${ps.length&&!w?'':`<button class="link" data-act="deepen" data-id="${esc(d.id)}">${w?'Turn them into paths':'Add paths'}</button>`}</div></div></div>${own.length?constellation(d,own,t):`<p class="muted sm" style="padding-block:6px 10px">Its stars shine around the decks it includes.</p>`}</section>`}).join('')}</div></div>
+  <div class="w jour">${ds.length?`<p style="padding-top:18px"><strong>${lit} of ${pl(us.length,'star')}</strong> will shine for a month or more.</p>`:''}${tr.log.length?`<div class="sec"><h2>Field journal</h2>${[...tr.log].reverse().slice(0,6).map(j=>`<details class="jr"><summary><strong>${esc(D.deck.get(j.d)?.name||'A lost world')}${j.r.length?`<small>${pl(j.r.length,'step')} down${j.m?`, ${pl(j.m,'minute')}`:''}</small>`:''}</strong><span class="muted sm">${new Date(j.at).toLocaleDateString([],{month:'short',day:'numeric'})}</span></summary>${j.r.length?`<ol class="trail">${j.r.map(x=>`<li><span>${rich(x)}</span></li>`).join('')}</ol>`:''}${j.t?`<p>${esc(j.t)}</p>`:''}</details>`).join('')}</div>`:''}
+  ${tr.found.length?`<div class="sec"><h2>Things you found</h2><p class="muted sm" style="margin-bottom:4px">${tr.found.length} of ${FOUND.length}</p>${[...tr.found].reverse().map(i=>FOUND[i]?`<p class="fd">${FOUND[i]}</p>`:'').join('')}</div>`:''}</div>`,'explore')}
 };
-/* ----- walking ----- */
-const wrap=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
-function landOn(deck,layer){
-  const l=layersOf(realCards(deck))[layer];if(!l)return;const n=l.length,step=2*Math.PI/(n+1),left=FOUND.map((_,i)=>i).filter(i=>!trek().found.includes(i)).sort((a,b)=>hash(deck+layer+a)-hash(deck+layer+b));
-  K={deck,layer,ids:l.map(c=>c.id),R:Math.max(240,(n+1)*232/(2*Math.PI))*(WIDE.matches?1.550:1),a:.2,v:0,dir:0,face:1,to:null,step:0,
-    stops:[{k:'fire',a:0},...l.map((c,i)=>({k:'card',id:c.id,a:step*(i+1)+((hash(c.id)%100)/100-.5)*step*.24})),...[3,6].filter(x=>n>=x).map((x,j)=>({k:'found',need:x,f:left[j],a:step*(x+.5)})).filter(x=>x.f!=null)],
-    near:null,lit:K?.deck===deck?K.lit:0,pts:K?.deck===deck?K.pts:0,got:K?.deck===deck?K.got:0};
-  V={name:'walk'};render()}
-const shown=s=>s.k!=='found'||(s.f!=null&&litHere()>=s.need),litHere=()=>K.ids.filter(i=>D.card.get(i)?.lit).length;
-const say2=t=>{const e=$('#wsay');if(e)e.textContent=t};
-function wHud(){
-  const e=$('#wdots');if(!e)return;const n=litHere(),all=n===K.ids.length;e.innerHTML=K.ids.map(i=>`<i class="${D.card.get(i)?.lit?'on':''}"></i>`).join('');e.setAttribute('role','img');e.setAttribute('aria-label',`${n} of ${K.ids.length} places lit`);
-  const b=$('#wact'),s=K.near;b.disabled=!s;b.textContent=!s?'Keep walking':s.k==='fire'?'Sit by the fire':s.k==='found'?'Pick it up':D.card.get(s.id)?.lit?'Look again':'Look closer';
-  if(all&&!K.told){K.told=true;say2('Every place here is lit. The fire is waiting.')}
-}
-const panel=html=>{const p=$('#wpanel');p.innerHTML=html?`<div class="wp"><div class="w">${html}</div></div>`:'';K.open=!!html;K.dir=0;K.to=null;p.querySelector('.btn')?.focus({preventScroll:true})};
-function goNext(dir){const by=BESIDE/K.R,l=K.stops.filter(shown).map(s=>[s,wrap(s.a-K.a)*dir]).map(([s,x])=>[s,x<by*1.600?x+2*Math.PI:x]).sort((a,b)=>a[1]-b[1])[0];if(l){K.to=K.a+(l[1]-by)*dir;K.face=dir;say2('')}}
-const BESIDE=WIDE.matches?74:50; // the cat stops this far short of a place, so it never hides it
-function wake(){
-  const cv=$('.walk canvas'),x=cv.getContext('2d'),d=D.deck.get(K.deck),base=hexOf(d.color),bio=hash(d.id)%6,L=K.layer,still=calm(),me=K;let W=0,H=0,last=0,phase=0;
-  const HUE=['#2a2a74','#1f4a5c','#3a2468','#175a63','#54315c','#1a1f4e'],sky=mix(HUE[L%6],base,.14),deep=Math.min(.55,L*.09),ground=mix(mix(base,'#1a1440',.6),'#0b0918',deep),rim=mix(base,'#e8e3ff',.35),low=mix(ground,'#08060f',.6),rnd=k=>{const v=Math.sin(k*91.7+hash(d.id)%977+L*13.1)*43758.5453;return v-Math.floor(v)};
-  const line=(p,c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke()},poly=(p,c)=>{x.fillStyle=c;x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()},disc=(a,b,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
-  const glow=(a,b,r,c,o)=>{const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=o;x.fillStyle=g;x.beginPath();x.arc(a,b,r,0,7);x.fill();x.globalAlpha=1};
-  const plant=(i,t)=>{const h=16+rnd(i)*34,c=mix(ground,rim,.2+rnd(i+50)*.35),sw=still?0:Math.sin(t*.8+i)*2;x.lineCap='round';
-    if(bio===0){line([[0,0],[sw,-h*.6]],c,4);x.fillStyle=mix(base,'#e8a0c0',.3);x.beginPath();x.ellipse(sw,-h*.6,h*.34,h*.26,0,Math.PI,0);x.fill();if(i%3===0)glow(sw,-h*.6,h*.8,rim,.2)}
-    else if(bio===1){poly([[-h*.16,0],[-h*.22,-h*.6],[0,-h],[h*.18,-h*.55],[h*.14,0]],c);poly([[0,-h],[h*.18,-h*.55],[h*.14,0],[0,0]],mix(c,'#fff',.14))}
-    else if(bio===2){for(let k=0;k<3;k++)poly([[-h*.3+k*3,-h*.25*k-3],[0,-h*.5-h*.25*k],[h*.3-k*3,-h*.25*k-3]],mix(c,'#0d0b1c',.12*k))}
-    else if(bio===3){line([[0,0],[sw,-h]],c,2.500);line([[2,0],[8+sw,-h*.7]],c,2);disc(sw,-h,3.400,i%2?rim:'#f0cb72')}
-    else if(bio===4){x.fillStyle=c;x.fillRect(-4,-h*(.4+rnd(i+9)*.6),9,h);if(i%2)x.fillRect(-7,-h*.4,15,4)}
-    else{for(let k=-1;k<2;k++)line([[0,0],[k*h*.3+sw,-h*.5],[k*h*.42+sw,-h*.86]],c,3);disc(sw,-h*.6,2.500,rim)}};
-  const place=(s,t)=>{const c=D.card.get(s.id);if(!c)return;const on=!!c.lit,k=hash(c.id)%6,g=on?likeCol(c.like):'#5a5392',w=on?mix(ground,'#cbbcff',.42):mix(ground,'#8f86c4',.3),w2=mix(w,'#0d0b1c',.3),up=on?1:.72;x.lineCap='round';
-    if(on)glow(0,-46,92,g,.42);
-    if(k===0){poly([[-17,0],[-20,-62],[-6,-78],[14,-70],[18,0]],w);poly([[14,-70],[18,0],[6,0],[4,-74]],w2);for(let i=0;i<3;i++)line([[-10,-54+i*14],[3-i*3,-52+i*14]],g,3)}
-    else if(k===1){line([[0,0],[0,-82]],w,6);line([[0,-82],[20,-82],[20,-74]],w,4);poly([[12,-74],[28,-74],[25,-54],[15,-54]],on?g:w2)}
-    else if(k===2){x.fillStyle=w;x.fillRect(-25,-40,50,40);poly([[-32,-38],[0,-68],[32,-38]],w2);x.fillStyle=g;x.fillRect(-15,-29,11,13);x.fillRect(5,-29,11,13);x.fillStyle=w2;x.fillRect(13,-66,7,18)}
-    else if(k===3){x.lineWidth=10;x.strokeStyle=w;x.beginPath();x.moveTo(-25,0);x.lineTo(-25,-44);x.arc(0,-44,25,Math.PI,0);x.lineTo(25,0);x.stroke();if(on){x.globalAlpha=.4;x.fillStyle=g;x.beginPath();x.moveTo(-20,0);x.lineTo(-20,-44);x.arc(0,-44,20,Math.PI,0);x.lineTo(20,0);x.fill();x.globalAlpha=1}}
-    else if(k===4){poly([[-10,0],[-22,-34],[-12,-50],[0,0]],w2);poly([[-6,0],[-10,-62],[4,-86],[14,-58],[10,0]],w);poly([[8,0],[20,-42],[28,-28],[18,0]],w2);line([[2,-76],[3,-14]],g,3)}
-    else{x.fillStyle=w;x.beginPath();x.arc(0,-24,26,Math.PI,0);x.fill();x.fillRect(-26,-24,52,24);x.save();x.translate(2,-44);x.rotate(-.7);x.fillStyle=w2;x.fillRect(0,-7,38,14);x.fillStyle=g;x.fillRect(38,-7,5,14);x.restore();x.fillStyle=g;x.fillRect(-7,-16,13,16)}
-    if(!on){const y=-104+(still?0:Math.sin(t*1.500+s.a*9)*4);glow(0,y,20,'#cfc6ff',.4*up);disc(0,y,3.500,'#e8e3ff')}};
-  const fire=t=>{glow(0,-18,110,'#f0a65c',.42);line([[-20,-3],[18,-9]],'#5b3a3a',7);line([[-18,-9],[20,-3]],'#7a4a3c',7);const f=still?0:Math.sin(t*7)*3;poly([[-13,-8],[-9,-26],[-3+f*.4,-44+f],[7,-24],[13,-8]],'#ef8f4c');poly([[-6,-8],[-3,-21],[1-f*.3,-31-f],[6,-8]],'#f8dc93');if(!still)for(let i=0;i<4;i++){const u=(t*.4+i*.25)%1;x.globalAlpha=1-u;disc(Math.sin(i*5+t)*9,-40-u*56,1.600,'#f8c878')}x.globalAlpha=1};
-  const cat=t=>{const f=me.face,run=Math.abs(me.v)>.02,b=run&&!still?Math.abs(Math.sin(phase))*2.500:0,B='#17112e',RIM='#9c8df0';x.save();x.scale(f,1);x.translate(0,-b);
-    const tx=-31,ty=-46+(still?0:Math.sin(t*1.600)*2);glow(tx-3,ty+13,run?74:66,'#f6d27a',.5);
-    x.strokeStyle=RIM;x.lineWidth=8.500;x.lineCap='round';x.beginPath();x.moveTo(-17,-21);x.quadraticCurveTo(-37,-20,tx,ty);x.stroke();x.strokeStyle=B;x.lineWidth=6;x.stroke();
+/* ----- what it looks like down there ----- */
+const GLOWS=new Map,glowOf=c=>{let g=GLOWS.get(c);if(!g){g=document.createElement('canvas');g.width=g.height=128;const x=g.getContext('2d'),r=x.createRadialGradient(64,64,0,64,64,64),[a,b,d]=rgb(c);for(const[p,o]of[[0,1],[.18,.62],[.45,.2],[1,0]])r.addColorStop(p,`rgba(${a},${b},${d},${o})`);x.fillStyle=r;x.fillRect(0,0,128,128);if(GLOWS.size>80)GLOWS.clear();GLOWS.set(c,g)}return g};
+const LOOK_={surface:['#070512','#2a2568','#fff0c0'],roots:['#08040f','#3a1c48','#f0a8c8'],cave:['#030a12','#0f3a52','#86e0ee'],sea:['#02060f','#0e3f58','#9df5de'],library:['#0a0509','#45281a','#f6c070'],arches:['#06040f','#2f2480','#c4b2ff'],sky:['#02020a','#171252','#fff2c8'],mist:['#07080f','#2f3c52','#bfe6e0'],edge:['#030208','#40306e','#ffe2a8']};
+const wayX=(i,n)=>innerWidth>=700?(i+.5)/n:n===1?.5:n===2?[.28,.72][i]:[.18,.5,.82][i]??.5;
+function descend(){
+  const cv=$('.walk canvas'),x=cv.getContext('2d'),me=K,d=D.deck.get(me.deck),base=hexOf(d.color),still=calm();let W=0,H=0,sharp=2,slow=0,last=0,phase=0,t=0;
+  const R=(i,k,s=me.seed)=>{const v=Math.sin(i*127.1+k*311.7+(s%997))*43758.5453;return v-Math.floor(v)};
+  const disc=(a,b,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()},glow=(a,b,r,c,o)=>{if(o<=0||r<=0)return;const q=x.globalAlpha;x.globalAlpha=q*Math.min(1,o);x.drawImage(glowOf(c),a-r,b-r,r*2,r*2);x.globalAlpha=q},poly=(p,c)=>{x.fillStyle=c;x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()},line=(p,c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke()};
+  // repeats something along the world forever, at its own depth
+  const each=(f,step,pad,fn)=>{const o=me.cam*f;for(let i=Math.floor((o-W/2-pad)/step);i<=Math.ceil((o+W/2+pad)/step);i++)fn(i*step-o+W/2,i)};
+  const ground=(gy,c,c2)=>{const g=x.createLinearGradient(0,gy,0,H);g.addColorStop(0,c);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(-W*.2,gy,W*1.400,H-gy+W*.6)};
+  const stars=(n,h,o=1)=>{for(let i=0;i<n;i++){const px=((R(i,1)*(W+60)-me.cam*.03*(1+R(i,2)))%(W+60)+W+60)%(W+60)-30,py=R(i,3)*h;x.globalAlpha=o*(.25+.65*R(i,4))*(still?1:.72+.28*Math.sin(t*(.3+R(i,5))+i));disc(px,py,.5+R(i,6)*1.300,['#fff6dc','#cfc6ff','#a9c4f7'][i%3])}x.globalAlpha=1};
+  const P=kind=>{const[a,b,c]=LOOK_[kind];return{top:a,low:mix(b,base,.16),ac:mix(c,base,.14),far:mix(a,b,.55),mid:mix(a,b,.3),near:mix(a,'#000000',.25)}};
+  const backdrop=(p,gy)=>{const g=x.createLinearGradient(0,0,0,gy*1.050);g.addColorStop(0,p.top);g.addColorStop(.55,mix(p.top,p.low,.38));g.addColorStop(1,p.low);x.fillStyle=g;x.fillRect(-W*.2,-H*.3,W*1.400,H*1.800)};
+  const SC={
+  surface(gy,p){
+    backdrop(p,gy);stars(110,gy);
+    byName().filter(o=>o.id!==me.deck).slice(0,3).forEach((o,i)=>{const c=hexOf(o.color),px=W*(.18+i*.33)-me.cam*.05,py=gy*(.2+.15*((i*2)%3)),r=(30-i*6)*Math.min(1.300,H/760);glow(px,py,r*3,c,.28);disc(px,py,r,mix(c,'#1a1440',.35));x.save();x.beginPath();x.arc(px,py,r,0,7);x.clip();disc(px+r*.5,py+r*.42,r,mix(c,'#0d0b1c',.74));x.restore()});
+    const Rr=Math.max(900,W*1.700),g=mix(mix(base,'#1a1440',.62),'#07060f',.2);
+    each(.35,120,160,(a,i)=>{x.fillStyle=mix(p.low,g,.35);x.beginPath();x.ellipse(a,gy+30+((a-W/2)**2)/(2*Rr),90+R(i,11)*60,50+R(i,12)*90,0,Math.PI,0);x.fill()});
+    const yy=a=>gy+((a-W/2)**2)/(2*Rr),gg=x.createLinearGradient(0,gy,0,H);gg.addColorStop(0,g);gg.addColorStop(1,'#07060f');x.fillStyle=gg;x.beginPath();x.moveTo(-60,yy(-60));for(let a=-60;a<=W+60;a+=30)x.lineTo(a,yy(a));x.lineTo(W+60,H+W);x.lineTo(-60,H+W);x.fill();x.globalAlpha=.5;x.strokeStyle=mix(base,'#ffffff',.3);x.lineWidth=1.500;x.beginPath();for(let a=-60;a<=W+60;a+=30)x.lineTo(a,yy(a));x.stroke();x.globalAlpha=1;
+    each(1,17,20,(a,i)=>{const h=5+R(i,21)*15,sw=still?0:Math.sin(t*.9+i)*1.500;line([[a,yy(a)+2],[a+sw,yy(a)-h]],mix(g,base,.35+R(i,22)*.25),1.600);if(R(i,23)>.9)glow(a+sw,yy(a)-h,11,p.ac,.7)})},
+  roots(gy,p){
+    backdrop(p,gy);glow(W/2,gy,W*.7,p.ac,.16);
+    const root=(a,i,f,col,w,len,tip)=>{const sw=still?0:Math.sin(t*.35+i*1.700)*6*f,h=gy*len,b=a+(R(i,31)-.5)*120;x.strokeStyle=col;x.lineCap='round';for(let k=0;k<3;k++){x.lineWidth=w*(1-k*.3);x.beginPath();x.moveTo(a,-20);x.bezierCurveTo(a+(R(i,32)-.5)*110,h*.35,b+(R(i,33)-.5)*90,h*.6,b+sw,h*(1-k*.16));x.stroke()}
+      x.lineWidth=w*.35;const m=.45+R(i,34)*.3;x.beginPath();x.moveTo((a+b)/2,h*m);x.quadraticCurveTo(b+60*(R(i,35)>.5?1:-1),h*(m+.1),b+80*(R(i,35)>.5?1:-1)+sw,h*(m+.26));x.stroke();if(tip){glow(b+sw,h,26*tip,p.ac,.75);disc(b+sw,h,2.600,'#fff3ea')}};
+    each(.18,62,140,(a,i)=>root(a,i+500,.3,mix(p.top,p.low,.72),9+R(i,36)*9,.35+R(i,37)*.5,0));each(.42,120,160,(a,i)=>root(a,i,.8,mix(p.top,p.low,.34),14+R(i,38)*20,.3+R(i,39)*.5,1));
+    ground(gy,mix(p.low,'#08040f',.55),'#050309');each(1,64,90,(a,i)=>{x.fillStyle=mix(p.low,'#08040f',.62);x.beginPath();x.ellipse(a,gy+5,44+R(i,41)*30,8+R(i,42)*15,0,Math.PI,0);x.fill();if(R(i,43)>.52){const h=10+R(i,44)*24;line([[a,gy],[a,gy-h]],mix(p.low,p.ac,.3),3);x.fillStyle=mix(p.ac,p.low,.35);x.beginPath();x.ellipse(a,gy-h,h*.45+4,h*.32+3,0,Math.PI,0);x.fill();glow(a,gy-h,h*1.700,p.ac,.5)}})},
+  cave(gy,p){
+    backdrop(p,gy);glow(W*.5,gy*.95,W*.8,p.ac,.2);
+    each(.14,150,220,(a,i)=>{const w=40+R(i,51)*50,c=mix(p.top,p.low,.66),q=gy*(.42+R(i,52)*.2);x.fillStyle=c;x.beginPath();x.moveTo(a-w*1.500,-20);x.quadraticCurveTo(a-w*.16,q,a-w*.9,gy+10);x.lineTo(a+w*.9,gy+10);x.quadraticCurveTo(a+w*.16,q,a+w*1.500,-20);x.fill()});
+    each(.4,54,80,(a,i)=>poly([[a-24-R(i,53)*18,-20],[a+24+R(i,54)*18,-20],[a+(R(i,55)-.5)*16,gy*(.1+R(i,56)**2*.46)]],mix(p.top,p.low,.3)));
+    each(.55,230,80,(a,i)=>{const y=gy*(.14+R(i,57)*.3),u=still?.5:(t*.35+R(i,58))%1;glow(a,y+u*u*(gy-y),9,p.ac,.9*(1-u))});
+    ground(gy,mix(p.low,'#02060c',.5),'#02050a');
+    each(1,92,90,(a,i)=>{const n=2+(R(i,61)*3|0);glow(a,gy-10,70+R(i,62)*50,p.ac,.34+(still?0:.08*Math.sin(t*.8+i)));for(let k=0;k<n;k++){const b=a+(k-(n-1)/2)*15,h=18+R(i*7+k,63)*50,l=(R(i*7+k,64)-.5)*24;poly([[b-7,gy+3],[b-5+l*.7,gy-h*.72],[b+l,gy-h],[b+6+l*.7,gy-h*.68],[b+8,gy+3]],mix(p.low,p.ac,.42));poly([[b+l,gy-h],[b+6+l*.7,gy-h*.68],[b+8,gy+3],[b+1,gy+3]],mix(p.low,p.ac,.78))}})},
+  sea(gy,p){
+    const hz=gy*.8;backdrop(p,hz);stars(60,hz*.9,.8);glow(W*.5-me.cam*.02,hz,W*.75,p.ac,.3);
+    each(.06,210,160,(a,i)=>{const w=50+R(i,71)*80,h=10+R(i,72)*34;x.fillStyle=mix(p.top,p.low,.5);x.beginPath();x.moveTo(a-w,hz);x.quadraticCurveTo(a-w*.2,hz-h*1.700,a+w*.1,hz-h);x.quadraticCurveTo(a+w*.5,hz-h*.7,a+w,hz);x.fill();if(R(i,73)>.35){glow(a,hz-h*.5,14,'#ffdf9a',.9);disc(a,hz-h*.5,1.500,'#fff3cf');for(let k=0;k<6;k++){x.globalAlpha=.4*(1-k/6);x.fillStyle='#ffdf9a';x.fillRect(a-5-k+(still?0:Math.sin(t*1.300+k+i)*2.500),hz+5+k*7,10+k*2,1.500)}x.globalAlpha=1}});
+    const g=x.createLinearGradient(0,hz,0,H);g.addColorStop(0,mix(p.low,p.ac,.22));g.addColorStop(.35,mix(p.low,p.top,.35));g.addColorStop(1,p.top);x.fillStyle=g;x.fillRect(-W*.2,hz,W*1.400,H-hz+W*.6);
+    for(let i=0;i<46;i++){const y=hz+4+(i/46)**1.700*(H-hz),w=12+i*2.600,px=((R(i,74)*(W+200)-me.cam*(.06+i*.012)+(still?0:Math.sin(t*.5+i)*9))%(W+200)+W+200)%(W+200)-100;x.globalAlpha=.1+.16*R(i,75);x.fillStyle=p.ac;x.fillRect(px,y,w,1.400)}x.globalAlpha=1;
+    each(.3,270,150,(a,i)=>{const y=gy+46+R(i,76)*(H-gy)*.34+(still?0:Math.sin(t*.4+i*2)*9),r=17+R(i,77)*22;glow(a,y,r*3.200,p.ac,.5);x.fillStyle=mix(p.ac,p.low,.25);x.globalAlpha=.6;x.beginPath();x.ellipse(a,y,r,r*.62,0,Math.PI,0);x.fill();for(let k=-2;k<3;k++)line([[a+k*r*.34,y],[a+k*r*.3+(still?0:Math.sin(t+k+i)*4),y+r*1.300]],p.ac,1);x.globalAlpha=1});
+    const wood=mix(p.top,'#1b1020',.5);x.fillStyle=wood;x.fillRect(-W*.2,gy,W*1.400,7);each(1,74,60,(a,i)=>{x.fillStyle=wood;x.fillRect(a-3,gy-(R(i,78)>.8?30:0),6,46+R(i,79)*26);if(R(i,78)>.8){glow(a,gy-34,26,'#ffdf9a',.85);disc(a,gy-34,2.500,'#fff3cf')}})},
+  library(gy,p){
+    backdrop(p,gy);glow(W/2,gy*.75,W*.75,p.ac,.2);
+    const shelf=(a,i,w,f,lit)=>{const c=mix(p.top,p.low,f),c2=mix(p.top,p.low,f*.55),rows=Math.ceil(gy/22);x.fillStyle=c;x.fillRect(a-w/2,-30,w,gy+32);x.fillStyle=c2;for(let r=0;r<rows;r++){const y=gy-20-r*22;x.fillRect(a-w/2+4,y,w-8,16);for(let b=0,bx=a-w/2+6;bx<a+w/2-8;b++){const bw=2.500+R(i*31+r*7+b,81)*4,bh=8+R(i*31+r*7+b,82)*7;if(R(i*31+r*7+b,83)>.25){const on=R(i*31+r*7+b,84)>1-lit;x.fillStyle=on?p.ac:mix(c,p.low,.5+R(i+b,85)*.5);x.globalAlpha=on?(still?.8:.55+.35*Math.sin(t*.6+b+i+r)):.75;x.fillRect(bx,y+16-bh,bw,bh);x.globalAlpha=1}bx+=bw+1.200}x.fillStyle=c2}};
+    each(.16,74,80,(a,i)=>shelf(a,i,54,.9,.035));each(.4,250,120,(a,i)=>{shelf(a,i+900,96,.42,.05);line([[a+60,gy+2],[a+38,-30]],mix(p.top,p.low,.6),3)});
+    each(.62,190,60,(a,i)=>{const y=gy*(.18+R(i,86)*.42);line([[a,-20],[a,y]],mix(p.top,p.low,.5),1);glow(a,y+5,54,p.ac,.62+(still?0:.08*Math.sin(t*1.100+i)));disc(a,y+5,3.200,'#fff1d2')});
+    ground(gy,mix(p.low,'#0a0509',.55),'#060305');x.globalAlpha=.3;each(1,58,40,(a)=>line([[a,gy+2],[W/2+(a-W/2)*2.600,H]],mix(p.low,p.ac,.3),1));x.globalAlpha=1;each(1,170,60,(a,i)=>{let y=gy;for(let k=0;k<2+(R(i,87)*5|0);k++){const w=26+R(i*5+k,88)*16;x.fillStyle=mix(p.low,[p.ac,base,'#6a7ad0'][k%3],.3);x.fillRect(a-w/2+R(i+k,89)*8,y-=6,w,5.200)}})},
+  arches(gy,p){
+    backdrop(p,gy);const vx=W/2-Math.sin(me.cam*.004)*W*.05,vy=gy*.86,N=15,o=still?.4:(t*.055+me.cam*.0012)%1;glow(vx,vy-10,W*.55,p.ac,.75);
+    for(let i=N;i>=0;i--){const s=.05*1.420**(N-i+o-1)*Math.min(W,520)/390*2.100,c=Math.min(1,(N-i+o)/N),w=150*s,h=250*s,th=26*s;if(w>W*3)continue;const col=mix(mix(p.ac,p.low,.35),p.near,Math.min(1,c*1.250)),by=vy+70*s;x.fillStyle=col;x.beginPath();x.rect(vx-W*2.500,by-H*3,W*5,H*3);x.moveTo(vx-w,by);x.lineTo(vx-w,by-h);x.arc(vx,by-h,w,Math.PI,0);x.lineTo(vx+w,by);x.closePath();x.globalAlpha=i===N?o:1;if(s>.07)x.fill('evenodd');x.globalAlpha=.55*(1-c*.7)*(i===N?o:1);x.strokeStyle=mix(p.ac,'#ffffff',.2);x.lineWidth=Math.max(.6,th*.14);x.beginPath();x.moveTo(vx-w,by);x.lineTo(vx-w,by-h);x.arc(vx,by-h,w,Math.PI,0);x.lineTo(vx+w,by);x.stroke();x.globalAlpha=1}
+    const g=x.createLinearGradient(0,vy,0,H);g.addColorStop(0,mix(p.ac,p.low,.45));g.addColorStop(.25,mix(p.low,p.top,.35));g.addColorStop(1,p.top);poly([[vx-5,vy+3],[vx+5,vy+3],[W*1.900,H+W*.4],[-W*.9,H+W*.4]],g);x.globalAlpha=.28;for(let i=0;i<9;i++){const u=((i+(still?.3:o))/9)**2.600;line([[vx-u*W*1.400,vy+4+u*(H-vy)],[vx+u*W*1.400,vy+4+u*(H-vy)]],p.ac,.6+u*2)}x.globalAlpha=1},
+  sky(gy,p){
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,p.top);g.addColorStop(.6,p.low);g.addColorStop(1,p.top);x.fillStyle=g;x.fillRect(-W*.2,-H*.3,W*1.400,H*1.800);stars(190,H);
+    const gx=W*.6-me.cam*.03,gyy=gy*.42,a0=still?0:t*.02;glow(gx,gyy,W*.42,p.ac,.42);for(let i=0;i<230;i++){const q=i/230,a=q*9.400+(i%2)*Math.PI+a0,r=(8+q*W*.4)*(1+R(i,91)*.16),px=gx+Math.cos(a)*r,py=gyy+Math.sin(a)*r*.42;x.globalAlpha=(1-q*.75)*(.5+.5*R(i,92));disc(px,py,.6+R(i,93)*1.500,i%5?'#dcd3ff':p.ac)}x.globalAlpha=1;
+    const rock=(a,y,w,i,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(a-w,y);x.quadraticCurveTo(a,y-7,a+w,y);for(let k=1;k<12;k++){const u=k/12,dp=Math.sin(u*Math.PI)**.8*w*(.3+.16*R(i,94));x.lineTo(a+w-u*2*w,y+dp*(k%2?1:.66)+R(i*13+k,96)*w*.07)}x.closePath();x.fill();x.globalAlpha=.35;for(let k=0;k<3;k++){const q=a+(R(i*3+k,97)-.5)*w*1.100;line([[q,y+4],[q+4,y+w*(.12+R(i+k,98)*.14)]],mix(c,p.ac,.3),1)}x.globalAlpha=1;line([[a-w,y],[a-w*.4,y-4],[a+w*.4,y-4],[a+w,y]],mix(c,p.ac,.45),1.500)};
+    each(.22,190,120,(a,i)=>rock(a,gy*(.75+R(i,95)*.5)+(still?0:Math.sin(t*.4+i)*6),16+R(i,96)*26,i,mix(p.top,p.low,.8)));
+    each(1,W*.5+110,W*.4,(a,i)=>rock(a,gy+2,W*.25+70,i,mix(p.low,'#05040f',.45)))},
+  mist(gy,p){
+    backdrop(p,gy);ground(gy,mix(p.low,'#05060b',.45),'#05060b');const A=[W*.2,gy*.64],B=[W*.8,gy*.5],s=still?0:Math.sin(t*.5)*8;glow(...A,90,'#f0cb72',.85);disc(...A,5,'#fff3cf');glow(...B,90,p.ac,.85);disc(...B,5,'#eafff9');
+    x.setLineDash([3,9]);x.lineDashOffset=still?0:-t*9;x.globalAlpha=.5;x.strokeStyle='#e6e3ff';x.lineWidth=1.500;x.beginPath();x.moveTo(...A);x.quadraticCurveTo(W/2,gy*.86+s,...B);x.stroke();x.setLineDash([]);x.globalAlpha=1;for(let i=0;i<9;i++){const px=((R(i,97)*(W+400)-me.cam*.2+(still?0:t*(5+i)))%(W+400)+W+400)%(W+400)-200;glow(px,gy*(.72+R(i,98)*.34),150+R(i,99)*120,'#8fa3bd',.16)}},
+  edge(gy,p){
+    backdrop(p,gy);stars(90,gy*.8);const u=Math.min(1,(t-(me.edge0??=t))/9),e=still?1:1-(1-u)**3,r=Math.min(W*.5,H*(H<700?.2:.3)),cy=gy+r*.9-r*.72*e;glow(W/2,cy,r*2.700,p.ac,.75*(.35+.65*e));const g=x.createRadialGradient(W/2,cy,r*.1,W/2,cy,r);g.addColorStop(0,'#fff6e2');g.addColorStop(1,mix(p.ac,'#ffffff',.25));x.globalAlpha=.94;disc(W/2,cy,r,g);x.globalAlpha=.16;for(let i=0;i<7;i++)disc(W/2+(R(i,101)-.5)*r*1.200,cy+(R(i,102)-.5)*r*1.200,r*(.06+R(i,103)*.14),'#b98a5c');x.globalAlpha=1;
+    const q=x.createLinearGradient(0,gy,0,H);q.addColorStop(0,mix(p.low,'#05040c',.62));q.addColorStop(1,'#040309');x.fillStyle=q;x.fillRect(-W*.2,gy,W*1.400,H-gy+W*.6);for(let i=0;i<22;i++){const y=gy+5+(i/22)**1.500*(H-gy)*.8,w=(r*.7+i*3)*(.4+.6*R(i,104));x.globalAlpha=.34*e*(1-i/24);x.fillStyle=p.ac;x.fillRect(W/2-w/2+(still?0:Math.sin(t*.8+i)*7),y,w,1.600)}x.globalAlpha=1}};
+  const cat=(px,py,k)=>{const f=me.face,run=Math.abs(me.v)>6,b=run&&!still?Math.abs(Math.sin(phase))*2.500:0,B='#120d26',E='#a99bf5';x.save();x.translate(px,py);x.scale(k*f,k);x.translate(0,-b);x.lineCap='round';
+    const tx=-31,ty=-46+(still?0:Math.sin(t*1.600)*2);glow(tx-3,ty+13,74+me.flare*120,'#f6d27a',.72);
+    x.strokeStyle=E;x.lineWidth=8.500;x.beginPath();x.moveTo(-17,-21);x.quadraticCurveTo(-37,-20,tx,ty);x.stroke();x.strokeStyle=B;x.lineWidth=6;x.stroke();
     line([[tx,ty],[tx-3,ty+6]],'#b98f45',1.500);x.fillStyle='#f8dc93';x.fillRect(tx-8,ty+7,10,12);x.fillStyle='#b98f45';x.fillRect(tx-9,ty+5,12,2.500);x.fillRect(tx-9,ty+18,12,2.500);
     [[-13,0],[-7,2.200],[9,3.600],[15,1.200]].forEach(([lx,o])=>{const z=run?Math.sin(phase+o)*7:0;line([[lx,-14],[lx+z,b]],B,5.500)});
-    x.fillStyle=B;x.strokeStyle=RIM;x.lineWidth=1.500;x.beginPath();x.ellipse(0,-20,21,11.500,-.05,0,7);x.fill();x.beginPath();x.ellipse(0,-20,21,11.500,-.05,3.300,5.900);x.stroke();
+    x.fillStyle=B;x.strokeStyle=E;x.lineWidth=1.500;x.beginPath();x.ellipse(0,-20,21,11.500,-.05,0,7);x.fill();x.beginPath();x.ellipse(0,-20,21,11.500,-.05,3.300,5.900);x.stroke();
     x.beginPath();x.moveTo(12,-40);x.lineTo(13,-53);x.lineTo(21,-46);x.lineTo(28,-46);x.lineTo(35,-53);x.lineTo(35,-39);x.arc(24,-33,13,-.3,Math.PI+.4);x.closePath();x.fillStyle=B;x.fill();x.stroke();
     const bl=Math.sin(t*.9)>.985&&!still;[[21,-35],[30,-35]].forEach(([a,c])=>{if(bl)line([[a-2,c],[a+2,c]],'#f6d27a',1.500);else{disc(a,c,2.600,'#f6d27a');disc(a+.6,c,1.100,'#17112e')}});poly([[25,-30],[29,-30],[27,-28]],'#e88fae');x.restore()};
+  // the ways on, as openings in the dark
+  const ways=(gy,k)=>{const n=me.ways.length;me.ways.forEach((w,i)=>{const a=me.wa*(me.pick!=null&&me.pick!==i?.25:1),px=wayX(i,n)*W,z=Math.max(.5,k)*(me.pick===i?1.120:1),h=84*z,q=30*z;if(a<=.01)return;x.globalAlpha=a;if(w.edge){const s=still?1:.6+.4*Math.sin(t*2.300);glow(px,gy-50*z,60*z,w.col,.8*s);x.save();x.translate(px,gy-50*z);x.rotate(.785);x.fillStyle='#e2fff8';const e=7*z*s;x.fillRect(-e/2,-e/2,e,e);x.restore();x.globalAlpha=1;return}
+    glow(px,gy-h*.5,h*1.500,w.col,.55);const g=x.createLinearGradient(0,gy-h,0,gy);g.addColorStop(0,mix(w.col,'#050310',.72));g.addColorStop(.7,mix(w.col,'#050310',.25));g.addColorStop(1,mix(w.col,'#ffffff',.35));x.fillStyle=g;x.beginPath();x.moveTo(px-q,gy+1);x.lineTo(px-q,gy-h+q);x.arc(px,gy-h+q,q,Math.PI,0);x.lineTo(px+q,gy+1);x.fill();x.strokeStyle=mix(w.col,'#ffffff',.3);x.lineWidth=2*z;x.stroke();x.globalAlpha=a*.5;x.fillStyle=w.col;x.beginPath();x.ellipse(px,gy+5,q*1.700,5*z,0,0,7);x.fill();x.globalAlpha=1})};
+  const size=d=>Math.max(.34,1.250*.85**d)*(W>900&&H>600?1.350:1)*Math.min(1,H/(W>H?620:740));
+  const groundAt=()=>W>H?(H<=520?.57:.64):.6;
+  const scene=(kind,depth)=>{const gy=H*groundAt(),p=P(kind);SC[kind](gy,p);const k=size(depth);if(kind===me.kind){ways(gy,k);cat(me.cx*W,gy+2,k)}
+    if(!still)for(let i=0;i<16;i++){const px=((R(i,111)*(W+80)-me.cam*.9*(.5+R(i,112))+Math.sin(t*.5+i*2)*14)%(W+80)+W+80)%(W+80)-40,py=gy*(.25+R(i,113)*.75)+Math.sin(t*.7+i*1.700)*14;x.globalAlpha=.2+.55*Math.abs(Math.sin(t*.7+i));disc(px,py,1.400,p.ac)}x.globalAlpha=1};
   const draw=now=>{
-    if(cv.clientWidth!==W||cv.clientHeight!==H){const q=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*q;cv.height=H*q;x.setTransform(q,0,0,q,0,0)}
-    const t=now/1000,dt=Math.min(.05,t-last||.016);last=t;const max=1.500*150/me.R*.9;
-    if(!me.open){let w=me.dir;if(me.to!=null){const z=me.to-me.a;if(Math.abs(z)<.012){me.a=me.to;me.to=null;me.v=0}else w=Math.sign(z)*Math.min(1,Math.abs(z)*me.R/60+.18)}me.v+=((w||0)*max-me.v)*Math.min(1,dt*(w?6:10));if(w)me.face=Math.sign(w);me.a+=me.v*dt}else me.v=0;
-    phase+=Math.abs(me.v)*me.R*dt*.105;
-    const sm=Math.min(1,H/700),big=W>900?1.450:1,gy=H*(W>900?.52:.63),X=W/2,bg=x.createLinearGradient(0,0,0,gy);bg.addColorStop(0,mix('#080616',sky,.12));bg.addColorStop(1,mix(sky,'#080616',deep));x.fillStyle=bg;x.fillRect(0,0,W,H);
-    const near=me.stops.filter(shown).map(s=>[s,Math.abs(wrap(s.a-me.a))*me.R]).sort((a,b)=>a[1]-b[1])[0],nn=near&&near[1]<84*big?near[0]:null;if(nn!==me.near){me.near=nn;wHud()}
-    const wide=Math.max(W,500);for(let i=0;i<Math.round(90*wide/500);i++){const px=((rnd(i+1)*wide-me.a*46*(.6+rnd(i+3)*.6))%wide+wide)%wide,py=rnd(i+200)*gy*.95;x.globalAlpha=(.25+.6*rnd(i+400))*(still?1:.7+.3*Math.sin(t*(.4+rnd(i+7))+i));disc(px,py,.5+rnd(i+600)*1.200,['#fff6dc','#cfc6ff','#a9c4f7'][i%3])}x.globalAlpha=1;
-    // neighbors in the sky: your other decks
-    byName().filter(o=>o.id!==me.deck).slice(0,3).forEach((o,i)=>{const c=hexOf(o.color),span=W+320,px=((W*(.2+i*.36)-me.a*(70+i*22))%span+span)%span-160,py=gy*(.2+.13*i),r=(34-i*8)*sm;glow(px,py,r*2.300,c,.25);disc(px,py,r,mix(c,'#1a1440',.35));x.save();x.beginPath();x.arc(px,py,r,0,7);x.clip();disc(px+r*.5,py+r*.42,r,mix(c,'#0d0b1c',.72));x.restore()});
-    // far hills turn more slowly than the ground
-    const FR=me.R*1.020+30,FY=gy+me.R*1.020+12;for(let i=0;i<46;i++){const a=wrap(i/46*6.2832-me.a*.55);if(Math.abs(a)>1.250)continue;const hh=26+rnd(i+30)*78,ww=44+rnd(i+80)*64;x.save();x.translate(X,FY);x.rotate(a);x.fillStyle=mix(mix(sky,'#080616',deep),ground,.42);x.beginPath();x.ellipse(0,-FR+34,ww,hh,0,Math.PI,0);x.fill();x.restore()}
-    disc(X,FY,FR-28,mix(mix(sky,'#080616',deep),ground,.42));
-    const cy=gy+me.R,gg=x.createRadialGradient(X,cy,me.R*.55,X,cy,me.R);gg.addColorStop(0,low);gg.addColorStop(1,ground);disc(X,cy,me.R,gg);x.strokeStyle=rim;x.globalAlpha=.5;x.lineWidth=2;x.beginPath();x.arc(X,cy,me.R,-2.700,-.44);x.stroke();x.globalAlpha=1;
-    const at=(a,fn)=>{const z=wrap(a-me.a);if(Math.abs(z)*me.R>W/2+140||Math.abs(z)>1.500)return;x.save();x.translate(X,cy);x.rotate(z);x.translate(0,-me.R+2);x.scale(1.280*big,1.280*big);fn();x.restore()};
-    for(let i=0;i<26;i++){const a=rnd(i+900)*6.283,r=me.R*(.7+rnd(i+950)*.25),z=wrap(a-me.a);if(Math.abs(z)<1.300){x.globalAlpha=.35;disc(X+Math.sin(z)*r,cy-Math.cos(z)*r,3+rnd(i+970)*7,low)}}x.globalAlpha=1;
-    const m=Math.floor(me.R*6.283/38);for(let i=0;i<m;i++){const a=(i+rnd(i+20)*.7)/m*6.2832;if(me.stops.some(s=>Math.abs(wrap(s.a-a))*me.R<52))continue;at(a,()=>plant(i,t))}
-    for(const s of me.stops)if(shown(s))at(s.a,()=>{if(s.k==='card')place(s,t);else if(s.k==='fire')fire(t);else{const y=-26+(still?0:Math.sin(t*2)*4);glow(0,y,46,'#9fe8d8',.5);x.save();x.translate(0,y);x.rotate(.785);x.fillStyle='#c9fff2';x.fillRect(-6,-6,12,12);x.restore()}});
-    if(!still)for(let i=0;i<9;i++){const px=X+Math.sin(t*.3+i*2.100)*W*.42+Math.sin(t*1.100+i)*12,py=gy-34-rnd(i+61)*150+Math.sin(t*.8+i*1.700)*16;x.globalAlpha=.25+.6*Math.abs(Math.sin(t*.9+i));disc(px,py,1.700,'#f6e3a0')}x.globalAlpha=1;
-    x.save();x.translate(X,gy+1);x.scale(1.220*big,1.220*big);cat(t);x.restore();
-    const vg=x.createLinearGradient(0,H*.76,0,H);vg.addColorStop(0,'rgba(8,6,18,0)');vg.addColorStop(1,'rgba(8,6,18,.88)');x.fillStyle=vg;x.fillRect(0,H*.76,W,H*.24)};
+    if(cv.clientWidth!==W||cv.clientHeight!==H){const q=Math.min(sharp,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*q;cv.height=H*q;x.setTransform(q,0,0,q,0,0);cv.parentNode.style.setProperty('--gy',Math.round(H*groundAt())+'px')}
+    const s=now/1000,dt=Math.min(.05,s-last||.016);if(s-last<.3)slow+=(s-last-slow)*.03;last=s;t+=dt;if(slow>.029&&sharp>1){sharp-=.5;slow=0;W=0}
+    const c0=me.cam,x0=me.cx;me.cam+=(me.camTo-me.cam)*Math.min(1,dt*1.300);me.cx+=Math.sign(me.cxTo-me.cx)*Math.min(Math.abs(me.cxTo-me.cx),dt*.5);me.v=((me.cam-c0)+Math.abs(me.cx-x0)*W)/dt;phase+=me.v*dt*.085/Math.max(.5,size(me.d));me.flare=Math.max(0,me.flare-dt*.5);me.wa+=((me.mode==='ways'?1:0)-me.wa)*Math.min(1,dt*2.200);
+    const f=me.fall;let u=0;if(f){u=(now-f.t0)/f.dur;if(u>=.5&&!f.half){f.half=true;me.kind=f.to;me.edge0=undefined;me.cx=.3;me.cxTo=.44;me.wa=0;if(f.up)me.d=0}if(u>=1){me.fall=null;f.go();u=0}}
+    x.fillStyle='#040309';x.fillRect(0,0,W,H);x.save();const br=still?1:1+.01*Math.sin(t*.3);
+    if(f&&me.fall&&!still){const dir=f.up?-1:1;if(u<.5){const e=(u*2)**2.200;x.translate(0,-dir*e*H*.95);x.globalAlpha=1}else{const e=(1-(u-.5)*2)**2.600,z=1+e*.4;x.translate(W/2,H*.6+dir*e*H*.75);x.scale(z,z);x.translate(-W/2,-H*.6)}}else{x.translate(W/2,H*.6);x.scale(br,br);x.translate(-W/2,-H*.6)}
+    scene(me.kind,me.d);x.restore();
+    if(f&&me.fall){const q=1-Math.abs(u-.5)*2;x.fillStyle=`rgba(4,3,9,${Math.min(1,q*1.250).toFixed(3)})`;x.fillRect(0,0,W,H);if(!still){x.lineCap='round';for(let i=0;i<34;i++){const px=R(i,121)*W,sp=.8+R(i,122)*1.600,y=((R(i,123)+(f.up?1:-1)*(now-f.t0)/f.dur*sp*1.900)%1+1)%1*H*1.300-H*.15,l=40+R(i,124)*130*q;x.globalAlpha=q*.5*R(i,125);line([[px,y],[px,y+l]],i%4?'#cfc6ff':'#f0cb72',1+R(i,126)*1.400)}x.globalAlpha=1}}
+    if(me.flare>0)glow(me.cx*W,H*.52,Math.max(W,H)*(.4+(1-me.flare)*.7),'#f6d27a',me.flare*.5);
+    // the light closes in around you the further down you go
+    const dk=Math.min(.78,.2+me.d*.07),v=x.createRadialGradient(W/2,H*.56,Math.min(W,H)*(.5-Math.min(.16,me.d*.02)),W/2,H*.56,Math.max(W,H)*.78);v.addColorStop(0,'rgba(3,2,9,0)');v.addColorStop(1,`rgba(3,2,9,${dk})`);x.fillStyle=v;x.fillRect(0,0,W,H);
+    const a=x.createLinearGradient(0,0,0,H*.5);a.addColorStop(0,'rgba(4,3,10,.78)');a.addColorStop(.6,'rgba(4,3,10,.5)');a.addColorStop(1,'rgba(4,3,10,0)');x.fillStyle=a;x.fillRect(0,0,W,H*.5);const b=x.createLinearGradient(0,H*.66,0,H);b.addColorStop(0,'rgba(4,3,10,0)');b.addColorStop(.5,'rgba(4,3,10,.72)');b.addColorStop(1,'rgba(4,3,10,.9)');x.fillStyle=b;x.fillRect(0,H*.66,W,H*.34)};
   const loop=now=>{if(!cv.isConnected||K!==me)return;if(!document.hidden)draw(now);requestAnimationFrame(loop)};requestAnimationFrame(loop);
-  // hold a side to walk, or tap to go to the next place
-  $$('.wb').forEach(b=>{const dir=+b.dataset.dir;let t0=0;b.onpointerdown=e=>{if(me.open)return;b.setPointerCapture(e.pointerId);t0=e.timeStamp;me.to=null;me.dir=dir;say2('')};b.onpointerup=e=>{me.dir=0;if(e.timeStamp-t0<230)goNext(dir)};b.onpointercancel=()=>me.dir=0;b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail)goNext(dir)}});
-  cv.onclick=e=>{if(me.open)return;const z=(e.clientX-W/2)/me.R;if(Math.abs(z*me.R)<74&&me.near){act.wact();return}const s=me.stops.filter(shown).find(q=>Math.abs(wrap(q.a-me.a)-z)*me.R<44);const zz=s?wrap(s.a-me.a):z;me.to=me.a+zz-(s?Math.sign(zz)*BESIDE/me.R:0);say2('')};
-  wHud();if(D.set.night)night(true);say2(K.lit||litHere()?'':WIDE.matches?'Use the arrow keys or the buttons to walk.':'Hold a side to walk. Tap to go to the next place.');
+  // a tap anywhere brings the next line; the buttons fade when you are not using them
+  const box=$('.walk');let idle=0;const wakeUp=()=>{box.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>box.classList.add('idle'),3800)};wakeUp();
+  let down=null;box.addEventListener('pointerdown',e=>{wakeUp();down=[e.clientX,e.clientY]});box.addEventListener('click',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>10||e.target.closest('button,a,input,textarea,summary,.dhome'))return;if(me.mode==='read'){hinted=me.line>1||hinted;onward()}});
+  if(me.mode==='gate')gate();
 }
-/* Soft wind and a low chord, made on the spot. */
+/* ----- what it sounds like: wind, a low chord and a long echo, sinking with you ----- */
 let hum=null;function night(on){
-  if(!on){if(hum){const h=hum;hum=null;try{h.out.gain.linearRampToValueAtTime(0,ac.currentTime+.8);setTimeout(()=>h.all.forEach(n=>n.stop()),900)}catch{}}return}
-  if(hum)return;try{ac??=new(window.AudioContext||window.webkitAudioContext);ac.resume();const out=ac.createGain(),all=[];out.gain.setValueAtTime(0,ac.currentTime);out.gain.linearRampToValueAtTime(1,ac.currentTime+2.500);out.connect(ac.destination);
-    const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let p=0;for(let i=0;i<n;i++){p=(p+.02*(Math.random()*2-1))/1.020;d[i]=p*3.500*Math.min(1,i/9e3,(n-i)/9e3)}const s=ac.createBufferSource();s.buffer=b;s.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;const g=ac.createGain();g.gain.value=.2;s.connect(f).connect(g).connect(out);s.start();all.push(s);
-    [110,164.800,220.700,277.200].forEach((q,i)=>{const o=ac.createOscillator(),v=ac.createGain(),l=ac.createOscillator(),a=ac.createGain();o.frequency.value=q;v.gain.value=.014;l.frequency.value=.05+i*.017;a.gain.value=.009;l.connect(a).connect(v.gain);o.connect(v).connect(out);o.start();l.start();all.push(o,l)});hum={out,all}}catch{}}
-/* ----- at a place ----- */
-const face=c=>isCloze(c)?rich(c.front).replace(CL,'<span class="gap" role="img" aria-label="blank"></span>'):rich(c.front),full=c=>isCloze(c)?`${rich(c.front).replace(CL,'<mark>$1</mark>')}${c.back?`<br>${rich(c.back)}`:''}`:rich(c.back);
-function lookAt(id){const c=D.card.get(id);K.at=id;K.t0=Date.now();panel(`<p class="muted">Say it to yourself before you look.</p><div class="wq">${face(c)}</div>${picHtml(c.img)}<button class="btn" data-act="wreveal">Light it up</button><button class="btn soft" data-act="wclose">Walk on</button>`)}
-function finishLook(knew){
-  const c=D.card.get(K.at),ms=spent(Date.now()-K.t0),t=today(),first=!c.lit,g=begin(),tr=structuredCopy(g.tr);touchDay(g);
-  if(tr.day!==t){tr.old=[...new Set([...tr.old,...tr.ids])].slice(-24);tr.ids=[];tr.day=t}
-  const again=tr.ids.includes(c.id);if(!again){tr.ids.push(c.id);if(ms>=1000&&owesAny(c)){const p=RE.perCard(g,facts(g))*(RE.law(g,'walk')?3:1);earn(g,p);K.pts+=p}}g.tr=tr;
-  put('card',{...c,lit:Date.now(),ms:(c.ms||0)+ms});const d=deepDay();d.n++;if(knew)d.ok++;d.ms+=ms;put('day',d);settle(g);if(first){K.lit++;chime([392,587,784])}wHud();
-  const mates=K.ids.filter(i=>i!==c.id&&D.card.get(i)?.lit),mate=mates.length&&hash(c.id+t)%2?D.card.get(mates[hash(c.id)%mates.length]):null;
-  panel(`<strong class="wh">${knew?'You carried that one here yourself.':'Now you know something you didn\'t a minute ago.'}</strong><label class="fld" style="margin:0"><span>${mate?`How does this connect to "${esc(plain(mate.front).slice(0,90))}"?`:['Why is this true?','How would you explain this to a friend?','What does this remind you of?'][hash(c.id+'q')%3]}</span><textarea class="in" id="wnote" rows="3" placeholder="A few words are enough">${esc(c.note)}</textarea></label><p class="muted sm">Saved on the card, and shown with its answer when you study.</p><button class="btn" data-act="wkeep">${c.note?'Save and walk on':'Keep this and walk on'}</button><button class="btn soft" data-act="wclose">Walk on</button>`)}
-function camp(){
-  const n=litHere(),all=n===K.ids.length,more=layersOf(realCards(K.deck)).length>K.layer+1;
-  if(!all)return panel(`<strong class="wh">The fire is warm.</strong><p>${n?`${n} of ${K.ids.length} places are lit. The rest will still be here.`:'Dark shapes stand all around you. Each one is something you are learning.'}</p><button class="btn" data-act="wclose">Keep walking</button><button class="btn soft" data-act="whome">Head home</button>`);
-  panel(`<strong class="wh">This whole layer is lit.</strong><p>It feels like you know this place by heart. Before you trust that feeling, tell it back: write everything you remember from here, without looking.</p><textarea class="in" id="wtell" rows="5" aria-label="Everything you remember" placeholder="There was a stone that asked"></textarea><button class="btn" data-act="wtell">Compare with the real thing</button><button class="btn soft" data-act="${more?'wdeeper':'whome'}">${more?'Skip and go deeper':'Skip and head home'}</button>`)}
-const exploreActs={
-  survive(){const l=morning(),g=begin();g.tr={...structuredCopy(g.tr),old:[],ids:g.tr.day<today()?[]:g.tr.ids};put('game',g);const from=V.name;start(null,true,l);if(S){S.morn=l.length;S.from=from}},
-  land(b){const id=b.dataset.id,d=D.deck.get(id),ls=layersOf(realCards(id)),lit=l=>l.filter(c=>c.lit).length,open=ls.findIndex((l,i)=>lit(l)<l.length),upTo=open<0?ls.length-1:open;K=null;if(ls.length===1)return landOn(id,0);
-    const s=sheet(`<h2>${esc(d.name)}</h2><p class="muted">How deep do you want to go?</p><div class="lays">${ls.map((l,i)=>`<button class="opt" data-l="${i}" ${i>upTo?'disabled':''}><span class="ldot ${lit(l)===l.length?'on':''}"></span><span><strong>${layerName(i)[0].toUpperCase()+layerName(i).slice(1)}</strong><span class="muted sm">${i>upTo?'Light the layer above first':`${lit(l)} of ${l.length} lit`}</span></span></button>`).join('')}</div><button class="btn">Land at ${layerName(upTo)}</button>`);
-    $$('[data-l]',s).forEach(x=>x.onclick=()=>{s.close();landOn(id,+x.dataset.l)});$('.btn',s).onclick=()=>{s.close();landOn(id,upTo)}},
-  wact(){const s=K.near;if(!s||K.open)return;if(s.k==='card')return lookAt(s.id);if(s.k==='fire')return camp();
-    const g=begin(),tr=structuredCopy(g.tr);tr.found.push(s.f);g.tr=tr;put('game',g);const f=s.f;s.f=null;K.near=null;K.got++;chime([523,659,880]);panel(`<strong class="wh">You found something.</strong><p style="font-size:19px">${FOUND[f]}</p><button class="btn" data-act="wclose">Keep it</button>`)},
-  wreveal(){const c=D.card.get(K.at);panel(`<div class="wq sm2">${face(c)}</div><div class="ans" style="font-size:21px">${full(c)}</div>${picHtml(c.img2)}${c.note?`<p class="muted">${rich(c.note)}</p>`:''}${likeBar(c)}<div class="g2"><button class="btn alt" data-act="wmark" data-v="0">It surprised me</button><button class="btn" data-act="wmark" data-v="1">I knew it</button></div>`)},
-  wmark(b){finishLook(b.dataset.v==='1')},
-  wkeep(){const t=$('#wnote').value.trim(),c=D.card.get(K.at);if(t!==c.note){put('card',{...c,note:t});if(t&&!c.note)didAdd(0,1)}panel('')},wclose(){panel('')},
-  wtell(){const t=$('#wtell').value.trim();if(t){const g=begin(),tr=structuredCopy(g.tr);tr.log=[...tr.log,{at:Date.now(),d:K.deck,l:K.layer,t:t.slice(0,2000)}].slice(-12);g.tr=tr;put('game',g)}const more=layersOf(realCards(K.deck)).length>K.layer+1;
-    panel(`<strong class="wh">What was really here</strong>${t?`<p class="wyou">${esc(t)}</p>`:''}<div class="wall">${K.ids.map(i=>D.card.get(i)).filter(Boolean).map(c=>`<div><strong>${face(c)}</strong><p class="ans">${full(c)}</p></div>`).join('')}</div><p>Anything you left out is worth another look. They'll all come back tomorrow, when it counts.</p>${more?'<button class="btn" data-act="wdeeper">Go deeper</button><button class="btn soft" data-act="whome">Camp here for tonight</button>':'<button class="btn" data-act="whome">Head home</button>'}`)},
-  wdeeper(){landOn(K.deck,K.layer+1)},
-  whome(){const d=D.deck.get(K.deck);if(!K.lit&&!K.pts){act.wleave2();return}panel(`<strong class="wh">Back from ${esc(d.name)}</strong><p>${[K.lit&&`You lit ${pl(K.lit,'new place')}`,K.got&&`found ${pl(K.got,'strange thing')}`,D.set.game&&K.pts&&`carried home ${RE.fmt(K.pts)} stardust`].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())}.</p><p>Tonight it all feels clear. Tomorrow you'll find out what stayed.</p><button class="btn" data-act="wleave2">Good night</button><button class="btn soft" data-act="wclose">Stay a little longer</button>`)},
-  wleave(){K.open?panel(''):act.whome()},wleave2(){night(false);K=null;go('explore')},
-  wsound(b){const on=!D.set.night;put('set',{...D.set,night:on});b.setAttribute('aria-pressed',on);night(on)}
-};
+  if(!on){if(hum){const h=hum;hum=null;try{h.out.gain.cancelScheduledValues(ac.currentTime);h.out.gain.setValueAtTime(h.out.gain.value,ac.currentTime);h.out.gain.linearRampToValueAtTime(0,ac.currentTime+1.200);setTimeout(()=>h.all.forEach(n=>n.stop()),1400)}catch{}}return}
+  if(hum)return;try{ac??=new(window.AudioContext||window.webkitAudioContext);ac.resume();const out=ac.createGain(),all=[],os=[];out.gain.setValueAtTime(0,ac.currentTime);out.gain.linearRampToValueAtTime(1,ac.currentTime+3);out.connect(ac.destination);
+    const n=ac.sampleRate*5,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let p=0;for(let i=0;i<n;i++){p=(p+.02*(Math.random()*2-1))/1.020;d[i]=p*3.500*Math.min(1,i/9e3,(n-i)/9e3)}const s=ac.createBufferSource();s.buffer=b;s.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;const g=ac.createGain();g.gain.value=.2;s.connect(f).connect(g).connect(out);s.start();all.push(s);
+    const e=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();e.delayTime.value=.46;fb.gain.value=.55;wet.gain.value=.5;e.connect(fb).connect(e);e.connect(wet).connect(out);
+    [110,164.800,220.700,277.200].forEach((q,i)=>{const o=ac.createOscillator(),v=ac.createGain(),l=ac.createOscillator(),a=ac.createGain();o.frequency.value=q;v.gain.value=.014;l.frequency.value=.05+i*.017;a.gain.value=.009;l.connect(a).connect(v.gain);o.connect(v).connect(out);o.start();l.start();all.push(o,l);os.push([o,q])});hum={out,all,os,f,g,echo:e}}catch{}}
+function tuneNight(d){if(!hum)return;const k=2**(-Math.min(9,d)/12),t=ac.currentTime;try{for(const[o,q]of hum.os)o.frequency.setTargetAtTime(q*k,t,1.600);hum.f.frequency.setTargetAtTime(Math.max(150,420-d*34),t,1.600);hum.g.gain.setTargetAtTime(.2+Math.min(.14,d*.02),t,1.600)}catch{}}
+const tone=(f,f2,len,vol,at=0)=>{if(!hum)return;try{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.frequency.setValueAtTime(f,t);if(f2!==f)o.frequency.exponentialRampToValueAtTime(f2,t+len);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol,t+Math.min(.3,len*.2));v.gain.exponentialRampToValueAtTime(.0005,t+len);o.connect(v);v.connect(hum.out);v.connect(hum.echo);o.start(t);o.stop(t+len+.1)}catch{}};
+const ping=l=>l.forEach((f,i)=>tone(f,f,1.600,.045,i*.14)),drop=()=>{if(!calm())tone(210,62,2,.06)};
 /* ---------- install tip on computers and Android ---------- */
 let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(V.name==='today'&&!$('.sheet'))keepScroll()});addEventListener('appinstalled',()=>{INST=null;if(V.name==='today')keepScroll()});
 const instTip=()=>INST&&!D.set.hideInstall?`<div class="tip" style="margin-top:20px"><strong>Stardeck can be its own app</strong>It gets its own window and icon on this computer. Your cards come along.<button class="btn" data-act="instNow" style="margin-top:12px">Install Stardeck</button><button class="link" data-act="hideInstall">Not now</button></div>`:'';
@@ -1501,7 +1701,7 @@ async function dropReminders(){
   try{await(await(await navigator.serviceWorker.ready).pushManager?.getSubscription())?.unsubscribe();await caches.delete('stardeck-note');await navigator.clearAppBadge?.();
     if(o.put&&/^d\w+$/.test(o.id||'')&&canSign&&ACC.me)await post(`${FS}${ROOT()}:commit`,{writes:[{update:{name:`${ROOT()}/users/${ACC.me.uid}/docs/push_main`,fields:{}},updateMask:{fieldPaths:[`dev.${o.id}`]}}]},await freshToken());
     local.set('recall-remind',null)}catch(e){console.warn('reminders',e)}}
-Object.assign(views,exploreViews,accViews);after.walk=wake;after.explore=skyBind;
+Object.assign(views,exploreViews,deepViews,accViews);after.walk=descend;after.explore=skyBind;
 
 /* ---------- actions ---------- */
 const act={
@@ -1514,7 +1714,7 @@ const act={
   realStudy(){if(!cardsOf().length)return openAdd();const n=readyN(),m=n||freshN();if(!m){const x=nextDay();toast(`Nothing is ready yet.${x?` ${pl(x.n,'card')} due ${x.when}.`:''}`,2800);return}ready(m,()=>{start(null,n?false:'fresh');S.from='reality'},n?undefined:'New cards')},
   star(b,e){const id=b.dataset.id,sk=SKY.get(id),v=VIEWS.get(id),q=b.getBoundingClientRect(),k=350/q.width,x=(e.clientX-q.left)*k+v.x,y=(e.clientY-q.top)*k+v.y,p=sk.pts.map(p=>[(p.x-x)**2+(p.y-y)**2,p]).sort((a,c)=>a[0]-c[0])[0];for(const o of SKY.values())o.pick=null;$$('.pickring').forEach(r=>r.setAttribute('visibility','hidden'));const i=$('#info');if(!p||p[0]>900){i.innerHTML='';return}sk.pick=p[1];
     const c=D.card.get(p[1].id),m=c.f,ring=$('.pickring',b);ring.setAttribute('cx',p[1].x);ring.setAttribute('cy',p[1].y);ring.setAttribute('visibility','visible');info(`<strong>${esc(plain(c.front).slice(0,140))||'(photo)'}</strong><p class="muted sm">${!m.st?'Not lit yet. Study it once to light it.':`You would recall this about ${Math.round(recall(today()-dayNum(m.last),m.S)*100)}% of the time. ${dayNum(m.due)<=today()?'Due today':`Due in ${daysText(dayNum(m.due)-today())}`}.`} ${c.like==null?'Not rated yet.':`You like it ${c.like}%.`}${c.ms>=1000?` Studied for ${tfmt(c.ms)}.`:''}</p><button class="link" data-act="card" data-id="${esc(c.id)}">Open card</button>`)},tricky(){go('deck',{f:'tricky'})},
-  ...quizActs,...exploreActs,...accActs,...instActs,
+  ...quizActs,...deepActs,...accActs,...instActs,
   study(){const p=plan();ready(readyN()||p.learn.length,()=>start(null))},studyDeck(){const d=V.id;ready(readyN(d),()=>start(d))},studyAll(){const d=V.name==='deck'?V.id:null;ready(cardsOf(d).length,()=>start(d,true),'Study all',D.set.game&&freshN(d)<cardsOf(d).length?'Cards still on a timer earn no stardust.':'')},
   studyFresh(){const d=V.name==='deck'?V.id:null;ready(freshN(d),()=>start(d,'fresh'),'New and ready cards','Skips every card that is still on a timer.')},
   beyond(){go('beyond')},
@@ -1548,10 +1748,9 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if
 $('#app').addEventListener('submit',e=>{e.preventDefault();if(V.name==='edit')saveCard();else if(V.name==='account')submitAccount()});
 $('#app').addEventListener('input',e=>{if(e.target.id==='like-r'){e.target.closest('.like').style.setProperty('--lk',likeCol(+e.target.value));return}if(e.target.id==='q-n'){if(+e.target.value>0){saveSet({n:Math.floor(+e.target.value)});quizFoot()}}else if(e.target.id==='find'){V.q=e.target.value;V.max=0;list()}else if(V.name==='edit'&&e.target.id!=='e-deck'){readForm();advice();if(V.isNew)local.set('recall-draft',JSON.stringify({front:V.card.front,back:V.card.back,note:V.card.note,hint:V.card.hint,rev:V.card.rev}))}});
 $('#app').addEventListener('change',e=>{if(e.target.id==='like-r'){const c=D.card.get(e.target.dataset.id);if(c)put('card',{...c,like:+e.target.value});return}if(e.target.id==='q-deck'){saveSet({deck:e.target.value});keepScroll()}if(e.target.id==='q-n')e.target.value=quizFoot();if(e.target.id==='s-typed')put('set',D.set={...D.set,typed:e.target.checked});if(e.target.id==='s-game'){put('set',{...D.set,game:e.target.checked});keepScroll()}if(e.target.id==='s-sound'){put('set',{...D.set,sound:e.target.checked});chime([392,523,659])}if(e.target.id==='e-deck'){if(e.target.value==='+'){readForm();deckSheet(null,d=>{if(d)V.card.deck=d.id;render()})}else{readForm();field(D.deck.get(V.card.deck).color)}}});
-addEventListener('keydown',e=>{if(V.name==='walk'&&K&&!$('.sheet')){const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&!K.open&&e.target.tagName!=='INPUT'){e.preventDefault();K.to=null;K.dir=d}else if(e.key==='Enter'&&!K.open&&e.target.tagName!=='BUTTON')act.wact();else if(e.key==='Escape')K.open?panel(''):act.whome();return}
+addEventListener('keydown',e=>{if(V.name==='walk'&&K&&!$('.sheet')){if(e.key==='Escape')act.dexit();else if(e.target.id==='dq'&&e.key==='Enter'){e.preventDefault();act.dasked()}else if((e.key===' '||e.key==='Enter'||e.key==='ArrowRight')&&K.mode==='read'&&!/^(BUTTON|INPUT|TEXTAREA|SUMMARY)$/.test(e.target.tagName)){e.preventDefault();onward()}return}
   if(V.name==='quizrun'&&!$('.sheet')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(e.target.id==='qtype'){if(e.key==='Enter'){e.preventDefault();act.qcheck()}}else if('1234'.includes(e.key))$$('.op:not(:disabled)')[+e.key-1]?.click();return}
   if(V.name!=='study'||$('.sheet')||!S?.cur||e.metaKey||e.ctrlKey||e.altKey)return;if(e.target.id==='typed'){if(e.key==='Enter'){e.preventDefault();act.show()}return}if(!S.show&&(e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();act.show()}else if(S.show&&'123'.includes(e.key)&&!S.busy){const b=$$('[data-act=grade]')[+e.key-1];if(b)b.click()}else if(e.key==='u')act.undo()});
-addEventListener('keyup',e=>{if(K&&e.key.startsWith('Arrow'))K.dir=0});
 // Paste a copied picture straight into a card.
 addEventListener('paste',e=>{if(V.name!=='edit'||!canPic())return;const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();photo(f,document.activeElement?.id==='e-back'?'img2':'img')}});
 document.addEventListener('visibilitychange',()=>{if(canSign&&mode==='idb'){if(document.hidden){if(ACC.me){ACC.save();if(Object.keys(ACC.dirty).length)ACC.sync()}}else{if(!ACC.me)ACC.load();ACC.sync()}}
